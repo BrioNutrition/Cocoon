@@ -5450,7 +5450,8 @@ html[data-theme="light"] .ad-free .adf-ill{color:var(--yd)}
 /* (14 déc., Angel : « c'était mieux la A ») mon rond de profil tout à droite de la barre du haut de l'accueil, cerclé de jaune */
 .fam-me{display:none}
 html[data-theme]:root body .wrap.on-home .fam-me{display:grid;place-items:center;flex:none;border:0;background:none;padding:0;margin:0 0 0 2px;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
-.fam-me .av{flex:none;outline:2px solid var(--y);outline-offset:2px}
+html[data-theme]:root body .wrap.on-home .fam-me.bell{width:40px;height:44px;margin:0}
+.fam-me.bell svg{width:24px;height:24px}
 /* (14 déc., Angel) plus d'onglet « Moi » en bas : mon rond en haut à droite de l'accueil ouvre mon espace */
 #tabs .tab[data-tab="moi"]{display:none!important}
 .fam-me{position:relative}.fam-me .n{position:absolute;top:-4px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#FF3B30;color:#fff;font:700 11px/18px var(--f-body);text-align:center;box-sizing:border-box}
@@ -11617,9 +11618,11 @@ function famBar(){ const bh=$("brandHome"); if(!bh) return; let b=$("famB"); if(
   b.replaceChildren(ph,el("span",{class:"fam-nm",text:ttl})); }
 /* (14 déc., Angel : choix A) mon rond de profil tout à droite, après la boîte aux lettres ; toucher = mon profil */
 function famRow(){ const hr=document.querySelector(".wrap>.topbar .head-right"); if(!hr) return; let b=$("famMe");
-  if(!b){ b=el("button",{type:"button",id:"famMe",class:"fam-me","aria-label":"Mon espace",onclick:()=>{ haptic(5); const t=document.querySelector('#tabs .tab[data-tab="moi"]'); if(t) t.click(); else setTab("moi"); }}); hr.append(b); }
-  const m=membres().find(x=>x&&x.id===meId()); if(!m){ b.hidden=true; return; } b.hidden=false;
-  const sig=[m.id,m.nom,m.c,m.photo,m.photo&&THUMBS[m.photo]?1:0].join(":"); if(b._sig===sig) return; b._sig=sig; b.replaceChildren(avatarFor(m,34),el("span",{class:"n",hidden:true})); famMeN(); }
+  if(!b){ b=el("button",{type:"button",id:"famMe",class:"bell fam-me","aria-label":"Mon espace",onclick:()=>{ haptic(5); const t=document.querySelector('#tabs .tab[data-tab="moi"]'); if(t) t.click(); else setTab("moi"); }}); hr.append(b); }
+  if(!meId()){ b.hidden=true; return; } b.hidden=false;
+  /* (14 déc., Angel) l'icône du personnage classique, comme la boîte aux lettres, au lieu de ma photo */
+  if(!b._ic){ b._ic=1; b.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.4" r="4.6"/><path d="M3.2 20.3c0-4.3 3.9-7.3 8.8-7.3s8.8 3 8.8 7.3c0 .9-.6 1.4-1.4 1.4H4.6c-.8 0-1.4-.5-1.4-1.4z"/></svg>'; b.append(el("span",{class:"n",hidden:true})); }
+  famMeN(); }
 function famMeN(){ const b=$("famMe"), n=$("nMoi"); const d=b&&b.querySelector(".n"); if(!d||!n) return; d.textContent=n.textContent; d.hidden=n.hidden; }
 function famMenu(btn){ const old=document.querySelector(".ev-pop"); if(old){ old._close(); if(old._btn===btn) return; }
   const pop=el("div",{class:"ev-pop no-tip fam-pop",role:"menu"}); pop._btn=btn; btn.setAttribute("aria-expanded","true");
