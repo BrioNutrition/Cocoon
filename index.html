@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="14/12 13:08";</script>
+<script>window.COCOON_BUILD="14/12 13:13";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -5467,6 +5467,19 @@ html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-pl i.na{opacity:.3
 html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-pl.t i{outline:2px solid var(--ink);outline-offset:2px}
 html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-pl small{font-size:10px}
 html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-pl.t small{color:var(--ink);font-weight:700}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-gr.mid{font-size:28px;display:block;margin-top:6px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-dlt{font:650 12px var(--f-body);margin-top:3px;white-space:nowrap}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-dlt.ok{color:#2FB355}html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-dlt.up{color:#F08A00}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-cv{margin-top:auto;padding-top:8px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-crv{display:block;width:100%;height:auto;overflow:visible}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-crv text{font:500 10px var(--f-body);fill:var(--muted)}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-hrow .wgd-h{flex:1;min-width:0}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-hr2{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-hr2 .wgd-gr.mid{margin-top:0}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-key{display:flex;gap:12px;flex-wrap:wrap;font:500 11px var(--f-body);color:var(--muted);margin-top:8px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-key i{display:inline-block;width:14px;height:0;border-top:3px solid var(--sc2);vertical-align:middle;margin-right:5px;border-radius:2px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-key .k2{border-top:2px dashed var(--muted)}html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-key .k3{border-top:2px dashed var(--sc2);opacity:.75}
 /* (14 déc., choix 1 d'Angel) thème clair : gris sur blanc, sans contour ni ombre */
 html[data-theme="light"]:root body .wrap.on-home #accBudget .wg.wgd{--w:#F3F2EF;--in:#FFFFFF;--tr:#E6E5EA;--wl:transparent;border:0!important;box-shadow:none!important}
 html[data-theme="light"]:root body .wrap.on-home #accBudget .wg.wgd.wgd-hh{background:#ECEBF0!important}
@@ -8820,21 +8833,44 @@ function wgdRing(p,size,sw,inner){ const id="wgg"+(++WGD_N), r=(size-sw)/2, c=2*
   const d=el("div",{class:"wgd-rg",style:"width:"+size+"px;height:"+size+"px"});
   d.innerHTML='<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sc)"/><stop offset="1" style="stop-color:var(--sc2)"/></linearGradient></defs><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" style="stroke:var(--tr)" stroke-width="'+sw+'"/>'+(v>0?'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="url(#'+id+')" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+(c*v).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 '+size/2+' '+size/2+')"/>':'')+'</svg>';
   const ri=el("div",{class:"wgd-ri"}); (inner||[]).forEach(x=>x&&ri.append(x)); d.append(ri); return d; }
-function wgdGauge(p){ const id="wgg"+(++WGD_N), R=58, arc=Math.PI*R, v=Math.max(0,Math.min(1,p||0)), d=el("div",{class:"wgd-gauge"});
-  d.innerHTML='<svg viewBox="0 0 150 86" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--sc)"/><stop offset="1" style="stop-color:var(--sc2)"/></linearGradient></defs><path d="M17 78 A58 58 0 0 1 133 78" fill="none" style="stroke:var(--tr)" stroke-width="13" stroke-linecap="round"/>'+(v>0?'<path d="M17 78 A58 58 0 0 1 133 78" fill="none" stroke="url(#'+id+')" stroke-width="13" stroke-linecap="round" stroke-dasharray="'+(arc*v).toFixed(1)+' '+arc.toFixed(1)+'"/>':'')+'</svg>'; return d; }
+/* (14 déc., choix B d'Angel) Budget « courbe du mois » : dépense cumulée jour après jour, le mois d'avant en pointillés, la projection */
+function wgdCurve(){ const t=today(), Y=t.getFullYear(), M=t.getMonth(), day=t.getDate(), dim=new Date(Y,M+1,0).getDate(), pd=new Date(Y,M,0).getDate();
+  const cd=new Array(dim+1).fill(0), pv=new Array(pd+1).fill(0); let hasPrev=false;
+  for(const x of (S.depenses||[])){ if(x.type==="rembt"||!x.date) continue; const z=parse(x.date);
+    if(z.getFullYear()===Y&&z.getMonth()===M) cd[z.getDate()]+=x.montant;
+    else { const q=new Date(Y,M-1,1); if(z.getFullYear()===q.getFullYear()&&z.getMonth()===q.getMonth()){ pv[z.getDate()]+=x.montant; hasPrev=true; } } }
+  const cur=[], prev=[]; let a=0; for(let i=1;i<=day;i++){ a+=cd[i]; cur.push([i,a]); }
+  let c=0, prevAt=0; if(hasPrev) for(let i=1;i<=pd;i++){ c+=pv[i]; prev.push([Math.min(i,dim),c]); if(i<=day) prevAt=c; }
+  return {cur:a,cur0:cur,prev,prevAt:hasPrev?prevAt:0,dim,day}; }
+function wgdCurveSvg(C,E,w,h,axis){ const id1="wgg"+(++WGD_N), id2="wgg"+(++WGD_N), H=h+(axis?14:0);
+  const proj=E.est&&E.est>C.cur?E.est:0, mx=Math.max(1,C.cur,proj,...C.prev.map(x=>x[1]))*1.08;
+  const X=d=>6+(w-12)*(d-1)/Math.max(1,C.dim-1), Yv=v=>h-6-(h-14)*v/mx, P=a=>a.map(([d,v])=>X(d).toFixed(1)+","+Yv(v).toFixed(1)).join(" ");
+  const L=C.cur0[C.cur0.length-1]||[1,0];
+  const area=C.cur0.length>1?'<path d="M'+X(C.cur0[0][0]).toFixed(1)+","+h+" L"+C.cur0.map(([d,v])=>X(d).toFixed(1)+","+Yv(v).toFixed(1)).join(" L")+" L"+X(L[0]).toFixed(1)+","+h+' Z" fill="url(#'+id2+')"/>':"";
+  const pr=proj&&!axis?"":proj?'<line x1="'+X(L[0]).toFixed(1)+'" y1="'+Yv(L[1]).toFixed(1)+'" x2="'+X(C.dim).toFixed(1)+'" y2="'+Yv(proj).toFixed(1)+'" style="stroke:var(--sc2)" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round" opacity=".75"/>':"";
+  const ax=axis?'<text x="6" y="'+(h+12)+'">1</text><text x="'+X(15).toFixed(0)+'" y="'+(h+12)+'" text-anchor="middle">15</text><text x="'+(w-6)+'" y="'+(h+12)+'" text-anchor="end">'+C.dim+'</text>':"";
+  const d=el("div",{class:"wgd-cv"});
+  d.innerHTML='<svg class="wgd-crv" viewBox="0 0 '+w+' '+H+'" aria-hidden="true"><defs><linearGradient id="'+id1+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--sc)"/><stop offset="1" style="stop-color:var(--sc2)"/></linearGradient><linearGradient id="'+id2+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sc2);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--sc2);stop-opacity:0"/></linearGradient></defs>'
+    +(C.prev.length?'<polyline points="'+P(C.prev)+'" fill="none" style="stroke:var(--muted)" stroke-opacity=".55" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>':"")
+    +area+(C.cur0.length>1?'<polyline points="'+P(C.cur0)+'" fill="none" stroke="url(#'+id1+')" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>':"")+pr
+    +'<circle cx="'+X(L[0]).toFixed(1)+'" cy="'+Yv(L[1]).toFixed(1)+'" r="5" style="fill:var(--sc2);stroke:var(--w)" stroke-width="2.5"/>'+ax+'</svg>';
+  return d; }
 function wgTile(k,w,D,wide){ const hk=WGX_HK[k]||"foyer", G=WGD_G[k==="anniv"?"anniv":hk]||WGD_G.foyer;
   const b=el("div",{role:"button",tabindex:"0",class:"wg wgd wgd-"+k+(wide?" wide":""),"data-k":k,style:"--sc:"+G[0]+";--sc2:"+G[1]+";--ic:"+(HUB_SC[hk]||G[0]),"aria-label":w.t+" : "+(D.big||"")+(D.small?", "+D.small:""),onclick:()=>wgGo(k,D),onkeydown:e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); wgGo(k,D); } }});
   const head=(t,right)=>el("div",{class:"wgd-h"},wgdIc(hk),el("span",{class:"wgd-ht",text:t}),right||null);
   const gr=(t,cls)=>el("b",{class:"wgd-gr"+(cls?" "+cls:""),text:t});
+  const cap=x=>x?String(x).charAt(0).toUpperCase()+String(x).slice(1):"";
   const sm=t=>t?el("small",{text:t}):null;
   const one=(...x)=>el("div",{class:"wgd-one"},...x.filter(Boolean));
   const cen=x=>el("div",{class:"wgd-cen"},x);
   const R=wide?78:84, SW=10;
-  if(k==="budget"){ const E=monthEst(), obj=(S.config&&S.config.objectifs)||{}, goal=(S.config&&S.config.budgetMois)||Object.values(obj).reduce((a,v)=>a+(v||0),0)||null;
-    const ref=goal||(E.est&&E.est>E.tot?E.est:0), p=ref?E.tot/ref:0, over=goal&&E.tot>goal;
-    const sub=goal?(over?"+"+eurR(E.tot-goal)+" sur "+eurR(goal):"sur "+eurR(goal)):(E.est&&E.est>E.tot?"≈ "+eurR(E.est)+" fin du mois":"en "+E.nm);
-    const num=el("div",{class:"wgd-gnum"},gr(E.tot?eurR(E.tot):"0 €",over?"bad":""),sm(sub));
-    b.append(head("Budget de "+E.nm),el("div",{class:"wgd-gwrap"},wgdGauge(p),num)); }
+  if(k==="budget"){ const E=monthEst(), C=wgdCurve(), d=C.prevAt>=1000?Math.round((C.cur-C.prevAt)/C.prevAt*100):null;
+    const pnm=new Intl.DateTimeFormat("fr-FR",{month:wide?"long":"short"}).format(new Date(today().getFullYear(),today().getMonth()-1,1)).replace(".","");
+    const dl=d===null?el("small",{text:E.est&&E.est>E.tot?"≈ "+eurR(E.est)+" fin du mois":"en "+E.nm}):el("div",{class:"wgd-dlt "+(d<=0?"ok":"up"),text:(d<=0?"▼ ":"▲ ")+Math.abs(d)+" % vs "+pnm});
+    const amt=gr(E.tot?eurR(E.tot):"0 €","mid");
+    if(wide){ const key=el("div",{class:"wgd-key"},el("span",{},el("i",{class:"k1"}),cap(E.nm)),C.prev.length?el("span",{},el("i",{class:"k2"}),cap(pnm)):null,E.est&&E.est>E.tot?el("span",{},el("i",{class:"k3"}),"Projection"):null);
+      b.append(el("div",{class:"wgd-hrow"},head("Budget de "+E.nm),el("div",{class:"wgd-hr2"},amt,dl)),wgdCurveSvg(C,E,300,76,true),key); }
+    else b.append(head("Budget"),amt,dl,wgdCurveSvg(C,E,140,58,false)); }
   else if(k==="courses"){ const all=S.courses||[], it=all.filter(i=>!i.fait), n=it.length, tot=all.length;
     const rg=wgdRing(tot?(tot-n)/tot:0,R,SW,[gr(String(n)),sm(n>1?"articles":"article")]);
     if(wide){ const L=el("div",{class:"wgd-side"}); if(n) it.slice(0,4).forEach(i=>L.append(el("span",{class:"wgd-it"},el("i"),el("b",{text:i.nom})))); else L.append(el("span",{class:"wgd-m",text:"Rien à acheter"})); b.append(head("Courses"),el("div",{class:"wgd-row"},rg,L)); }
