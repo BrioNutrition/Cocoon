@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="14/12 21:59";</script>
+<script>window.COCOON_BUILD="14/12 22:00";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -5593,8 +5593,7 @@ html[data-theme]:root body .view[data-view="budget"] #bHero .bz-big{margin:0!imp
 html[data-theme]:root body .view[data-view="budget"] #bHero .bz-big.bz-g{background:linear-gradient(90deg,var(--sc),var(--sc2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;width:max-content;max-width:100%}
 html[data-theme]:root body .view[data-view="budget"] #bHero .bz-cmp{margin-top:4px;color:var(--muted)}
 html[data-theme]:root body .view[data-view="budget"] #bHero .bz-cmp b.down{color:#34C759}html[data-theme]:root body .view[data-view="budget"] #bHero .bz-cmp b.up{color:#FF9F0A}
-html[data-theme]:root body .view[data-view="budget"] #bHero .bz-stk{margin:14px 0 8px}
-html[data-theme]:root body .view[data-view="budget"] #bHero .wgd-cv{margin:16px -4px 0}
+html[data-theme]:root body .view[data-view="budget"] #bHero .wgd-cv{margin:12px -4px 0}
 html[data-theme]:root body .view[data-view="budget"] #bHero .wgd-crv{display:block;width:100%;height:auto;overflow:visible}
 html[data-theme]:root body .view[data-view="budget"] #bHero .wgd-crv text{font:500 11px var(--f-body);fill:var(--muted)}
 html[data-theme]:root body .view[data-view="budget"] .bz-lg2{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--muted)}
@@ -9544,10 +9543,6 @@ function renderBudget(){
     if(prevT>0&&hTot>0){ const pc=Math.round((hTot-prevT)/prevT*100); cmp.append(el("b",{class:pc>0?"up":"down",text:(pc>0?"▲ ":pc<0?"▼ ":"= ")+Math.abs(pc)+"%"})," par rapport à "+pm+(cur?" à la même date":"")); }
     else cmp.append(mine.length?mine.length+" dépense"+(mine.length>1?"s":"")+" "+quand:(cur?"Rien de noté ce mois-ci":"Rien de noté "+quand));
     h.append(cmp); }
-  /* (14 déc., Angel) la barre des catégories remise sous le total */
-  { const by={}; for(const d of mine){ const c=BCAT[d.cat]?d.cat:"autre"; by[c]=(by[c]||0)+amtOf(d); } const L=Object.entries(by).sort((a,b)=>b[1]-a[1]);
-    if(L.length){ h.append(el("div",{class:"bz-stk","aria-hidden":"true"},...L.map(([c,v])=>{ const i=el("i"); i.style.flex=String(v); i.style.background=BCAT[c].c; return i; })),
-      el("div",{class:"bz-lg"},...L.slice(0,4).map(([c])=>el("span",{},el("i",{style:"background:"+BCAT[c].c}),BCAT[c].nom)))); } }
   { const dim=new Date(M0.getFullYear(),M0.getMonth()+1,0).getDate(), C=budCurve(M0,amtOf,cur?today().getDate():off<0?dim:0);
     if(C.cur0.some(x=>x[1]>0)||C.prev.some(x=>x[1]>0)){ let est=0; if(cur){ const E=monthEst(); est=E.est&&tot?Math.round(E.est*(hTot/tot)):0; }
       h.append(wgdCurveSvg(C,{est},326,118,true));
