@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="14/12 17:03";</script>
+<script>window.COCOON_BUILD="14/12 17:17";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -5526,7 +5526,7 @@ html[data-theme]:root body .wrap.on-home .adt-h{position:absolute;left:0;right:0
 html[data-theme]:root body .wrap.on-home .adt-b{all:unset;box-sizing:border-box;position:absolute;display:flex;align-items:center;gap:7px;padding:3px 9px 3px 7px;border-radius:10px;background:color-mix(in srgb,var(--c) 24%,var(--surface));border-left:4px solid var(--c);font:600 13px var(--f-body);color:var(--ink);overflow:hidden;cursor:pointer;z-index:1}
 html[data-theme]:root body .wrap.on-home .adt-b .ad-em{width:auto;font-size:15px}html[data-theme]:root body .wrap.on-home .adt-b b{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html[data-theme]:root body .wrap.on-home .adt-b small{flex:none;font:600 11.5px var(--f-body);color:var(--muted);font-variant-numeric:tabular-nums}html[data-theme]:root body .wrap.on-home .adt-b.past{opacity:.4}
-html[data-theme]:root body .wrap.on-home .adt-now{position:absolute;left:44px;right:0;height:0;z-index:2;pointer-events:none}html[data-theme]:root body .wrap.on-home .adt-now i{position:absolute;left:0;right:0;top:-1px;height:2px;background:#FF453A}html[data-theme]:root body .wrap.on-home .adt-now i:before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:#FF453A}
+html[data-theme]:root body .wrap.on-home .adt-now{position:absolute;left:44px;right:0;height:0;z-index:2;pointer-events:none;transition:top .6s ease}html[data-theme]:root body .wrap.on-home .adt-now i{position:absolute;left:0;right:0;top:-1px;height:2px;background:#FF453A}html[data-theme]:root body .wrap.on-home .adt-now i:before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:#FF453A}
 html[data-theme]:root body .wrap.on-home .adt-now span{position:absolute;left:-44px;top:-9px;font:750 10.5px var(--f-body);color:#fff;background:#FF453A;border-radius:6px;padding:2px 4px;font-variant-numeric:tabular-nums}
 html[data-theme]:root body .wrap.on-home .adt-lab{display:flex;font:700 10.5px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 4px 8px}html[data-theme]:root body .wrap.on-home .adt-lab em{font-style:normal;margin-left:auto}
 html[data-theme]:root body .wrap.on-home .adt-chips{display:flex;flex-wrap:wrap;gap:7px}
@@ -7391,13 +7391,13 @@ function renderToday(){ const w=$("todayCard"), C=$("dayCard"), H=$("dayHead"); 
       const early=TM.filter(e=>endOf(e)<=hs*60);
       if(early.length) cad.append(el("button",{type:"button",class:"adt-fold","aria-expanded":S.adEarly?"true":"false",onclick:()=>{ S.adEarly=!S.adEarly; renderToday(); }},el("span",{text:S.adEarly?"Masquer le début de la journée":"Plus tôt · "+early.map(noEm).join(", ")}),el("i",{"aria-hidden":"true",text:"›"})));
       if(early.length&&S.adEarly) hs=Math.floor(first/60);
-      const he=Math.min(24,Math.max(Math.ceil(Math.max(...TM.map(endOf))/60),Math.ceil((nowM+1)/60),hs+3)), F=el("div",{class:"adt",style:"height:"+((he-hs)*H)+"px"});
+      const he=Math.min(24,Math.max(Math.ceil(Math.max(...TM.map(endOf))/60),Math.ceil((nowM+1)/60),hs+3)), F=el("div",{class:"adt",style:"height:"+((he-hs)*H)+"px","data-hs":hs,"data-he":he,"data-hr":Math.floor(nowM/60),"data-day":t0});
       for(let h=hs;h<he;h++) F.append(el("div",{class:"adt-h",style:"top:"+((h-hs)*H)+"px"},el("span",{text:h+"h"})));
       const its=TM.filter(e=>endOf(e)>hs*60).map(e=>{ const a=Math.max(e.m,hs*60), top=(a-hs*60)/60*H; return {e,top,ht:Math.max(28,(Math.min(endOf(e),he*60)-a)/60*H-3)}; });
       let cl=[], ends=[], cEnd=-1; const flush=()=>{ const n=ends.length; cl.forEach(x=>x.n=n); cl=[]; ends=[]; cEnd=-1; };
       for(const x of its){ if(cl.length&&x.top>=cEnd) flush(); let ln=ends.findIndex(v=>v<=x.top); if(ln<0){ ln=ends.length; ends.push(0); } ends[ln]=x.top+x.ht; x.ln=ln; cl.push(x); cEnd=Math.max(cEnd,x.top+x.ht); } flush();
       for(const x of its){ const e=x.e, past=endOf(e)<=nowM, on=!past&&e.m<=nowM;
-        F.append(el("button",{type:"button",class:"adt-b"+(past?" past":"")+(on?" on":""),style:"top:"+x.top.toFixed(1)+"px;height:"+x.ht.toFixed(1)+"px;--c:"+col(e)+";left:calc(44px + (100% - 44px) * "+x.ln+" / "+x.n+");width:calc((100% - 44px) / "+x.n+" - "+(x.n>1?4:0)+"px)","aria-label":(e.h?e.h+", ":"")+noEm(e)+(e.s?" · "+e.s:""),onclick:e.fn},em(EMO(e)),el("b",{text:noEm(e)}),x.n<3&&e.h?el("small",{text:e.h}):null)); }
+        F.append(el("button",{type:"button",class:"adt-b"+(past?" past":"")+(on?" on":""),"data-m":e.m,"data-e":endOf(e),style:"top:"+x.top.toFixed(1)+"px;height:"+x.ht.toFixed(1)+"px;--c:"+col(e)+";left:calc(44px + (100% - 44px) * "+x.ln+" / "+x.n+");width:calc((100% - 44px) / "+x.n+" - "+(x.n>1?4:0)+"px)","aria-label":(e.h?e.h+", ":"")+noEm(e)+(e.s?" · "+e.s:""),onclick:e.fn},em(EMO(e)),el("b",{text:noEm(e)}),x.n<3&&e.h?el("small",{text:e.h}):null)); }
       if(nowM>=hs*60&&nowM<=he*60) F.append(el("div",{class:"adt-now","aria-hidden":"true",style:"top:"+((nowM-hs*60)/60*H).toFixed(1)+"px"},el("span",{text:tm(nowM)}),el("i")));
       cad.append(F); }
     const tot=open0.length+done0.length;
@@ -10949,7 +10949,19 @@ try{ if(navigator.serviceWorker) navigator.serviceWorker.addEventListener("messa
 
 $("today").textContent=new Intl.DateTimeFormat("fr-FR",{weekday:"short",day:"numeric",month:"short"}).format(new Date());
 renderAll();
-setInterval(()=>{ renderFeed(); renderSecretary(); if(S.tab==="accueil"){ renderRdvAlert(); renderToday(); renderCocNote(); } },60000);
+setInterval(()=>{ try{ renderFeed(); }catch(_){} try{ renderSecretary(); }catch(_){} if(S.tab==="accueil"){ try{ renderRdvAlert(); }catch(_){} try{ renderCocNote(); }catch(_){} } },60000);
+/* (14 déc., Angel : « l'heure doit changer toute seule ») la ligne rouge de maintenant avance pile à chaque minute, sur place ;
+   la frise n'est refaite que si une chose se termine, si l'heure change ou si le jour change (aussi au retour dans l'app) */
+function adNowTick(){ if(S.tab!=="accueil"||document.hidden) return; const F=document.querySelector("#todayCard .adt"), N=new Date(), td=iso(today()), nowM=N.getHours()*60+N.getMinutes();
+  if((S.accDay||td)!==td) return;
+  if(!F){ if(S._adDay&&S._adDay!==td){ S._adDay=td; try{ renderToday(); }catch(_){} } S._adDay=td; return; }
+  S._adDay=td; const hs=+F.dataset.hs, he=+F.dataset.he, H=34;
+  if(F.dataset.day!==td||+F.dataset.hr!==Math.floor(nowM/60)||[...F.querySelectorAll(".adt-b")].some(b=>(+b.dataset.e<=nowM)!==b.classList.contains("past"))){ try{ renderToday(); }catch(_){} return; }
+  F.querySelectorAll(".adt-b").forEach(b=>b.classList.toggle("on",+b.dataset.m<=nowM&&+b.dataset.e>nowM));
+  const L=F.querySelector(".adt-now"); if(!L||nowM<hs*60||nowM>he*60){ try{ renderToday(); }catch(_){} return; }
+  L.style.top=((nowM-hs*60)/60*H).toFixed(1)+"px"; const sp=L.querySelector("span"); if(sp) sp.textContent=Math.floor(nowM/60)+":"+String(nowM%60).padStart(2,"0"); }
+(function adNowLoop(){ try{ adNowTick(); }catch(_){} const n=new Date(); setTimeout(adNowLoop,60000-(n.getSeconds()*1000+n.getMilliseconds())+40); })();
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) try{ adNowTick(); }catch(_){} }); addEventListener("pageshow",()=>{ try{ adNowTick(); }catch(_){} }); addEventListener("focus",()=>{ try{ adNowTick(); }catch(_){} });
 
 /* =====================================================================
    V3.5 — consolidation
