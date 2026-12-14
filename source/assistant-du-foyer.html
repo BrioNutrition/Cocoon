@@ -5478,6 +5478,59 @@ html #cxPage .cx-mini.cx-full .cx-q{border-radius:18px;padding:11px 15px}
 html #cxPage .cx-full .sec-ask{flex:none;margin-top:8px!important;padding:5px 5px 5px 0}
 html #cxPage .cx-full .sec-ask input[type=text]{font-size:16.5px;padding:10px 16px}
 html #cxPage .cx-full .sec-ask button{width:40px;height:40px}
+
+/* (14 déc., choix A d'Angel) Budget « courbe du mois » : grandes bulles comme l'accueil (icône jaune + titre), total en dégradé, courbe, enveloppes en anneaux */
+html[data-theme]:root body .view[data-view="budget"] #bHero{--sc:#B06BFF;--sc2:#5B6CF5;--w:var(--surface);--hero:var(--surface);--hero-ink:var(--ink);background:var(--surface)!important;color:var(--ink);border-radius:28px!important;padding:16px 16px 16px!important;gap:0!important;box-shadow:none!important;border:0!important}
+html[data-theme]:root body .view[data-view="budget"] .bz-hh{display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px!important;padding:0!important;background:none!important}
+html[data-theme]:root body .view[data-view="budget"] .bz-ti{display:flex;align-items:center;font:600 15px/1.2 var(--f-body)!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--ink)!important}
+html[data-theme]:root body .view[data-view="budget"] .bz-ti:before,html[data-theme]:root body .view[data-view="budget"] #bDepTitle:before{content:"";flex:none;display:inline-block;width:21px;height:21px;margin-right:8px;background:var(--y);-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat}
+html[data-theme="light"]:root body .view[data-view="budget"] .bz-ti:before,html[data-theme="light"]:root body .view[data-view="budget"] #bDepTitle:before{background:var(--yd)}
+html[data-theme]:root body .view[data-view="budget"] #bHero .bz-ti{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 17.5 9 11l4 3.5 7-8'/><path d='M15 6.5h5v5'/></svg>")}
+html[data-theme]:root body .view[data-view="budget"] #bEnvW .bz-ti{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a9 9 0 1 0 9 9h-9z'/><path d='M15.5 3.6A9 9 0 0 1 20.4 8.5h-4.9z'/></svg>")}
+html[data-theme]:root body .view[data-view="budget"] #bDepTitle{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M9 6h11M9 12h11M9 18h11'/><circle cx='4.5' cy='6' r='1' fill='black'/><circle cx='4.5' cy='12' r='1' fill='black'/><circle cx='4.5' cy='18' r='1' fill='black'/></svg>");display:flex;align-items:center;font:600 15px/1.2 var(--f-body)!important;letter-spacing:-.01em;color:var(--ink)}
+html[data-theme]:root body .view[data-view="budget"] .bz-nv{display:flex;gap:2px}
+html[data-theme]:root body .view[data-view="budget"] .bz-nv button{border:0;background:none;color:var(--ink);font:500 22px/1 var(--f-body);width:32px;height:32px;border-radius:50%;cursor:pointer}
+html[data-theme]:root body .view[data-view="budget"] .bz-nv button:disabled{opacity:.25;cursor:default}
+html[data-theme]:root body .view[data-view="budget"] #bHero .b-who{background:var(--sunk)!important;border-radius:12px!important;margin-bottom:12px}
+html[data-theme]:root body .view[data-view="budget"] #bHero .bz-big{margin:0!important;font-size:40px;line-height:1.05}
+html[data-theme]:root body .view[data-view="budget"] #bHero .bz-big.bz-g{background:linear-gradient(90deg,var(--sc),var(--sc2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;width:max-content;max-width:100%}
+html[data-theme]:root body .view[data-view="budget"] #bHero .bz-cmp{margin-top:4px;color:var(--muted)}
+html[data-theme]:root body .view[data-view="budget"] #bHero .bz-cmp b.down{color:#34C759}html[data-theme]:root body .view[data-view="budget"] #bHero .bz-cmp b.up{color:#FF9F0A}
+html[data-theme]:root body .view[data-view="budget"] #bHero .wgd-cv{margin:12px -4px 0}
+html[data-theme]:root body .view[data-view="budget"] #bHero .wgd-crv{display:block;width:100%;height:auto;overflow:visible}
+html[data-theme]:root body .view[data-view="budget"] #bHero .wgd-crv text{font:500 11px var(--f-body);fill:var(--muted)}
+html[data-theme]:root body .view[data-view="budget"] .bz-lg2{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--muted)}
+html[data-theme]:root body .view[data-view="budget"] .bz-lg2 i{display:inline-block;width:14px;margin-right:6px;vertical-align:middle}
+html[data-theme]:root body .view[data-view="budget"] .bz-lg2 i.c{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--sc),var(--sc2))}
+html[data-theme]:root body .view[data-view="budget"] .bz-lg2 i.p{border-top:2px dotted var(--muted)}
+html[data-theme]:root body .view[data-view="budget"] .bz-lg2 i.e{border-top:2px dashed var(--sc2)}
+html[data-theme]:root body .view[data-view="budget"] #bBalanceWrap .bal{background:var(--surface)!important;border-radius:28px!important;box-shadow:none!important;border:0!important;padding:10px 12px 10px 14px}
+html[data-theme]:root body .view[data-view="budget"] #bEnvW:not(:empty),html[data-theme]:root body .view[data-view="budget"] #bDepWrap{background:var(--surface);border-radius:28px;padding:16px;margin-top:12px}
+html[data-theme]:root body .view[data-view="budget"] #bEnvW .bz-sec{text-transform:none;letter-spacing:0}
+html[data-theme]:root body .view[data-view="budget"] #bEnvW .bz-lnk{color:var(--y);font-weight:600;font-size:14px}
+html[data-theme="light"]:root body .view[data-view="budget"] #bEnvW .bz-lnk{color:var(--yd)}
+html[data-theme]:root body .view[data-view="budget"] .bz-env3{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+html[data-theme]:root body .view[data-view="budget"] .bz-er{--tr:color-mix(in srgb,var(--ink) 12%,transparent);align-items:center!important;text-align:center!important;gap:0!important;background:var(--sunk)!important;border-radius:18px!important;padding:12px 4px 10px!important;box-shadow:none!important}
+html[data-theme="light"]:root body .view[data-view="budget"] .bz-er{background:#F3F2EF!important}
+html[data-theme]:root body .view[data-view="budget"] .bz-er.on{outline:2px solid var(--c);outline-offset:-2px}
+html[data-theme]:root body .view[data-view="budget"] .bz-er .wgd-rg{position:relative;flex:none;margin-bottom:6px}
+html[data-theme]:root body .view[data-view="budget"] .bz-er .wgd-rg svg{display:block}
+html[data-theme]:root body .view[data-view="budget"] .bz-er .wgd-ri{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+html[data-theme]:root body .view[data-view="budget"] .bz-er .bz-re{font-size:24px;line-height:1}
+html[data-theme]:root body .view[data-view="budget"] .bz-er .bz-ea{display:block;font:700 15px/1.2 var(--f-body);font-variant-numeric:tabular-nums;color:var(--ink)}
+html[data-theme]:root body .view[data-view="budget"] .bz-er .bz-ea.over{color:#FF453A}
+html[data-theme]:root body .view[data-view="budget"] .bz-er .bz-en{display:block;font-size:12.5px;color:var(--ink);opacity:.85;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+html[data-theme]:root body .view[data-view="budget"] .bz-er .bz-ep{display:block;font-size:11.5px;color:var(--muted)}
+html[data-theme]:root body .view[data-view="budget"] #bDepWrap>.sec-title{margin:0 0 4px!important}
+html[data-theme]:root body .view[data-view="budget"] #bDepWrap .bz-card{background:transparent!important;border-radius:0!important;box-shadow:none!important}
+html[data-theme]:root body .view[data-view="budget"] #bDepWrap .bz-dh,html[data-theme]:root body .view[data-view="budget"] #bDepWrap .bz-r{padding-left:0;padding-right:0}
+html[data-theme]:root body .view[data-view="budget"] #bDepWrap .bz-card+.bz-card{margin-top:6px;border-top:1px solid var(--line)}
+html[data-theme]:root body .view[data-view="budget"] #bDepTitle{text-transform:none!important;letter-spacing:-.01em!important;margin:0}
+html[data-theme]:root body .view[data-view="budget"] #bBalanceWrap .bal-row{flex-wrap:nowrap;gap:8px!important}
+html[data-theme]:root body .view[data-view="budget"] #bBalanceWrap .bal-row>span{white-space:nowrap;font-size:14.5px}
+html[data-theme]:root body .view[data-view="budget"] #bBalanceWrap .bal-row>b{margin-left:auto;white-space:nowrap;font-size:15.5px}
+html[data-theme]:root body .view[data-view="budget"] #bBalanceWrap .bal-row>.btn{flex:none;white-space:nowrap;padding:6px 10px!important}
+html[data-theme]:root body .view[data-view="budget"] details.b-vol{border-radius:22px!important;box-shadow:none!important}
 </style>
 
 <div class="boot" id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-c"><div class="bt-logo-w"><i></i><i></i><img class="bt-logo" id="bootLogo" alt="" width="132" height="132"></div><div class="bt-name" id="bootName">Cocoon</div><div class="bt-dots"><i></i><i></i><i></i></div><script>try{if(localStorage.getItem("cocoon.bootSeen"))document.getElementById("boot").classList.add("quick")}catch(e){}</script></div></div>
@@ -5774,7 +5827,7 @@ html #cxPage .cx-full .sec-ask button{width:40px;height:40px}
           <button type="button" class="b-add" id="bAddCr"><span style="--stripe:#B9A8F0"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true"><path class="gb" d="M12 2.6 2.4 7.4v2.2h19.2V7.4z"/><rect class="gb" x="4" y="10.8" width="3" height="7" rx=".8"/><rect class="gb" x="10.5" y="10.8" width="3" height="7" rx=".8"/><rect class="gb" x="17" y="10.8" width="3" height="7" rx=".8"/><rect class="gb" x="2.4" y="19" width="19.2" height="2.6" rx="1.2"/></svg></span><b>Crédit</b><small>Prêt en cours</small></button>
     </div>
     <form class="b-form" id="bForm" hidden autocomplete="off"></form>
-    <div class="sub"><div class="sec-title"><h2 id="bDepTitle">Le fil du mois</h2><span class="muted" style="font-size:13px" id="bDepCount"></span></div><div class="list b-list b-frise" id="bDeps"></div></div>
+    <div class="sub bz-bub" id="bDepWrap"><div class="sec-title"><h2 id="bDepTitle">Le fil du mois</h2><span class="muted" style="font-size:13px" id="bDepCount"></span></div><div class="list b-list b-frise" id="bDeps"></div></div>
     <details class="b-vol" id="bVolRec"><summary>Récurrent et crédits<em id="bSubsTotal"></em></summary><div class="b-vol-in"><div class="list b-list" id="bSubs"></div><div class="sub" id="bCreditsWrap"></div></div></details>
     <details class="b-vol" id="bVolCat"><summary>Catégories et objectifs<em id="bCatMois"></em></summary><div class="b-vol-in"><div class="sub" id="bCatsWrap"></div></div></details>
   </section>
@@ -8837,11 +8890,14 @@ function wgdRing(p,size,sw,inner){ const id="wgg"+(++WGD_N), r=(size-sw)/2, c=2*
   d.innerHTML='<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sc)"/><stop offset="1" style="stop-color:var(--sc2)"/></linearGradient></defs><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" style="stroke:var(--tr)" stroke-width="'+sw+'"/>'+(v>0?'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="url(#'+id+')" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+(c*v).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 '+size/2+' '+size/2+')"/>':'')+'</svg>';
   const ri=el("div",{class:"wgd-ri"}); (inner||[]).forEach(x=>x&&ri.append(x)); d.append(ri); return d; }
 /* (14 déc., choix B d'Angel) Budget « courbe du mois » : dépense cumulée jour après jour, le mois d'avant en pointillés, la projection */
-function wgdCurve(){ const t=today(), Y=t.getFullYear(), M=t.getMonth(), day=t.getDate(), dim=new Date(Y,M+1,0).getDate(), pd=new Date(Y,M,0).getDate();
+function wgdCurve(){ const t=today(); return budCurve(new Date(t.getFullYear(),t.getMonth(),1),x=>x.montant,t.getDate()); }
+/* (14 déc., choix A d'Angel) même courbe pour la page Budget : mois affiché, montant au choix (foyer ou ma part) */
+function budCurve(M0,amt,day){ const Y=M0.getFullYear(), M=M0.getMonth(), dim=new Date(Y,M+1,0).getDate(), pd=new Date(Y,M,0).getDate();
   const cd=new Array(dim+1).fill(0), pv=new Array(pd+1).fill(0); let hasPrev=false;
   for(const x of (S.depenses||[])){ if(x.type==="rembt"||!x.date) continue; const z=parse(x.date);
-    if(z.getFullYear()===Y&&z.getMonth()===M) cd[z.getDate()]+=x.montant;
-    else { const q=new Date(Y,M-1,1); if(z.getFullYear()===q.getFullYear()&&z.getMonth()===q.getMonth()){ pv[z.getDate()]+=x.montant; hasPrev=true; } } }
+    const mv=amt(x); if(!mv) continue;
+    if(z.getFullYear()===Y&&z.getMonth()===M) cd[z.getDate()]+=mv;
+    else { const q=new Date(Y,M-1,1); if(z.getFullYear()===q.getFullYear()&&z.getMonth()===q.getMonth()){ pv[z.getDate()]+=mv; hasPrev=true; } } }
   const cur=[], prev=[]; let a=0; for(let i=1;i<=day;i++){ a+=cd[i]; cur.push([i,a]); }
   let c=0, prevAt=0; if(hasPrev) for(let i=1;i<=pd;i++){ c+=pv[i]; prev.push([Math.min(i,dim),c]); if(i<=day) prevAt=c; }
   return {cur:a,cur0:cur,prev,prevAt:hasPrev?prevAt:0,dim,day}; }
@@ -9377,20 +9433,22 @@ function renderBudget(){
   const amtOf=d=>persoOut(d)?0:who==="moi"?shareOf(d,me):d.montant;
   const mois=new Intl.DateTimeFormat("fr-FR",M0.getFullYear()===today().getFullYear()?{month:"long"}:{month:"long",year:"numeric"}).format(M0), quand=cur?"ce mois-ci":"en "+mois;
   const mine=month.filter(d=>amtOf(d)>0), hTot=mine.reduce((a,d)=>a+amtOf(d),0);
+  /* (14 déc., choix A d'Angel) Budget « courbe du mois » : bulle comme l'accueil (icône jaune + mois, ‹ › à droite), Foyer / Moi, total en dégradé, courbe */
+  h.append(el("div",{class:"bz-mn bz-hh"},el("b",{class:"bz-ti",text:mois.replace(/^./,x=>x.toUpperCase())+(who==="moi"?" · ta part":"")}),
+    el("span",{class:"bz-nv"},el("button",{type:"button","aria-label":"Mois précédent",text:"‹",disabled:off<=-36||null,onclick:()=>{ S.bMonth=off-1; renderBudget(); }}),el("button",{type:"button","aria-label":"Mois suivant",text:"›",disabled:cur||null,onclick:()=>{ S.bMonth=Math.min(0,off+1); renderBudget(); }}))));
   if(duo) h.append(segAnim(el("div",{class:"b-who",role:"group","aria-label":"Budget affiché"},...[["foyer","Foyer"],["moi","Moi"]].map(([k,l])=>el("button",{type:"button","aria-pressed":String(who===k),text:l,onclick:()=>{ S.bWho=k; renderBudget(); }}))),"who"));
-  /* Budget « relevé de compte » (30 oct., choix A d'Angel) : mois, total, comparaison avec le mois d'avant à la même date, barre des catégories */
-  h.append(el("div",{class:"bz-mn"},el("button",{type:"button","aria-label":"Mois précédent",text:"‹",disabled:off<=-36||null,onclick:()=>{ S.bMonth=off-1; renderBudget(); }}),
-    el("b",{text:mois.replace(/^./,x=>x.toUpperCase())+(who==="moi"?" · ta part":"")}),el("button",{type:"button","aria-label":"Mois suivant",text:"›",disabled:cur||null,onclick:()=>{ S.bMonth=Math.min(0,off+1); renderBudget(); }})));
-  h.append(el("div",{class:"bz-big"+(hTot?"":" z"),text:hTot?money(hTot):"Aucune dépense"}));
+  h.append(el("div",{class:"bz-big"+(hTot?" bz-g":" z"),text:hTot?money(hTot):"Aucune dépense"}));
   { const P0=new Date(M0.getFullYear(),M0.getMonth()-1,1), pDim=new Date(P0.getFullYear(),P0.getMonth()+1,0).getDate(), lim=cur?Math.min(today().getDate(),pDim):pDim;
     const pEnd=new Date(P0.getFullYear(),P0.getMonth(),lim+1).getTime(), prevT=deps.filter(d=>{ const t=parse(d.date).getTime(); return t>=P0.getTime()&&t<pEnd; }).reduce((a,d)=>a+amtOf(d),0);
     const pm=new Intl.DateTimeFormat("fr-FR",{month:"long"}).format(P0), cmp=el("div",{class:"bz-cmp"});
     if(prevT>0&&hTot>0){ const pc=Math.round((hTot-prevT)/prevT*100); cmp.append(el("b",{class:pc>0?"up":"down",text:(pc>0?"▲ ":pc<0?"▼ ":"= ")+Math.abs(pc)+"%"})," par rapport à "+pm+(cur?" à la même date":"")); }
     else cmp.append(mine.length?mine.length+" dépense"+(mine.length>1?"s":"")+" "+quand:(cur?"Rien de noté ce mois-ci":"Rien de noté "+quand));
     h.append(cmp); }
-  { const by={}; for(const d of mine){ const c=BCAT[d.cat]?d.cat:"autre"; by[c]=(by[c]||0)+amtOf(d); } const L=Object.entries(by).sort((a,b)=>b[1]-a[1]);
-    if(L.length){ h.append(el("div",{class:"bz-stk","aria-hidden":"true"},...L.map(([c,v])=>{ const i=el("i"); i.style.flex=String(v); i.style.background=BCAT[c].c; return i; })),
-      el("div",{class:"bz-lg"},...L.slice(0,4).map(([c])=>el("span",{},el("i",{style:"background:"+BCAT[c].c}),BCAT[c].nom)))); } }
+  { const dim=new Date(M0.getFullYear(),M0.getMonth()+1,0).getDate(), C=budCurve(M0,amtOf,cur?today().getDate():off<0?dim:0);
+    if(C.cur0.some(x=>x[1]>0)||C.prev.some(x=>x[1]>0)){ let est=0; if(cur){ const E=monthEst(); est=E.est&&tot?Math.round(E.est*(hTot/tot)):0; }
+      h.append(wgdCurveSvg(C,{est},326,118,true));
+      const P0=new Date(M0.getFullYear(),M0.getMonth()-1,1), cap=x=>x.charAt(0).toUpperCase()+x.slice(1), mN=d=>cap(new Intl.DateTimeFormat("fr-FR",{month:"long"}).format(d));
+      h.append(el("div",{class:"bz-lg2"},el("span",{},el("i",{class:"c"}),mN(M0)),C.prev.length?el("span",{},el("i",{class:"p"}),mN(P0)):null,est>C.cur?el("span",{},el("i",{class:"e"}),"≈ "+eurR(est)+" fin du mois"):null)); } }
   $("nBudget").textContent=soon.length; $("nBudget").hidden=!soon.length;
   setTimeout(bookRecurring,0); setTimeout(crBook,0);
   renderCredits();
@@ -9412,13 +9470,15 @@ function renderBudget(){
     const by={}; for(const d of mine){ const c=BCAT[d.cat]?d.cat:"autre"; by[c]=(by[c]||0)+amtOf(d); }
     for(const k of Object.keys(obj)) if(obj[k]>0&&BCAT[k]&&!(k in by)&&who==="foyer") by[k]=0;
     const L=Object.entries(by).sort((a,b)=>b[1]-a[1]);
-    if(L.length){ const g=el("div",{class:"bz-env"});
+    if(L.length){ const g=el("div",{class:"bz-env bz-env3"});
       for(const [c,v] of L){ const C=BCAT[c], goal=who==="foyer"?obj[c]||0:0, pc=goal?v/goal:(hTot?v/hTot:0);
-        g.append(el("button",{type:"button",class:"bz-e"+(fCur===c?" on":""),style:"--c:"+C.c,"aria-pressed":String(fCur===c),onclick:()=>{ S.bc=Object.assign(S.bc||{},{f:fCur===c?"all":"c:"+c}); haptic(5); renderBudget(); }},
-          el("span",{class:"bz-eh"},el("i",{"aria-hidden":"true",text:BEMO[c]||"💶"}),el("b",{text:C.nom})),
-          el("span",{class:"bz-ea"},moneyR(v),goal?el("small",{text:" / "+moneyR(goal)}):el("small",{text:hTot?" · "+Math.round(v/hTot*100)+"% du mois":""})),
-          el("span",{class:"bz-eb"},el("i",{class:goal&&pc>=1?"over":goal&&pc>=.8?"near":"",style:"width:"+Math.max(3,Math.min(100,Math.round(pc*100)))+"%"})))); }
-      ew.append(el("p",{class:"bz-sec"},el("span",{text:"Enveloppes"}),isAdmin()&&!S.readOnly?el("button",{type:"button",class:"bz-lnk",text:Object.keys(obj).some(k=>obj[k]>0)?"Plafonds ›":"Fixer des plafonds ›",onclick:()=>{ const v=$("bVolCat"); if(v){ v.open=true; setTimeout(()=>v.scrollIntoView({behavior:"smooth",block:"start"}),60); } }}):null),g); } }
+        /* (14 déc., choix A d'Angel) une enveloppe = un anneau à la couleur de sa catégorie (rouge si le plafond est dépassé), emoji au centre */
+        const over=goal&&pc>=1, c1=over?"#FF453A":C.c, c2=over?"#C7253A":"color-mix(in oklch,"+C.c+" 72%,#2A2470)";
+        const rg=wgdRing(pc,70,8,[el("span",{class:"bz-re","aria-hidden":"true",text:BEMO[c]||"💶"})]); rg.style.setProperty("--sc",c1); rg.style.setProperty("--sc2",c2);
+        g.append(el("button",{type:"button",class:"bz-e bz-er"+(fCur===c?" on":""),style:"--c:"+C.c,"aria-pressed":String(fCur===c),"aria-label":C.nom+" : "+moneyR(v)+(goal?" sur "+moneyR(goal):""),onclick:()=>{ S.bc=Object.assign(S.bc||{},{f:fCur===c?"all":"c:"+c}); haptic(5); renderBudget(); }},
+          rg,el("b",{class:"bz-ea"+(over?" over":""),text:moneyR(v)}),el("small",{class:"bz-en",text:C.nom}),
+          el("small",{class:"bz-ep",text:goal?"sur "+moneyR(goal):hTot?Math.round(v/hTot*100)+"% du mois":""}))); }
+      ew.append(el("p",{class:"bz-sec bz-hh"},el("span",{class:"bz-ti",text:"Enveloppes"}),isAdmin()&&!S.readOnly?el("button",{type:"button",class:"bz-lnk",text:Object.keys(obj).some(k=>obj[k]>0)?"Plafonds ›":"Fixer des plafonds ›",onclick:()=>{ const v=$("bVolCat"); if(v){ v.open=true; setTimeout(()=>v.scrollIntoView({behavior:"smooth",block:"start"}),60); } }}):null),g); } }
   // récurrent (volet)
   const crN=(S.credits||[]).length;
   $("bSubsTotal").textContent=subs.length||crN?(subs.length?money(subTot)+" / mois":"")+(crN?(subs.length?" · ":"")+crN+" crédit"+(crN>1?"s":""):""):"";
