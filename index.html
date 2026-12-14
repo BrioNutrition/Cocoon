@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="14/12 22:00";</script>
+<script>window.COCOON_BUILD="14/12 22:11";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -5628,6 +5628,52 @@ html[data-theme]:root body .view[data-view="budget"] #bBalanceWrap .bal-row>span
 html[data-theme]:root body .view[data-view="budget"] #bBalanceWrap .bal-row>b{margin-left:auto;white-space:nowrap;font-size:15.5px}
 html[data-theme]:root body .view[data-view="budget"] #bBalanceWrap .bal-row>.btn{flex:none;white-space:nowrap;padding:6px 10px!important}
 html[data-theme]:root body .view[data-view="budget"] details.b-vol{border-radius:22px!important;box-shadow:none!important}
+
+/* (14 déc., choix B d'Angel) Épargne : cagnottes dans le Budget + fiches */
+html[data-theme]:root body .view[data-view="budget"] #bEpW{background:var(--surface);border-radius:28px;padding:16px;margin-top:12px}
+#bEpW,.ep-sheet{--sc:#34D399;--sc2:#0EA5A4;--tr:color-mix(in srgb,var(--ink) 12%,transparent)}
+html[data-theme]:root body .view[data-view="budget"] #bEpW .bz-sec{text-transform:none;letter-spacing:0}
+html[data-theme]:root body .view[data-view="budget"] #bEpW .bz-lnk{color:var(--y);font-weight:600;font-size:14px;border:0;background:none;cursor:pointer}
+html[data-theme="light"]:root body .view[data-view="budget"] #bEpW .bz-lnk{color:var(--yd)}
+html[data-theme]:root body .view[data-view="budget"] #bEpW .bz-ti{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M10.6 4.6c2.5-.4 5.1.2 7 1.7l2-1.1-.5 2.8c.8 1 1.3 2.1 1.4 3.3h.9v3h-1.3c-.5 1-1.3 1.9-2.3 2.6v2.6h-2.4l-.3-1.1c-1.2.2-2.6.2-3.8 0l-.3 1.1H8.6v-2.8C4.9 15.4 3.6 13.3 3.6 11.4c0-3.4 3-6.3 7-6.8z'/><path d='M9.4 8.3h3.6'/></svg>")}
+.ep-big{font:800 30px/1.05 var(--f-body);letter-spacing:-.03em;background:linear-gradient(90deg,var(--sc),var(--sc2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums;width:max-content;max-width:100%}
+.ep-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.ep-top small{color:var(--muted);font-size:13px}
+.ep-list{display:flex;flex-direction:column;gap:8px}
+.ep-c{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--sunk);border-radius:18px;padding:10px 12px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+html[data-theme="light"] .ep-c{background:#F3F2EF}
+.ep-c .wgd-rg,.ep-sheet .wgd-rg{position:relative;flex:none}.ep-c .wgd-rg svg,.ep-sheet .wgd-rg svg{display:block}
+.ep-c .wgd-ri,.ep-sheet .wgd-ri{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ep-re{font-size:22px;line-height:1}.ep-re.big{font-size:42px}
+.ep-ct{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ep-ct>b{font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep-am strong{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.ep-am small{color:var(--muted);font-size:13px}
+.ep-sub{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep-cv{font-style:normal;color:var(--muted);font-size:20px;flex:none}
+.ep-tip{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--sc) 15%,transparent);border-radius:14px;padding:8px 6px 8px 12px;margin:0 0 10px;font-size:13.5px;line-height:1.3}
+.ep-tip-t{flex:1;min-width:0}
+.ep-tip-b{flex:none;border:0;background:var(--y);color:#1C1B2E;font:700 13px var(--f-body);padding:7px 11px;border-radius:999px;white-space:nowrap;cursor:pointer}
+.ep-tip-x{flex:none;border:0;background:none;color:var(--muted);font-size:20px;width:28px;height:28px;cursor:pointer}
+.ep-empty{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.ep-empty b{font-size:15px}.ep-empty span{color:var(--muted);font-size:13.5px;line-height:1.4}
+.ep-cta{margin-top:6px;border:0;background:var(--y);color:#1C1B2E;font:700 14px var(--f-body);padding:10px 16px;border-radius:999px;cursor:pointer}
+.ep-hero{display:flex;align-items:center;gap:16px;padding:16px 18px 16px 32px}
+.ep-hs{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ep-sheet .ep-big{font-size:32px}
+.ep-hs small{color:var(--muted);font-size:13.5px}.ep-hs .ep-need{color:var(--ink);font-weight:600;font-size:13px}.ep-hs .ep-need.ok{color:#34C759}
+.ep-acts{display:flex;gap:10px;margin:14px 0 2px}
+.ep-acts button{flex:1;border:0;border-radius:14px;padding:13px 8px;font:700 15px var(--f-body);cursor:pointer}
+.ep-put{background:var(--y);color:#1C1B2E}.ep-take{background:var(--sunk);color:var(--ink)}.ep-take:disabled{opacity:.4;cursor:default}
+.ep-v{display:flex;align-items:center;gap:10px}
+.ep-vt{flex:1;min-width:0;display:flex;flex-direction:column}.ep-vt b{font-size:14.5px;font-weight:600}.ep-vt small{font-size:12px;color:var(--muted)}
+.ep-vm{font-weight:700;color:#34C759;white-space:nowrap;font-variant-numeric:tabular-nums}.ep-vm.neg{color:var(--ink)}
+.ep-vx{flex:none;border:0;background:none;color:var(--muted);font:600 18px var(--f-body);min-width:28px;height:28px;cursor:pointer}.ep-vx.sure{font-size:12.5px;color:#FF453A}
+.ep-note{margin:6px 6px 0;font-size:13px;color:var(--muted)}
+.ep-emos{display:flex;flex-wrap:wrap;gap:6px;padding:14px 18px 0 32px}
+.ep-emos button{width:40px;height:40px;border-radius:12px;border:0;background:color-mix(in srgb,var(--ink) 7%,transparent);font-size:21px;cursor:pointer;padding:0}
+.ep-emos button[aria-pressed="true"]{outline:2px solid var(--y);outline-offset:-2px;background:color-mix(in srgb,var(--y) 18%,transparent)}
+.ep-sugs{display:flex;gap:6px;overflow-x:auto;margin:10px 0 0;scrollbar-width:none}.ep-sugs::-webkit-scrollbar{display:none}.ep-sugs .pchip{flex:none;background:var(--surface);border:0;border-radius:999px;padding:8px 13px;font:600 14px var(--f-body);color:var(--ink)}
+.ep-mvr{display:flex;align-items:center;gap:10px;padding:14px 18px 4px 32px!important;min-height:0!important}.ep-mvr>b{flex:1;font-size:16px}.ep-mve{font-size:24px}
+.ep-mvs{margin:0;padding:0 18px 14px 32px;font-size:13px;color:var(--muted)}
 </style>
 
 <div class="boot" id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-c"><div class="bt-logo-w"><i></i><i></i><img class="bt-logo" id="bootLogo" alt="" width="132" height="132"></div><div class="bt-name" id="bootName">Cocoon</div><div class="bt-dots"><i></i><i></i><i></i></div><script>try{if(localStorage.getItem("cocoon.bootSeen"))document.getElementById("boot").classList.add("quick")}catch(e){}</script></div></div>
@@ -5920,6 +5966,7 @@ html[data-theme]:root body .view[data-view="budget"] details.b-vol{border-radius
     <div class="b-hero" id="bHero"></div>
     <div class="sub b-owe" id="bBalanceWrap"></div>
     <div class="bz-envw" id="bEnvW"></div>
+    <div class="bz-epw" id="bEpW"></div>
     <div class="b-actions">
       <button type="button" class="b-add" id="bAddDep"><span style="--stripe:#FF9C80"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true"><circle class="gb" cx="12" cy="12" r="10"/><path class="gl" d="M15.6 8.4a4.6 4.6 0 1 0 0 7.2M7.2 10.8h6M7.2 13.2h6"/></svg></span><b>Dépense</b><small>Achat ponctuel</small></button>
       <button type="button" class="b-add" id="bAddSub"><span style="--stripe:#8FB8FF"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true"><path class="gb" d="M4.01 9.09A8.5 8.5 0 0 1 18.96 7.12L16.83 8.62A5.9 5.9 0 0 0 6.46 9.98zM19.70 6.61L20.19 11.15L16.10 9.13zM19.99 14.91A8.5 8.5 0 0 1 5.04 16.88L7.17 15.38A5.9 5.9 0 0 0 17.54 14.02zM4.30 17.39L3.81 12.85L7.90 14.87z"/></svg></span><b>Récurrent</b><small>Chaque mois</small></button>
@@ -8778,7 +8825,8 @@ const WG={
   papiers:{t:"Papiers",ic:"file",c:"#FF9CB0",go:"documents",d:"ce qui expire bientôt"},
   semaine:{t:"Semaine du foyer",ic:"check",c:"#3CC37A",go:"foyer",d:"tâches faites, avec une jauge"},
   anniv:{t:"Anniversaires",ic:"cake",c:"#FFC94A",go:null,d:"le prochain"},
-  evenement:{t:"Événement spécial",ic:"party",c:"#FF9C80",go:null,d:"le prochain, et ce qu'il reste à préparer"}};
+  evenement:{t:"Événement spécial",ic:"party",c:"#FF9C80",go:null,d:"le prochain, et ce qu'il reste à préparer"},
+  epargne:{t:"Épargne",ic:"euro",c:"#34D399",go:"budget",d:"ce qui est mis de côté, avec une jauge"}};
 const WGF={
   courses:'<path d="M2 3.2c0-.6.4-1 1-1h1.6c.8 0 1.5.6 1.7 1.4l.3 1.4h13.8c1 0 1.7 1 1.4 1.9l-1.8 6.4c-.3 1-1.2 1.7-2.2 1.7H8.6l.3 1.3h9.6a1 1 0 1 1 0 2H8.1c-.5 0-.9-.3-1-.8L4.4 4.2H3c-.6 0-1-.4-1-1z"/><circle cx="9.5" cy="20.3" r="1.9"/><circle cx="17" cy="20.3" r="1.9"/>',
   papiers:'<path fill-rule="evenodd" d="M6.5 1.8h7.3l6.2 6.2v12.7c0 .8-.7 1.5-1.5 1.5h-12c-.8 0-1.5-.7-1.5-1.5V3.3c0-.8.7-1.5 1.5-1.5zM13 3.6V8c0 .5.4.9.9.9h4.4zM8.5 12.2h7v1.6h-7zm0 3.6h5v1.6h-5z"/>',
@@ -8917,7 +8965,7 @@ function wgMarquee(root){ requestAnimationFrame(()=>{ for(const e of root.queryS
   const t=e.textContent; e.textContent=""; e.classList.add("mq-on"); const sp=el("span",{class:"mq",text:t}); e.append(sp);
   const dx=sp.scrollWidth-e.clientWidth+(parseFloat(getComputedStyle(e).paddingRight)||0); if(dx<=2){ e.classList.remove("mq-on"); e.textContent=t; continue; }
   sp.style.setProperty("--dx",-Math.ceil(dx+4)+"px"); sp.style.animationDuration=(3.2+dx/28).toFixed(1)+"s"; } }); }
-function wgGo(k,D){ if(k==="evenement"){ if(D&&D.evid) openEvent(D.evid); else openEvents(); return; } const w=WG[k]; if(k==="papiers"&&D&&D.did){ goDoc(S.docs.find(x=>x.id===D.did)); return; } if(k==="anniv"){ if(D&&D.mid) openMemberSheet(D.mid); return; } if(w.sec) S.mSec=w.sec; setTab(w.go); renderHeader(); window.scrollTo({top:0}); }
+function wgGo(k,D){ if(k==="epargne"){ setTab("budget"); renderHeader(); setTimeout(()=>{ const e=$("bEpW"); if(e) e.scrollIntoView({behavior:"smooth",block:"start"}); },150); return; } if(k==="evenement"){ if(D&&D.evid) openEvent(D.evid); else openEvents(); return; } const w=WG[k]; if(k==="papiers"&&D&&D.did){ goDoc(S.docs.find(x=>x.id===D.did)); return; } if(k==="anniv"){ if(D&&D.mid) openMemberSheet(D.mid); return; } if(w.sec) S.mSec=w.sec; setTab(w.go); renderHeader(); window.scrollTo({top:0}); }
 /* Petite vibration : API Vibration (Android) ou interrupteur natif (iPhone, iOS 18+) */
 function haptic(ms){ try{ if(window.__nt&&window.__nt.haptic){ window.__nt.haptic({style:(ms||12)>=12?"medium":"light"}).catch(()=>{}); return; } }catch(_){} try{ if(navigator.vibrate&&navigator.vibrate(ms||12)) return; }catch(_){}
   try{ let l=document.getElementById("hpLbl"); if(!l){ const i=document.createElement("input"); i.type="checkbox"; i.setAttribute("switch",""); i.id="hpSw"; i.tabIndex=-1; i.setAttribute("aria-hidden","true");
@@ -8960,7 +9008,7 @@ function sortable(box,sel,done,o){ o=o||{}; const lp=o.lp==null?380:o.lp; let it
   box.addEventListener("contextmenu",e=>{ if(it) e.preventDefault(); }); }
 function wgSig(){ try{ return wgList().map(x=>{ const w=WG[x.k]; return w?wgTile(x.k,w,wgX(x.k),!!x.l).outerHTML:""; }).join("")+"|"+(document.documentElement.dataset.theme||""); }catch(_){ return String(Math.random()); } }
 /* (12 nov., Angel : « des widgets exclusifs ») chaque widget a son propre dessin, dans le style des tuiles du Foyer (dégradé pastel, grande icône en fond, texte noir) */
-const WGX_HK={repas:"repas",courses:"courses",budget:"budget",papiers:"documents",semaine:"foyer",anniv:"evenements",evenement:"evenements"};
+const WGX_HK={repas:"repas",courses:"courses",budget:"budget",papiers:"documents",semaine:"foyer",anniv:"evenements",evenement:"evenements",epargne:"epargne"};
 function wgRepasDays(){ const h=new Date().getHours(), sl0=repasSlots(), sl=sl0.filter(x=>x!=="matin").length?sl0.filter(x=>x!=="matin"):sl0, out=[];
   for(let d=0;d<7;d++){ const dd=new Date(today().getFullYear(),today().getMonth(),today().getDate()+d), dt=iso(dd); let tot=0,ok=0;
     for(const x of sl){ if(d===0&&((x==="matin"&&h>=10)||(x==="midi"&&h>=14)||(x==="soir"&&h>=21))) continue; tot++; if(repasOf(dt,x)) ok++; }
@@ -9055,6 +9103,10 @@ function wgTile(k,w,D,wide){ const hk=WGX_HK[k]||"foyer", G=WGD_G[k==="anniv"?"a
     else { const P=evProg(ev), rg=wgdRing(P.tot?P.done/P.tot:0,R,SW,[el("span",{class:"wgd-emo",text:evT(ev).e})]), cd=gr(evJ(ev),wide?"big":"");
       if(wide) b.append(head(ev.titre||evT(ev).n),el("div",{class:"wgd-row"},rg,el("div",{class:"wgd-side"},cd,sm(P.tot?P.done+" étape"+(P.done>1?"s":"")+" sur "+P.tot:evDates(ev)))));
       else b.append(head(ev.titre||evT(ev).n),cen(rg),one(cd)); } }
+  else if(k==="epargne"){ const L=epVis(), t=L.reduce((a,c)=>a+epTot(c),0), o=L.reduce((a,c)=>a+(c.objectif||0),0), nb=L.length+" cagnotte"+(L.length>1?"s":"");
+    const rg=wgdRing(o?t/o:(t>0?1:0),R,SW,[el("span",{class:"wgd-emo",text:"🐷"})]);
+    if(wide) b.append(head("Épargne"),el("div",{class:"wgd-row"},rg,el("div",{class:"wgd-side"},gr(moneyR(t),"big"),sm(!L.length?"Aucune cagnotte":o?"sur "+moneyR(o)+" · "+nb:nb))));
+    else b.append(head("Épargne"),cen(rg),one(gr(moneyR(t)))); }
   else b.append(head(w.t),el("b",{class:"wgd-t3",text:String(D.big||"")}),el("span",{class:"wgd-m",text:String(D.small||"")}));
   return b; }
 /* (13 nov., Angel) accueil : pages « Cocoon » (infos) et « Mes raccourcis » autour des applications */
@@ -9514,6 +9566,146 @@ function renderAccWho(){
   if(!totDone) card.append(el("div",{class:"acc-sub",text:"Personne n'a encore validé de tâche du foyer cette semaine."}));
   w.append(card);
 }
+/* ===== Épargne (14 déc., choix B d'Angel : cagnottes avec épargne automatique) — collection « cagnottes »
+   {nom, emoji, objectif (centimes|null), date (iso|null), prive, par, creeLe, versements:[{id, m (centimes, négatif = retrait), par, date, at, auto ("AAAA-MM"|null)}],
+    auto:{on, m, jour}, autoDepuis "AAAA-MM"} ; pas comptée dans les dépenses ; le versement automatique est inscrit par le téléphone du créateur (epBook) */
+const EP_EMO=["🐷","🏖️","✈️","🚗","🏠","🎄","🎁","🛟","👶","🎓","💍","💻"], EP_SUG=[["🏖️","Vacances"],["🛟","Coup dur"],["🎄","Noël"],["🚗","Voiture"],["🏠","Travaux"]];
+WGD_G.epargne=["#34D399","#0EA5A4"]; HUB_SC.epargne="#22C3A0";
+HUB_FI.epargne='<path d="M10.6 4.2c2.6-.4 5.4.2 7.3 1.8l1.9-1.1c.4-.2.9.1.8.6l-.5 2.6c.8 1 1.3 2.2 1.4 3.4h.7c.5 0 .8.4.8.8v2.5c0 .4-.3.8-.8.8h-1c-.5 1-1.3 1.9-2.3 2.6v2.4c0 .6-.5 1.1-1.1 1.1h-1.9c-.5 0-1-.4-1.1-.9l-.2-.9c-1.2.2-2.5.2-3.7 0l-.2.9c-.1.5-.6.9-1.1.9H7.5c-.6 0-1.1-.5-1.1-1.1v-2.6C4.2 17.1 2.8 14.9 2.8 12.4c0-4 3.4-7.6 7.8-8.2z"/><circle class="f" cx="16.6" cy="10.4" r="1.1"/><path class="d" d="M9.3 7.9h4"/>';
+const epVis=()=>(S.cagnottes||[]).filter(c=>!c.prive||c.par===meId());
+const epTot=c=>(c.versements||[]).reduce((a,v)=>a+(+v.m||0),0);
+const epMk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+const epId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const epMoisTxt=d=>new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric"}).format(parse(d));
+const epJours=()=>Array.from({length:28},(_,i)=>[i+1,(i+1)+(i?"":"er")+" du mois"]);
+/* ce qu'il faut mettre par mois pour atteindre l'objectif à la date (arrondi à l'euro du dessus) */
+function epMonthly(c){ if(!c.objectif||!c.date) return null; const rest=c.objectif-epTot(c); if(rest<=0) return 0;
+  const t=today(), d=parse(c.date); let n=(d.getFullYear()-t.getFullYear())*12+d.getMonth()-t.getMonth(); if(d.getDate()<t.getDate()) n--;
+  return Math.ceil(rest/Math.max(1,n)/100)*100; }
+function epSub(c){ const t=epTot(c), A=c.auto||{}, mm=epMonthly(c);
+  if(c.objectif&&t>=c.objectif) return "Objectif atteint 🎉";
+  if(A.on&&A.m>0) return "↻ "+moneyR(A.m)+" le "+(A.jour||5)+(A.jour===1?"er":"")+" de chaque mois";
+  if(mm) return moneyR(mm)+" par mois pour "+epMoisTxt(c.date);
+  if(c.objectif) return "Encore "+moneyR(c.objectif-t);
+  return c.date?"Pour "+epMoisTxt(c.date):"Sans objectif"; }
+/* fin de mois (5 derniers jours) : ce qu'il reste sur le plafond du budget, à mettre de côté en un geste */
+function epRest(){ const t=today(), dim=new Date(t.getFullYear(),t.getMonth()+1,0).getDate(); if(t.getDate()<dim-4) return null;
+  const obj=(S.config&&S.config.objectifs)||{}, cap=(S.config&&S.config.budgetMois)||Object.values(obj).reduce((a,v)=>a+(+v||0),0); if(!cap) return null;
+  const k=epMk(t); try{ if(localStorage.getItem("cocoon.epRest")===k) return null; }catch(_){}
+  const sp=(S.depenses||[]).filter(d=>d.type!=="rembt"&&d.date&&d.date.slice(0,7)===k).reduce((a,d)=>a+(+d.montant||0),0);
+  const v=Math.floor((cap-sp)/100)*100; return v>=1000?{v,k,nm:new Intl.DateTimeFormat("fr-FR",{month:"long"}).format(t)}:null; }
+/* versements automatiques en retard (24 mois au plus), une fois par mois et par cagnotte */
+async function epBook(){ if(S.epBooking||!S.db||!meId()||S.readOnly) return; const me=meId(), t=today(), cur=epMk(t); S.epBooked=S.epBooked||new Set(); const due=[];
+  for(const c of (S.cagnottes||[])){ const A=c.auto; if(!A||!A.on||!(A.m>0)||c.par!==me||!c.autoDepuis) continue;
+    const done=new Set((c.versements||[]).filter(v=>v.auto).map(v=>v.auto)), add=[]; const [y,m]=c.autoDepuis.split("-").map(Number);
+    for(let i=0;i<24;i++){ const d0=new Date(y,m-1+i,1), k=epMk(d0); if(k>cur) break; const j=Math.min(A.jour||5,new Date(d0.getFullYear(),d0.getMonth()+1,0).getDate());
+      if(k===cur&&t.getDate()<j) break; if(done.has(k)||S.epBooked.has(c.id+k)) continue; add.push({id:"a"+k,m:A.m,par:me,date:iso(new Date(d0.getFullYear(),d0.getMonth(),j)),at:Date.now(),auto:k}); }
+    if(add.length) due.push([c,add]); }
+  if(!due.length) return; S.epBooking=true; let n=0;
+  try{ for(const [c,add] of due){ add.forEach(v=>S.epBooked.add(c.id+v.auto)); await S.db.collection("cagnottes").doc(c.id).update({versements:(c.versements||[]).concat(add)}); n+=add.length; } }catch(e){} finally{ S.epBooking=false; }
+  if(n) toast(n===1?"Épargne automatique : <b>"+esc(moneyR(due[0][1][0].m))+"</b> mis de côté pour "+esc(due[0][0].nom)+".":n+" versements d'épargne automatique inscrits."); }
+async function epSetAuto(c,A){ const d={auto:{on:!!A.on,m:A.m||null,jour:A.jour||5}}, t=today();
+  if(d.auto.on&&!(c.auto&&c.auto.on&&c.autoDepuis)) d.autoDepuis=t.getDate()<=d.auto.jour?epMk(t):epMk(new Date(t.getFullYear(),t.getMonth()+1,1));
+  try{ await S.db.collection("cagnottes").doc(c.id).update(d); haptic(6); setTimeout(epBook,400); }catch(er){ writeErr(er); } }
+/* la bulle « Épargne » du Budget */
+function renderEpargne(){ const box=$("bEpW"); if(!box) return; box.innerHTML=""; const me=meId(), ro=S.readOnly||!me, L=epVis().sort((a,b)=>(a.creeLe||0)-(b.creeLe||0));
+  box.append(el("p",{class:"bz-sec bz-hh"},el("span",{class:"bz-ti",text:"Épargne"}),ro||!L.length?null:el("button",{type:"button",class:"bz-lnk",id:"epNew",text:"＋ Cagnotte",onclick:()=>openEpForm()})));
+  if(!L.length){ box.append(el("div",{class:"ep-empty"},el("b",{text:"Mets de côté pour tes projets"}),el("span",{text:"Vacances, voiture, Noël, coup dur : une cagnotte pour chacun, remplie à la main ou chaque mois toute seule."}),ro?null:el("button",{type:"button",class:"ep-cta",id:"epFirst",text:"Créer une cagnotte",onclick:()=>openEpForm()}))); return; }
+  const tot=L.reduce((a,c)=>a+epTot(c),0), autoM=L.reduce((a,c)=>a+(c.auto&&c.auto.on&&c.auto.m>0?c.auto.m:0),0);
+  box.append(el("div",{class:"ep-top"},el("b",{class:"ep-big",text:moneyR(tot)}),el("small",{text:"mis de côté"+(autoM?" · ↻ "+moneyR(autoM)+" par mois":"")})));
+  const R=ro?null:epRest(); if(R) box.append(el("div",{class:"ep-tip"},el("span",{class:"ep-tip-t"},"Il reste ",el("b",{text:moneyR(R.v)})," sur le budget de "+R.nm+"."),
+    el("button",{type:"button",class:"ep-tip-b",id:"epTipGo",text:"Mettre de côté",onclick:()=>openEpMove(null,1,R.v)}),
+    el("button",{type:"button",class:"ep-tip-x","aria-label":"Pas ce mois-ci",text:"×",onclick:()=>{ try{ localStorage.setItem("cocoon.epRest",R.k); }catch(_){} renderEpargne(); }})));
+  const g=el("div",{class:"ep-list"});
+  for(const c of L){ const t=epTot(c), p=c.objectif?t/c.objectif:(t>0?1:0);
+    g.append(el("button",{type:"button",class:"ep-c","data-ep":c.id,"aria-label":c.nom+" : "+moneyR(t)+(c.objectif?" sur "+moneyR(c.objectif):""),onclick:()=>openEpargne(c.id)},
+      wgdRing(p,52,6,[el("span",{class:"ep-re","aria-hidden":"true",text:c.emoji||"🐷"})]),
+      el("span",{class:"ep-ct"},el("b",{text:c.nom+(c.prive?" 🔒":"")}),el("span",{class:"ep-am"},el("strong",{text:moneyR(t)}),c.objectif?el("small",{text:" / "+moneyR(c.objectif)}):null),el("small",{class:"ep-sub",text:epSub(c)})),
+      el("i",{class:"ep-cv","aria-hidden":"true",text:"›"}))); }
+  box.append(g); }
+/* fiche d'une cagnotte : jauge, Mettre de côté / Retirer, épargne automatique, historique */
+function openEpargne(id){ const U=upSheet("epPage","Cagnotte",()=>{ S.epDraw=null; }), sheet=U.sheet; sheet.classList.add("ev-sheet","ap-sheet","ep-sheet");
+  const inn=el("div",{class:"pp-in ap-in ep-in"}); sheet.append(inn);
+  const draw=()=>{ const c=(S.cagnottes||[]).find(x=>x.id===id); if(!c){ U.close(); return; } inn.innerHTML=""; const me=meId(), ro=S.readOnly||!me, t=epTot(c), mm=epMonthly(c), own=!ro&&(c.par===me||isAdmin());
+    const H=apHead((c.emoji||"🐷")+" "+c.nom,()=>U.close(),{id:"epOk",label:"Fermer",onOk:()=>U.close()});
+    const p=c.objectif?t/c.objectif:(t>0?1:0);
+    inn.append(H.hd,el("div",{class:"ap-main ep-main",style:"--apc:#22C3A0"},el("div",{class:"ep-hero"},wgdRing(p,104,10,[el("span",{class:"ep-re big","aria-hidden":"true",text:c.emoji||"🐷"})]),
+      el("div",{class:"ep-hs"},el("b",{class:"ep-big",id:"epTot",text:moneyR(t)}),el("small",{text:c.objectif?"sur "+moneyR(c.objectif)+(c.date?" · "+epMoisTxt(c.date):""):(c.date?"pour "+epMoisTxt(c.date):"mis de côté")}),
+        c.objectif?el("small",{class:"ep-need"+(t>=c.objectif?" ok":""),text:t>=c.objectif?"Objectif atteint 🎉":"Encore "+moneyR(c.objectif-t)+(mm?" · "+moneyR(mm)+" par mois":"")}):null))));
+    if(!ro) inn.append(el("div",{class:"ep-acts"},el("button",{type:"button",class:"ep-put",id:"epPut",text:"＋ Mettre de côté",onclick:()=>openEpMove(c,1)}),el("button",{type:"button",class:"ep-take",id:"epTake",text:"− Retirer",disabled:t<=0||null,onclick:()=>openEpMove(c,-1)})));
+    const A=Object.assign({on:false,m:null,jour:5},c.auto||{}), rows=[apRow("rep","Chaque mois",own?apSw(A.on,v=>epSetAuto(c,Object.assign({},A,{on:v,m:A.m||mm||5000})),"Épargne automatique","epAutoSw"):el("span",{class:"ap-v",text:A.on?"Oui":"Non"}))];
+    if(A.on){ const mI=el("input",{type:"text",inputmode:"decimal",id:"epAutoM","aria-label":"Montant chaque mois",placeholder:"0 €"}); mI.value=A.m?String(A.m/100).replace(".",","):""; mI.disabled=!own;
+      mI.addEventListener("change",()=>{ const v=parseMoney(mI.value); if(v&&v!==A.m) epSetAuto(c,Object.assign({},A,{m:v})); });
+      rows.push(apIn("euro","Montant",mI),apRow("cal","Le",own?apSel(epJours(),A.jour||5,v=>epSetAuto(c,Object.assign({},A,{jour:+v})),"Jour du versement","epAutoJ"):el("span",{class:"ap-v",text:(A.jour||5)+" du mois"}))); }
+    inn.append(apSec("Épargne automatique"),apCard(...rows));
+    if(A.on&&c.par!==me) inn.append(el("p",{class:"ep-note",text:"Inscrit chaque mois par "+((membre(c.par)||{}).nom||"son créateur")+"."}));
+    const V=(c.versements||[]).slice().sort((a,b)=>(b.date||"")<(a.date||"")?-1:(b.date||"")>(a.date||"")?1:(b.at||0)-(a.at||0));
+    if(V.length) inn.append(apSec("Historique"),el("div",{class:"ap-opt ep-hist"},...V.slice(0,40).map(v=>el("div",{class:"ap-r ep-v"},avatar(v.par,26),
+      el("span",{class:"ep-vt"},el("b",{text:v.m<0?"Retiré":v.auto?"Versement automatique":"Mis de côté"}),el("small",{text:fmtDue(v.date)+(v.par&&v.par!==me&&membre(v.par)?" · "+membre(v.par).nom:"")})),
+      el("strong",{class:"ep-vm"+(v.m<0?" neg":""),text:(v.m<0?"− ":"+ ")+moneyR(Math.abs(v.m))}),
+      !ro&&v.id&&(v.par===me||isAdmin())?el("button",{type:"button",class:"ep-vx","aria-label":"Effacer ce versement",text:"×",onclick:async e=>{ const b=e.currentTarget; if(!b.dataset.sure){ b.dataset.sure="1"; b.textContent="Effacer ?"; b.classList.add("sure"); return; }
+        try{ await S.db.collection("cagnottes").doc(c.id).update({versements:(c.versements||[]).filter(x=>x.id!==v.id)}); haptic(6); }catch(er){ writeErr(er); } }}):null))));
+    if(own) inn.append(apCard(apGo("pencil","Modifier la cagnotte","",()=>{ U.close(); setTimeout(()=>openEpForm(c),340); },null,"epEdit")),
+      el("button",{type:"button",class:"ap-del",id:"epDel",text:"Supprimer la cagnotte",onclick:async e=>{ const b=e.currentTarget; if(!b.dataset.sure){ b.dataset.sure="1"; b.textContent="Toucher encore pour supprimer"; return; }
+        try{ await S.db.collection("cagnottes").doc(c.id).delete(); U.close(); toast("Cagnotte supprimée."); }catch(er){ writeErr(er); } }})); };
+  S.epDraw=draw; draw(); }
+/* mettre de côté (sign 1) ou retirer (−1) ; c nul = choisir la cagnotte (fin de mois) */
+function openEpMove(c,sign,preset){ if(!needMe()) return; const me=meId(), L=epVis(); if(!c&&!L.length){ openEpForm(); return; } let cid=c?c.id:L[0].id, who=me;
+  const ttl=sign>0?"Mettre de côté":"Retirer", U=upSheet("epMovePage",ttl), sheet=U.sheet; sheet.classList.add("ev-sheet","ap-sheet","ep-sheet");
+  const inn=el("form",{class:"pp-in ap-in ep-in",autocomplete:"off"}); sheet.append(inn);
+  const H=apHead(ttl,()=>U.close(),{submit:true,id:"epMvOk",label:ttl});
+  const aI=el("input",{type:"text",inputmode:"decimal",id:"epMvM",class:"ap-amt","aria-label":"Montant",placeholder:"0,00"}); if(preset) aI.value=String(preset/100).replace(".",",");
+  const body=el("div"), aw=apAmt(aI);
+  const draw=()=>{ body.innerHTML=""; const cc=(S.cagnottes||[]).find(x=>x.id===cid)||c;
+    body.append(el("div",{class:"ap-main",style:"--apc:#22C3A0"},
+      !c&&L.length>1?el("div",{class:"ap-r ep-mvr"},el("span",{class:"ep-mve","aria-hidden":"true",text:(cc&&cc.emoji)||"🐷"}),el("b",{text:"Cagnotte"}),apSel(L.map(x=>[x.id,x.nom]),cid,v=>{ cid=v; draw(); },"Cagnotte","epMvC"))
+        :el("div",{class:"ap-r ep-mvr"},el("span",{class:"ep-mve","aria-hidden":"true",text:(cc&&cc.emoji)||"🐷"}),el("b",{text:cc?cc.nom:""})),
+      aw,cc?el("p",{class:"ep-mvs",text:"Déjà "+moneyR(epTot(cc))+(cc.objectif?" sur "+moneyR(cc.objectif):"")}):null));
+    const ad=adults(); if(ad.length>1) body.append(apSec(sign>0?"Qui met de côté":"Qui retire"),apWho("users",ad.map(m=>apChip([avatar(m.id,22),m.id===me?"Moi":m.nom],who===m.id,()=>{ who=m.id; draw(); })))); };
+  inn.append(H.hd,body); draw();
+  inn.addEventListener("submit",async e=>{ e.preventDefault(); const v=parseMoney(aI.value); if(!v){ aI.focus(); toast("Indique le montant."); return; } const cc=(S.cagnottes||[]).find(x=>x.id===cid); if(!cc) return;
+    const tot=epTot(cc); if(sign<0&&v>tot){ toast("Il n'y a que "+esc(moneyR(tot))+" dans cette cagnotte."); return; }
+    H.ok.disabled=true;
+    try{ await S.db.collection("cagnottes").doc(cc.id).update({versements:(cc.versements||[]).concat({id:epId(),m:sign*v,par:who,date:iso(today()),at:Date.now(),auto:null})}); haptic(10); U.close();
+      if(preset){ try{ localStorage.setItem("cocoon.epRest",epMk(today())); }catch(_){} }
+      if(sign>0&&cc.objectif&&tot<cc.objectif&&tot+v>=cc.objectif){ try{ confetti(innerWidth/2,innerHeight/2); }catch(_){} toast("Objectif atteint pour <b>"+esc(cc.nom)+"</b> 🎉"); }
+      else toast(sign>0?"<b>"+esc(moneyR(v))+"</b> mis de côté pour "+esc(cc.nom)+".":"<b>"+esc(moneyR(v))+"</b> retiré de "+esc(cc.nom)+"."); }catch(er){ H.ok.disabled=false; writeErr(er); } });
+  setTimeout(()=>{ try{ aI.focus({preventScroll:true}); }catch(_){} },350); }
+/* créer / modifier une cagnotte */
+function openEpForm(c0){ if(!needMe()) return; const me=meId(), ed=!!(c0&&c0.id), t0=today();
+  const F=Object.assign({nom:"",emoji:"🐷",objectif:null,date:null,prive:false},c0?JSON.parse(JSON.stringify(c0)):{}); F.auto=Object.assign({on:false,m:null,jour:5},F.auto||{});
+  const ttl=ed?"Modifier la cagnotte":"Nouvelle cagnotte", U=upSheet("epFormPage",ttl), sheet=U.sheet; sheet.classList.add("ev-sheet","ap-sheet","ep-sheet");
+  const inn=el("form",{class:"pp-in ap-in ep-in",autocomplete:"off"}); sheet.append(inn);
+  const H=apHead(ttl,()=>U.close(),{submit:true,id:"epGo",label:ed?"Enregistrer":"Créer la cagnotte"});
+  const ti=el("input",{type:"text",class:"ap-ti",id:"epNom",maxlength:"40",placeholder:"Vacances, voiture, Noël…","aria-label":"Nom de la cagnotte",enterkeyhint:"done"}); ti.value=F.nom||""; ti.addEventListener("input",()=>{ F.nom=ti.value; });
+  const oI=el("input",{type:"text",inputmode:"decimal",id:"epObj",placeholder:"Facultatif","aria-label":"Objectif"}); oI.value=F.objectif?String(F.objectif/100).replace(".",","):"";
+  const dI=el("input",{type:"date",id:"epDate","aria-label":"Pour le"}); dI.value=F.date||""; dI.min=iso(t0);
+  const iI=el("input",{type:"text",inputmode:"decimal",id:"epInit",placeholder:"0 €","aria-label":"Déjà de côté"});
+  const mI=el("input",{type:"text",inputmode:"decimal",id:"epAutoMt",placeholder:"0 €","aria-label":"Montant chaque mois"}); mI.value=F.auto.m?String(F.auto.m/100).replace(".",","):"";
+  const need=()=>epMonthly({objectif:parseMoney(oI.value),date:dI.value||null,versements:ed?c0.versements:[{m:parseMoney(iI.value)||0}]});
+  const hintEl=el("p",{class:"ep-note",id:"epNeed"}), hint=()=>{ const n=need(); hintEl.textContent=n?"Pour y arriver : "+moneyR(n)+" par mois.":""; hintEl.hidden=!n; };
+  oI.addEventListener("input",hint); dI.addEventListener("change",hint); iI.addEventListener("input",hint);
+  const body=el("div");
+  const draw=()=>{ body.innerHTML="";
+    body.append(el("div",{class:"ap-main",style:"--apc:#22C3A0"},el("div",{class:"ep-emos",role:"group","aria-label":"Emoji de la cagnotte"},...EP_EMO.map(e=>el("button",{type:"button","aria-pressed":String(F.emoji===e),text:e,onclick:()=>{ haptic(5); F.emoji=e; draw(); }}))),ti));
+    if(!ed) body.append(el("div",{class:"ep-sugs"},...EP_SUG.map(([e,n])=>el("button",{type:"button",class:"pchip",text:e+" "+n,onclick:()=>{ haptic(5); F.emoji=e; F.nom=n; ti.value=n; draw(); }}))));
+    body.append(apSec("Objectif"),apCard(apIn("euro","Montant",oI),apIn("cal","Pour le",dI),ed?null:apIn("<g/>","Déjà de côté",iI)),hintEl);
+    const rows=[apRow("rep","Chaque mois",apSw(F.auto.on,v=>{ F.auto.on=v; if(v&&!mI.value){ const n=need(); if(n) mI.value=String(n/100).replace(".",","); } draw(); },"Épargne automatique","epAuto"))];
+    if(F.auto.on) rows.push(apIn("euro","Montant",mI),apRow("cal","Le",apSel(epJours(),F.auto.jour||5,v=>{ F.auto.jour=+v; },"Jour du versement","epJour")));
+    body.append(apSec("Épargne automatique"),apCard(...rows));
+    body.append(apSec("Options"),apCard(apRow("lock","Visible par moi seul",apSw(F.prive,v=>{ F.prive=v; },"Visible par moi seul","epPrive"))));
+    hint(); };
+  inn.append(H.hd,body); draw();
+  inn.addEventListener("submit",async e=>{ e.preventDefault(); const nom=ti.value.trim(); if(!nom){ ti.focus(); toast("Donne un nom à la cagnotte."); return; }
+    const A={on:!!F.auto.on,m:parseMoney(mI.value),jour:F.auto.jour||5}; if(A.on&&!A.m){ mI.focus(); toast("Indique combien mettre de côté chaque mois."); return; }
+    const d={nom,emoji:F.emoji||"🐷",objectif:parseMoney(oI.value),date:dI.value||null,prive:!!F.prive,auto:A};
+    if(A.on&&!(ed&&c0.auto&&c0.auto.on&&c0.autoDepuis)) d.autoDepuis=t0.getDate()<=A.jour?epMk(t0):epMk(new Date(t0.getFullYear(),t0.getMonth()+1,1));
+    H.ok.disabled=true;
+    try{ if(ed) await S.db.collection("cagnottes").doc(c0.id).update(d);
+      else { const v0=parseMoney(iI.value); await S.db.collection("cagnottes").add(Object.assign(d,{par:me,creeLe:Date.now(),versements:v0?[{id:epId(),m:v0,par:me,date:iso(t0),at:Date.now(),auto:null}]:[]})); }
+      haptic(10); U.close(); toast(ed?"Cagnotte mise à jour.":"Cagnotte « "+esc(nom)+" » créée"+(A.on?" : "+esc(moneyR(A.m))+" mis de côté le "+A.jour+(A.jour===1?"er":"")+" de chaque mois.":".")); setTimeout(epBook,400); }
+    catch(er){ H.ok.disabled=false; writeErr(er); } });
+  if(!ed) setTimeout(()=>{ try{ ti.focus({preventScroll:true}); }catch(_){} },350); }
 function renderBudget(){
   if(!$("bHero")) return;
   const me=meId(), off=S.bMonth||0, M0=new Date(today().getFullYear(),today().getMonth()+off,1), ms=M0.getTime(), mEnd=new Date(M0.getFullYear(),M0.getMonth()+1,1).getTime(), cur=off===0;
@@ -9549,7 +9741,7 @@ function renderBudget(){
       const P0=new Date(M0.getFullYear(),M0.getMonth()-1,1), cap=x=>x.charAt(0).toUpperCase()+x.slice(1), mN=d=>cap(new Intl.DateTimeFormat("fr-FR",{month:"long"}).format(d));
       h.append(el("div",{class:"bz-lg2"},el("span",{},el("i",{class:"c"}),mN(M0)),C.prev.length?el("span",{},el("i",{class:"p"}),mN(P0)):null,est>C.cur?el("span",{},el("i",{class:"e"}),"≈ "+eurR(est)+" fin du mois"):null)); } }
   $("nBudget").textContent=soon.length; $("nBudget").hidden=!soon.length;
-  setTimeout(bookRecurring,0); setTimeout(crBook,0);
+  setTimeout(bookRecurring,0); setTimeout(crBook,0); setTimeout(epBook,0);
   renderCredits();
   // qui doit quoi : seulement s'il y a quelque chose à régler
   const bw=$("bBalanceWrap"); bw.innerHTML="";
@@ -9578,6 +9770,7 @@ function renderBudget(){
           rg,el("b",{class:"bz-ea"+(over?" over":""),text:moneyR(v)}),el("small",{class:"bz-en",text:C.nom}),
           el("small",{class:"bz-ep",text:goal?"sur "+moneyR(goal):hTot?Math.round(v/hTot*100)+"% du mois":""}))); }
       ew.append(el("p",{class:"bz-sec bz-hh"},el("span",{class:"bz-ti",text:"Enveloppes"}),isAdmin()&&!S.readOnly?el("button",{type:"button",class:"bz-lnk",text:Object.keys(obj).some(k=>obj[k]>0)?"Plafonds ›":"Fixer des plafonds ›",onclick:()=>{ const v=$("bVolCat"); if(v){ v.open=true; setTimeout(()=>v.scrollIntoView({behavior:"smooth",block:"start"}),60); } }}):null),g); } }
+  renderEpargne();
   // récurrent (volet)
   const crN=(S.credits||[]).length;
   $("bSubsTotal").textContent=subs.length||crN?(subs.length?money(subTot)+" / mois":"")+(crN?(subs.length?" · ":"")+crN+" crédit"+(crN>1?"s":""):""):"";
@@ -14380,6 +14573,7 @@ async function autoClaimLegacy(){
   db.collection("recompenses").onSnapshot(s=>{ S.recomp=s.docs.map(d=>Object.assign({id:d.id},d.data())); renderAll(); },()=>{});
   db.collection("vacances").onSnapshot(s=>{ const d=s.docs.find(x=>x.id==="actuel"); S.vac=d?d.data():null; renderAll(); },()=>{});
   db.collection("stock").onSnapshot(s=>{ S.stock=s.docs.map(d=>Object.assign({id:d.id},d.data())); renderAll(); },()=>{});
+  db.collection("cagnottes").onSnapshot(s=>{ S.cagnottes=s.docs.map(d=>Object.assign({id:d.id},d.data())); renderAll(); try{ const p=$("epPage"); if(S.epDraw&&p&&!p.hidden) S.epDraw(); }catch(_){} setTimeout(epBook,0); },()=>{});
   db.collection("loisirs").onSnapshot(s=>{ S.loisirs=s.docs.map(d=>Object.assign({id:d.id},d.data())); renderAll(); },()=>{});
   db.collection("mur").onSnapshot(s=>{ S.mur=s.docs.map(d=>Object.assign({id:d.id},d.data())); renderAll(); try{ const p=$("murPage"); if(S.murDraw&&p&&!p.hidden) S.murDraw(); }catch(_){} },()=>{});
   db.collection("abonnements").onSnapshot(s=>{ S.abos=live(s.docs.map(d=>Object.assign({id:d.id},d.data())),"abonnements"); renderAll(); },()=>{});
