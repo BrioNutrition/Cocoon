@@ -7302,7 +7302,7 @@ function renderToday(){ const w=$("todayCard"), C=$("dayCard"), H=$("dayHead"); 
       if(nowM>=hs*60&&nowM<=he*60) F.append(el("div",{class:"adt-now","aria-hidden":"true",style:"top:"+((nowM-hs*60)/60*H).toFixed(1)+"px"},el("span",{text:tm(nowM)}),el("i")));
       cad.append(F); }
     const tot=open0.length+done0.length;
-    if(tot){ cad.append(el("div",{class:"adt-lab"},el("span",{text:"À cocher"}),el("em",{text:done0.length+" / "+tot})));
+    if(tot){ cad.append(el("div",{class:"adt-lab"},el("span",{text:"À cocher"})));
       const ch=el("div",{class:"adt-chips"});
       for(const t of open0.slice(0,8)){ const late=t.echeance<t0, ck=el("i",{class:"ad-ck"}), b=el("button",{type:"button",class:"adt-c"+(late?" late":""),"aria-label":"Marquer « "+t.titre+" » comme fait"+(late?" (en retard)":"")},ck,el("span",{text:t.titre}));
         b.addEventListener("click",async()=>{ if(!S.db||!needMe()) return; ck.classList.add("ok"); b.disabled=true; haptic(12); try{ await completeTask(t); toast("✓ « "+esc(t.titre)+" » fait."); }catch(er){ ck.classList.remove("ok"); b.disabled=false; writeErr(er); } }); ch.append(b); }
