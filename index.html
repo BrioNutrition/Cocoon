@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="14/12 12:59";</script>
+<script>window.COCOON_BUILD="14/12 13:08";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -5421,6 +5421,52 @@ html[data-theme]:root body .wrap.on-home #accBudget .wg.wgd:not(.wide) .wgd-v.sm
 html[data-theme]:root body .wrap.on-home #accBudget .wg.wgd:not(.wide).wgd-semaine .wgd-lab{display:none}
 html[data-theme]:root body .wrap.on-home #accBudget .wg.wgd.wgd-hh{background:var(--tr)!important;padding:10px 8px 8px!important}
 html[data-theme="light"]:root body .wrap.on-home #accBudget .wg.wgd.wgd-hh{background:#EEEDF2!important}
+/* (14 déc., choix A d'Angel « Jauges ») */
+html[data-theme]:root body .wrap.on-home #accBudget .wg.wgd{min-height:164px!important}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-gr{background:linear-gradient(120deg,var(--sc),var(--sc2));-webkit-background-clip:text;background-clip:text;color:transparent;font:750 24px/1.05 var(--f-body);letter-spacing:-.03em;white-space:nowrap}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-gr.big{font-size:32px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-gr.bad{background:none;color:#FF453A}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd small{font:500 12.5px/1.25 var(--f-body);color:var(--muted)}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-cen{flex:1;display:grid;place-items:center;padding-top:8px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-rg{position:relative;flex:none}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-rg svg{display:block}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-ri{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;text-align:center}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-ri .wgd-gr{font-size:26px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-ri small{font-size:11px;margin-top:2px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-emo{font-size:30px;line-height:1}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-ok{width:30px;height:30px;color:var(--sc)}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-ok svg{width:100%;height:100%}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-one{display:flex;align-items:baseline;gap:4px;margin-top:auto;padding-top:6px;min-width:0}
+html[data-theme]:root body .wrap.on-home #accBudget .wg.wgd.wgd-anniv:not(.wide) .wgd-one,html[data-theme]:root body .wrap.on-home #accBudget .wg.wgd.wgd-evenement:not(.wide) .wgd-one{justify-content:center}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-row{display:flex;align-items:center;gap:16px;margin-top:10px;flex:1;min-width:0}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-side{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-side .wgd-it{padding:2px 0}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-gwrap{display:flex;align-items:flex-end;justify-content:center;gap:16px;margin-top:10px;flex:1}
+html[data-theme]:root body .wrap.on-home #accBudget .wg.wgd:not(.wide) .wgd-gwrap{flex-direction:column;align-items:center;gap:2px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-gauge{width:150px;flex:none}
+html[data-theme]:root body .wrap.on-home #accBudget .wg.wgd:not(.wide) .wgd-gauge{width:118px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-gauge svg{display:block;width:100%;height:auto}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-gnum{display:flex;flex-direction:column;min-width:0}
+html[data-theme]:root body .wrap.on-home #accBudget .wg.wgd:not(.wide) .wgd-gnum{align-items:center;text-align:center;margin-top:-6px}
+html[data-theme]:root body .wrap.on-home #accBudget .wg.wgd.wide .wgd-gnum .wgd-gr{font-size:30px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-r7{display:flex;justify-content:space-between;margin-top:auto;padding-top:12px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-d7{display:flex;flex-direction:column;align-items:center;gap:5px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-d7 small{font-size:10.5px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-d7.t small{color:var(--ink);font-weight:700}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-dn{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--sc),var(--sc2));display:grid;place-items:center;color:#fff}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-dn svg{width:58%;height:58%}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-rg.miss svg circle:first-child{stroke:color-mix(in srgb,#FF453A 45%,transparent)!important}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-plates{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 4px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-plates.w{grid-template-columns:repeat(7,1fr);gap:10px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-pl{display:flex;flex-direction:column;align-items:center;gap:5px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-pl i{display:block;width:100%;aspect-ratio:1;border-radius:50%;background:var(--tr)}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-plates.w .wgd-pl i{max-width:32px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-pl i.ok{background:linear-gradient(135deg,var(--sc),var(--sc2))}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-pl i.half{background:linear-gradient(90deg,var(--sc) 50%,var(--tr) 50%)}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-pl i.na{opacity:.35}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-pl.t i{outline:2px solid var(--ink);outline-offset:2px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-pl small{font-size:10px}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-pl.t small{color:var(--ink);font-weight:700}
 /* (14 déc., choix 1 d'Angel) thème clair : gris sur blanc, sans contour ni ombre */
 html[data-theme="light"]:root body .wrap.on-home #accBudget .wg.wgd{--w:#F3F2EF;--in:#FFFFFF;--tr:#E6E5EA;--wl:transparent;border:0!important;box-shadow:none!important}
 html[data-theme="light"]:root body .wrap.on-home #accBudget .wg.wgd.wgd-hh{background:#ECEBF0!important}
@@ -8757,22 +8803,6 @@ function wgRepasDays(){ const h=new Date().getHours(), sl0=repasSlots(), sl=sl0.
 const WGD_G={courses:["#34D9A8","#17A7D9"],budget:["#B06BFF","#5B6CF5"],documents:["#FF6FA3","#FF9A5C"],foyer:["#FFB347","#FF6A3D"],repas:["#FF8A5B","#F2466E"],anniv:["#FF7EB3","#A86BFF"],evenements:["#7BDB55","#1FB89A"]};
 const WGD_CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function wgdIc(hk){ const s=el("span",{class:"wgd-fi","aria-hidden":"true"}); s.innerHTML='<svg viewBox="0 0 24 24">'+(HUB_FI[hk]||"")+'</svg>'; return s; }
-function wgdBudget(wide){ const t=today(), Y=t.getFullYear(), M=t.getMonth(), dim=new Date(Y,M+1,0).getDate(), E=monthEst(), wk=S.wgBudW==="s";
-  const deps=(S.depenses||[]).filter(d=>d.type!=="rembt"&&d.date&&!(typeof depPerso==="function"&&depPerso(d)));
-  let bars=[];
-  if(wk){ const ws=new Date(weekStart()); for(let i=0;i<7;i++){ const d=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i), k=iso(d); bars.push({l:"LMMJVSD"[i],v:deps.filter(x=>x.date===k).reduce((a,x)=>a+x.montant,0),on:k===iso(t),f:d>t}); } }
-  else { for(let a=1;a<=dim;a+=7){ const b=Math.min(dim,a+6); bars.push({l:a+"–"+b,v:deps.filter(x=>{ const z=parse(x.date); return z.getFullYear()===Y&&z.getMonth()===M&&z.getDate()>=a&&z.getDate()<=b; }).reduce((s,x)=>s+x.montant,0),on:t.getDate()>=a&&t.getDate()<=b,f:t.getDate()<a}); } }
-  const wtot=wk?bars.reduce((a,b)=>a+b.v,0):E.tot;
-  const obj=(S.config&&S.config.objectifs)||{}, goal=wk?null:((S.config&&S.config.budgetMois)||Object.values(obj).reduce((a,v)=>a+(v||0),0)||null);
-  let pill=null; if(goal){ pill=E.tot>goal?["Dépassé","bad"]:(E.est&&E.est>goal)?["À surveiller","warn"]:["Dans les clous","ok"]; }
-  else if(!wk){ const pm=new Date(Y,M-1,1); let prev=0; for(const d of deps){ const x=parse(d.date); if(x.getFullYear()===pm.getFullYear()&&x.getMonth()===pm.getMonth()&&x.getDate()<=t.getDate()) prev+=d.montant; }
-    if(prev&&E.tot){ const p=Math.round((E.tot-prev)/prev*100); pill=[(p>0?"+":"−")+Math.abs(p)+" % vs "+new Intl.DateTimeFormat("fr-FR",{month:"long"}).format(pm),p>10?"warn":"ok"]; } }
-  const right=wk?"cette semaine":(E.est&&E.est>E.tot?"≈ "+eurR(E.est)+" fin du mois":"");
-  const max=Math.max(1,...bars.map(b=>b.v));
-  const out=[el("div",{class:"wgd-v"},el("strong",{text:wtot?eurR(wtot):"0 €"}),goal?el("small",{text:"/ "+eurR(goal)}):null,(!pill&&right)?el("span",{class:"wgd-m wgd-vr",text:right}):null)];
-  if(pill) out.push(el("div",{class:"wgd-r2"},pill?el("span",{class:"wgd-pill "+pill[1],text:pill[0]}):el("span"),right?el("span",{class:"wgd-m",text:right}):null));
-  if(wide){ const B=el("div",{class:"wgd-bars wgd-in"}); bars.forEach(b=>B.append(el("span",{class:"wgd-bar"+(b.on?" on":"")+(b.f?" fut":"")},el("i",{},el("b",{style:"height:"+(b.v?Math.max(8,Math.round(b.v/max*100)):0)+"%"})),el("small",{text:b.l})))); out.push(B); }
-  return out; }
 function wgdSemaine(wide,D){ const t0=iso(today()), ws=new Date(weekStart()), F=S.foyer||[];
   const days=[]; for(let i=0;i<7;i++){ const d=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i), k=iso(d), a=d.getTime(), b=a+864e5;
     const dd=F.filter(x=>x.fait&&x.faitLe>=a&&x.faitLe<b).length, ud=F.filter(x=>!x.fait&&x.echeance===k).length, late=F.filter(x=>!x.fait&&x.echeance&&x.echeance<t0&&x.echeance===k).length;
@@ -8782,39 +8812,56 @@ function wgdSemaine(wide,D){ const t0=iso(today()), ws=new Date(weekStart()), F=
     if(!ok(d)) d.setDate(d.getDate()-1); for(let n=0;n<60&&ok(d);n++){ streak++; d.setDate(d.getDate()-1); } }
   const we=ws.getTime()+7*864e5, done=F.filter(x=>x.fait&&x.faitLe>=ws.getTime()).length, todo=F.filter(x=>!x.fait&&(!x.echeance||parse(x.echeance).getTime()<we)).length, tot=done+todo, p=tot?Math.round(done/tot*100):0;
   const C=el("div",{class:"wgd-circ"}); days.forEach(d=>{ const i=el("i"); if(d.st==="ok") i.innerHTML=WGD_CHK; if(d.st==="now") i.style.setProperty("--p",Math.round(d.p*100)+"%"); C.append(el("span",{class:"wgd-c "+d.st},i,el("small",{text:wide?d.l:d.l.charAt(0)}))); });
-  return {streak,nodes:[C,el("div",{class:"wgd-lab",text:"Faites"}),el("div",{class:"wgd-r2"},el("div",{class:"wgd-v sm"},el("strong",{text:String(done)}),el("small",{text:"/ "+tot})),el("span",{class:"wgd-m",text:p+" %"})),el("div",{class:"wgd-pb"},el("i",{style:"width:"+p+"%"}))]}; }
+  return {streak,days,done,tot,p,nodes:[C,el("div",{class:"wgd-lab",text:"Faites"}),el("div",{class:"wgd-r2"},el("div",{class:"wgd-v sm"},el("strong",{text:String(done)}),el("small",{text:"/ "+tot})),el("span",{class:"wgd-m",text:p+" %"})),el("div",{class:"wgd-pb"},el("i",{style:"width:"+p+"%"}))]}; }
+/* (14 déc., choix A d'Angel « Jauges ») un dessin par raccourci, un seul chiffre : anneaux, demi-jauge, assiettes */
+let WGD_N=0;
+function wgdChk(c){ const x=el("span",{class:c}); x.innerHTML=WGD_CHK; return x; }
+function wgdRing(p,size,sw,inner){ const id="wgg"+(++WGD_N), r=(size-sw)/2, c=2*Math.PI*r, v=Math.max(0,Math.min(1,p||0));
+  const d=el("div",{class:"wgd-rg",style:"width:"+size+"px;height:"+size+"px"});
+  d.innerHTML='<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sc)"/><stop offset="1" style="stop-color:var(--sc2)"/></linearGradient></defs><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" style="stroke:var(--tr)" stroke-width="'+sw+'"/>'+(v>0?'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="url(#'+id+')" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+(c*v).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 '+size/2+' '+size/2+')"/>':'')+'</svg>';
+  const ri=el("div",{class:"wgd-ri"}); (inner||[]).forEach(x=>x&&ri.append(x)); d.append(ri); return d; }
+function wgdGauge(p){ const id="wgg"+(++WGD_N), R=58, arc=Math.PI*R, v=Math.max(0,Math.min(1,p||0)), d=el("div",{class:"wgd-gauge"});
+  d.innerHTML='<svg viewBox="0 0 150 86" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--sc)"/><stop offset="1" style="stop-color:var(--sc2)"/></linearGradient></defs><path d="M17 78 A58 58 0 0 1 133 78" fill="none" style="stroke:var(--tr)" stroke-width="13" stroke-linecap="round"/>'+(v>0?'<path d="M17 78 A58 58 0 0 1 133 78" fill="none" stroke="url(#'+id+')" stroke-width="13" stroke-linecap="round" stroke-dasharray="'+(arc*v).toFixed(1)+' '+arc.toFixed(1)+'"/>':'')+'</svg>'; return d; }
 function wgTile(k,w,D,wide){ const hk=WGX_HK[k]||"foyer", G=WGD_G[k==="anniv"?"anniv":hk]||WGD_G.foyer;
   const b=el("div",{role:"button",tabindex:"0",class:"wg wgd wgd-"+k+(wide?" wide":""),"data-k":k,style:"--sc:"+G[0]+";--sc2:"+G[1]+";--ic:"+(HUB_SC[hk]||G[0]),"aria-label":w.t+" : "+(D.big||"")+(D.small?", "+D.small:""),onclick:()=>wgGo(k,D),onkeydown:e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); wgGo(k,D); } }});
-  const cap=x=>x?String(x).charAt(0).toUpperCase()+String(x).slice(1):"";
   const head=(t,right)=>el("div",{class:"wgd-h"},wgdIc(hk),el("span",{class:"wgd-ht",text:t}),right||null);
-  if(k==="budget"){ const seg=el("span",{class:"wgd-seg",role:"group","aria-label":"Période"}); [["m","Mois"],["s","Semaine"]].forEach(([v,l])=>seg.append(el("button",{type:"button",class:(S.wgBudW==="s")===(v==="s")?"on":"",text:l,onclick:e=>{ e.stopPropagation(); S.wgBudW=v; haptic(5); const nb=wgTile(k,w,D,wide); b.replaceWith(nb); }})));
-    b.append(head(S.wgBudW==="s"?"Budget de la semaine":"Budget de "+monthEst().nm,wide?seg:null),...wgdBudget(wide)); }
-  else if(k==="courses"){ const it=(S.courses||[]).filter(i=>!i.fait), n=it.length;
-    b.append(head("Courses"),el("div",{class:"wgd-v"},el("strong",{text:String(n)}),el("small",{text:n>1?"articles":"article"})));
-    if(n){ const L=el("div",{class:"wgd-in wgd-list"+(wide?" two":"")}); it.slice(0,wide?6:3).forEach(i=>L.append(el("span",{class:"wgd-it"},el("i"),el("b",{text:i.nom})))); b.append(L); } else b.append(el("span",{class:"wgd-m wgd-e",text:"Rien à acheter"})); }
-  else if(k==="papiers"){ b.classList.add("wgd-tk"); const bd=el("span",{class:"wgd-badge","aria-hidden":"true"},wgdIc("documents"),el("em"),el("em"),el("em"));
-    if(D.did){ const d=S.docs.find(x=>x.id===D.did), n=daysTo(d.expire);
-      b.append(bd,el("b",{class:"wgd-t1",text:d.titre||"Papier"}),el("span",{class:"wgd-m",text:n<0?"Expiré depuis "+(-n)+" j":n===0?"Expire aujourd'hui":"Expire dans "+n+" jour"+(n>1?"s":"")}),el("span",{class:"wgd-cut"}),el("span",{class:"wgd-lab",text:n<0?"Expiré le":"Expire le"}),el("b",{class:"wgd-t2",text:new Intl.DateTimeFormat("fr-FR",{day:"numeric",month:"short",year:"numeric"}).format(parse(d.expire))})); }
-    else b.append(bd,el("b",{class:"wgd-t1",text:cap(D.big)}),el("span",{class:"wgd-m",text:"Rien à renouveler"}),el("span",{class:"wgd-cut"}),el("span",{class:"wgd-lab",text:"Rangés"}),el("b",{class:"wgd-t2",text:cap(D.small)})); }
-  else if(k==="semaine"){ const R=wgdSemaine(wide,D); b.append(head("Tâches de la semaine",R.streak>=2?el("span",{class:"wgd-fire",text:"🔥 "+R.streak+" jours"}):null),...R.nodes); }
-  else if(k==="repas"){ b.classList.add("wgd-hh"); const days=wgRepasDays(), tot=days.filter(x=>x.st!=="na").length, ok=days.filter(x=>x.st==="ok").length, miss=days.filter(x=>x.st==="no"||x.st==="half");
-    const ws=today(); const lab=i=>new Intl.DateTimeFormat("fr-FR",{weekday:"long"}).format(new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i));
-    const firstMiss=days.findIndex(x=>x.st==="no"||x.st==="half");
-    const dots=el("div",{class:"wgd-dots"}); days.forEach((x,i)=>{ const ic=el("i"); if(x.st==="ok") ic.innerHTML=WGD_CHK; else if(x.st==="na") ic.textContent=String(new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i).getDate()); dots.append(el("span",{class:"wgd-d "+x.st+(x.t?" t":"")},el("small",{text:x.l}),ic)); });
-    b.append(el("span",{class:"wgd-lab c",text:"Repas de la semaine"}),el("div",{class:"wgd-in"},el("b",{class:"wgd-t1",text:tot?ok+" sur "+tot+" prévus":"Rien à prévoir"}),el("span",{class:"wgd-m",text:!tot?"Choisis les repas dans Repas":firstMiss<0?"Tout est prévu":"Manque "+(firstMiss===0?"aujourd'hui":firstMiss===1?"demain":lab(firstMiss))+(miss.length>1?" et "+(miss.length-1)+" autre"+(miss.length>2?"s":""):"")}),dots)); }
-  else if(k==="anniv"){ b.classList.add("wgd-tk"); const m=D.mid&&membre(D.mid), nb=m&&nextBirthday(m), animal=m&&typeOf(m)==="animal";
-    b.append(el("span",{class:"wgd-hex","aria-hidden":"true",text:m?(animal?petEmo(m):"🎂"):"🎂"}),el("b",{class:"wgd-big",text:m?(D.cd==="aujourd'hui"?"Aujourd'hui":D.cd):"—"}),
-      el("span",{class:"wgd-m",text:m?(m.id===meId()?(D.cd==="aujourd'hui"?"Joyeux anniversaire !":"Tu auras "+nb.age+" ans"):m.nom+(nb.age&&!animal?(D.cd==="aujourd'hui"?" a ":" aura ")+nb.age+" ans":"")):"Ajoute les dates de naissance"}),
-      m?el("span",{class:"wgd-pill soft",text:cap(new Intl.DateTimeFormat("fr-FR",{weekday:"short",day:"numeric",month:"short"}).format(parse(nb.date)))}):null); }
+  const gr=(t,cls)=>el("b",{class:"wgd-gr"+(cls?" "+cls:""),text:t});
+  const sm=t=>t?el("small",{text:t}):null;
+  const one=(...x)=>el("div",{class:"wgd-one"},...x.filter(Boolean));
+  const cen=x=>el("div",{class:"wgd-cen"},x);
+  const R=wide?78:84, SW=10;
+  if(k==="budget"){ const E=monthEst(), obj=(S.config&&S.config.objectifs)||{}, goal=(S.config&&S.config.budgetMois)||Object.values(obj).reduce((a,v)=>a+(v||0),0)||null;
+    const ref=goal||(E.est&&E.est>E.tot?E.est:0), p=ref?E.tot/ref:0, over=goal&&E.tot>goal;
+    const sub=goal?(over?"+"+eurR(E.tot-goal)+" sur "+eurR(goal):"sur "+eurR(goal)):(E.est&&E.est>E.tot?"≈ "+eurR(E.est)+" fin du mois":"en "+E.nm);
+    const num=el("div",{class:"wgd-gnum"},gr(E.tot?eurR(E.tot):"0 €",over?"bad":""),sm(sub));
+    b.append(head("Budget de "+E.nm),el("div",{class:"wgd-gwrap"},wgdGauge(p),num)); }
+  else if(k==="courses"){ const all=S.courses||[], it=all.filter(i=>!i.fait), n=it.length, tot=all.length;
+    const rg=wgdRing(tot?(tot-n)/tot:0,R,SW,[gr(String(n)),sm(n>1?"articles":"article")]);
+    if(wide){ const L=el("div",{class:"wgd-side"}); if(n) it.slice(0,4).forEach(i=>L.append(el("span",{class:"wgd-it"},el("i"),el("b",{text:i.nom})))); else L.append(el("span",{class:"wgd-m",text:"Rien à acheter"})); b.append(head("Courses"),el("div",{class:"wgd-row"},rg,L)); }
+    else b.append(head("Courses"),cen(rg)); }
+  else if(k==="papiers"){ const d=D.did&&S.docs.find(x=>x.id===D.did), n=d?daysTo(d.expire):null;
+    const rg=d?wgdRing(n<0?1:1-n/90,R,SW,n<0?[gr("!","bad"),sm("expiré")]:[gr(String(n)),sm(n>1?"jours":"jour")]):wgdRing(1,R,SW,[wgdChk("wgd-ok")]);
+    const t=d?(d.titre||"Papier"):"Tout est à jour";
+    if(wide) b.append(head("Papiers"),el("div",{class:"wgd-row"},rg,el("div",{class:"wgd-side"},el("b",{class:"wgd-t1",text:t}),sm(d?new Intl.DateTimeFormat("fr-FR",{day:"numeric",month:"long",year:"numeric"}).format(parse(d.expire)):String(D.small||"")))));
+    else b.append(head(d?t:"Papiers"),cen(rg)); }
+  else if(k==="semaine"){ const W=wgdSemaine(wide,D), fire=W.streak>=2?el("span",{class:"wgd-fire",text:"🔥 "+W.streak}):null;
+    if(wide){ const r7=el("div",{class:"wgd-r7"}); W.days.forEach(x=>{ const v=x.st==="ok"?1:x.p; const rg=wgdRing(v,36,5,x.st==="ok"?[wgdChk("wgd-dn")]:[]); if(x.st==="miss") rg.classList.add("miss"); r7.append(el("div",{class:"wgd-d7"+(x.k===iso(today())?" t":"")},rg,el("small",{text:x.l.charAt(0)}))); });
+      b.append(head("Tâches de la semaine",fire),r7); }
+    else b.append(head("Tâches",fire),cen(wgdRing(W.tot?W.done/W.tot:0,R,SW,[gr(String(W.done)),sm("sur "+W.tot)]))); }
+  else if(k==="repas"){ const days=wgRepasDays(), tot=days.filter(x=>x.st!=="na").length, ok=days.filter(x=>x.st==="ok").length;
+    const pl=el("div",{class:"wgd-plates"+(wide?" w":"")}); days.forEach(x=>pl.append(el("span",{class:"wgd-pl"+(x.t?" t":"")},el("i",{class:x.st}),wide?el("small",{text:x.l}):null)));
+    b.append(head("Repas"),pl,one(gr(String(ok)),sm("/"+tot+" prévus"))); }
+  else if(k==="anniv"){ const m=D.mid&&membre(D.mid), nb=m&&nextBirthday(m), animal=m&&typeOf(m)==="animal", n=nb?daysTo(nb.date):null;
+    const rg=wgdRing(nb?1-n/365:0,R,SW,[el("span",{class:"wgd-emo",text:m&&animal?petEmo(m):"🎂"})]);
+    const cd=gr(!m?"—":n===0?"Aujourd'hui":"J-"+n), who=m?(m.id===meId()?"Toi":m.nom)+(nb&&nb.age&&!animal?" · "+nb.age+" ans":""):"Ajoute les dates";
+    if(wide) b.append(head("Anniversaire"),el("div",{class:"wgd-row"},rg,el("div",{class:"wgd-side"},cd,sm(who))));
+    else b.append(head(m?(m.id===meId()?"Ton anniversaire":m.nom):"Anniversaire"),cen(rg),one(cd)); }
   else if(k==="evenement"){ const ev=D.evid&&evAll().find(e=>e.id===D.evid);
-    if(!ev){ b.append(head("Événement spécial"),el("b",{class:"wgd-t3",text:"Rien de prévu"}),el("span",{class:"wgd-m",text:"Anniv, travaux, vacances…"})); }
-    else { const P=evProg(ev), nx=evNextStep(ev);
-      b.append(head("Événement spécial",el("span",{class:"wgd-pill cd",text:evJ(ev)})),el("b",{class:"wgd-t3",text:ev.titre||evT(ev).n}));
-      if(P.tot){ b.append(el("div",{class:"wgd-r2"},el("span",{class:"wgd-m",text:P.done+" étape"+(P.done>1?"s":"")+" sur "+P.tot}),el("span",{class:"wgd-m",text:P.p+" %"})));
-        const sg=el("div",{class:"wgd-segs"+(P.tot>12?" bar":"")}); if(P.tot>12) sg.append(el("i",{style:"width:"+P.p+"%"})); else for(let i=0;i<P.tot;i++) sg.append(el("i",{class:i<P.done?"on":""})); b.append(sg); }
-      else b.append(el("span",{class:"wgd-m",text:evDates(ev)}));
-      if(wide&&nx) b.append(el("div",{class:"wgd-in wgd-next"},el("span",{class:"wgd-nx",text:"Ensuite"}),el("b",{text:nx[0].titre||nx[0].nom||""}),nx[1]?el("span",{class:"wgd-m",text:evWhen(nx[1])}):null)); } }
-  else b.append(head(w.t),el("b",{class:"wgd-t3",text:cap(D.big)}),el("span",{class:"wgd-m",text:cap(D.small)}));
+    if(!ev) b.append(head("Événement spécial"),cen(wgdRing(0,R,SW,[el("span",{class:"wgd-emo",text:"🎉"})])),one(sm("Rien de prévu")));
+    else { const P=evProg(ev), rg=wgdRing(P.tot?P.done/P.tot:0,R,SW,[el("span",{class:"wgd-emo",text:evT(ev).e})]), cd=gr(evJ(ev),wide?"big":"");
+      if(wide) b.append(head(ev.titre||evT(ev).n),el("div",{class:"wgd-row"},rg,el("div",{class:"wgd-side"},cd,sm(P.tot?P.done+" étape"+(P.done>1?"s":"")+" sur "+P.tot:evDates(ev)))));
+      else b.append(head(ev.titre||evT(ev).n),cen(rg),one(cd)); } }
+  else b.append(head(w.t),el("b",{class:"wgd-t3",text:String(D.big||"")}),el("span",{class:"wgd-m",text:String(D.small||"")}));
   return b; }
 /* (13 nov., Angel) accueil : pages « Cocoon » (infos) et « Mes raccourcis » autour des applications */
 /* (13 nov., Angel : « le slide bug sur le téléphone ») trois pages sur une bande .hz-track déplacée à la main : elle suit le pouce,
