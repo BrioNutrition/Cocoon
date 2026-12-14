@@ -50,7 +50,7 @@ async def main():
     print('rechargé pendant la visite -> visite sur l accueil:', await pg.is_visible('.tour-card'), await pg.evaluate("document.querySelector('.view:not([hidden])').dataset.view"))
     print('boutons visite:', await pg.evaluate("[...document.querySelectorAll('.tour-card button')].map(b=>b.className+':'+b.textContent)")); await pg.evaluate("(document.querySelector('.tour-card .btn.ghost')||{click(){}}).click()"); await pg.wait_for_timeout(300)
     await pg.reload(); await pg.wait_for_timeout(5000); await pg.wait_for_timeout(4000); print('après rechargement, écran conditions:', await pg.is_visible('.cgu-bg'), '| ancienne question notifs:', await pg.is_visible('.cx-ask'))
-    await pg.click('.tab[data-tab="moi"]'); await pg.wait_for_timeout(500); print('réglage:', (await pg.inner_text('.set-row:has-text("Conditions")')).replace('\n',' | '))
+    await pg.click('.tab[data-tab="accueil"]'); await pg.click('#famMe'); await pg.wait_for_timeout(500); print('réglage:', (await pg.inner_text('.set-row:has-text("Conditions")')).replace('\n',' | '))
     print('errors',[e for e in errs if 'ERR_FAILED' not in e])
     await b.close()
 try: asyncio.run(main())

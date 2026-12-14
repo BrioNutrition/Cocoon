@@ -37,7 +37,7 @@ async def main():
     await pg.fill('#fiNom','Angel'); await pg.fill('#fiNaissance','1990-05-04'); await pg.click('#fiSave'); await pg.wait_for_timeout(8000)
     await pg.add_style_tag(content='.toast{display:none!important}')
     if await pg.is_visible('.cx-ask-no'): await pg.click('.cx-ask-no'); await pg.wait_for_timeout(500)
-    await pg.click('.tab[data-tab="moi"]'); await pg.wait_for_timeout(500)
+    await pg.click('.tab[data-tab="accueil"]'); await pg.click('#famMe'); await pg.wait_for_timeout(500)
     await pg.click('.ms-row:has-text("Notifications")'); await pg.wait_for_timeout(300)
     print('carte:', (await pg.inner_text('#cxNotif'))[:140].replace('\n',' | '))
     await pg.locator('#cxNotif').scroll_into_view_if_needed(); await pg.screenshot(path='/tmp/dk/pn0.png')
@@ -56,7 +56,7 @@ async def main():
     await pg.click('.tab[data-tab="accueil"]'); await pg.click('.hz-t[data-go="foyer"]'); await pg.click('section:not([hidden]) .hub-back'); await pg.click('.hz-t[data-go="courses"]'); await pg.click('section[data-view="courses"] .hub-add'); await pg.wait_for_timeout(700); await pg.fill('#clTitre','Courses'); await pg.click('#clGo'); await pg.wait_for_timeout(1000); await pg.fill('#cNom','lait'); await pg.press('#cNom','Enter'); await pg.wait_for_timeout(400)
     # « Je fais les courses » (en direct) retiré de la page Courses (27 oct.) : on ferme la liste ouverte
     await pg.evaluate("(()=>{const g=document.querySelector('#clListPage .pp-grab'); if(g) g.click();})()"); await pg.wait_for_timeout(700)
-    await pg.click('.tab[data-tab="moi"]'); await pg.wait_for_timeout(300)
+    await pg.click('.tab[data-tab="accueil"]'); await pg.click('#famMe'); await pg.wait_for_timeout(300)
     if not await pg.is_visible('#cxNotif'): await pg.click('.ms-row:has-text("Notifications")'); await pg.wait_for_timeout(300)
     await pg.click('#cxNotif [data-a="off"]'); await pg.wait_for_timeout(500)
     print('désactivé, base:', await pg.evaluate("JSON.stringify(__mock.T.cocoon_push_subs)"), '|', (await pg.inner_text('#cxNotif')).replace('\n',' | ')[:120])

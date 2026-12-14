@@ -40,7 +40,7 @@ async def main():
     print('app prête après rechargement en', round(_t.time()-t0,2),'s ; gate visible:', await pg.evaluate("(()=>{const g=document.getElementById('cxGate'); return !!g&&!g.hidden})()"))
     await pg.click('.tab[data-tab="accueil"]'); await pg.click('.hz-t[data-go="foyer"]'); await pg.wait_for_timeout(300)
     print('tâche présente:', await pg.locator('text=Arroser les plantes').count()>0)
-    await pg.click('.tab[data-tab="moi"]'); await pg.wait_for_timeout(300)
+    await pg.click('.tab[data-tab="accueil"]'); await pg.click('#famMe'); await pg.wait_for_timeout(300)
     pg.once('dialog', lambda d: asyncio.ensure_future(d.accept()))
     await pg.evaluate("window.moiOpen&&moiOpen('compte')"); await pg.wait_for_timeout(200)
     await pg.click('.ms-row:has-text("Réglages")'); await pg.wait_for_timeout(250); await pg.click('.set-row:has-text("Mon compte")'); await pg.wait_for_timeout(300)

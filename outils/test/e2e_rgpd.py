@@ -50,7 +50,7 @@ async def main():
       return [nr.startsWith('sb:'), nr!=='sb:'+p, !(p in __mock.files), (nr.slice(3) in __mock.files)]; }""")
     print('migration (nouveau, déplacé, ancien effacé, nouveau présent):', res)
     # 3. confidentialité
-    await pg.click('.tab[data-tab="moi"]'); await pg.wait_for_timeout(500)
+    await pg.click('.tab[data-tab="accueil"]'); await pg.click('#famMe'); await pg.wait_for_timeout(500)
     await pg.click('.ms-row:has-text("Réglages")'); await pg.wait_for_timeout(250); await pg.click('.set-row:has-text("Confidentialité")'); await pg.wait_for_timeout(300); print('page confidentialité:', (await pg.inner_text('.priv'))[:80].replace('\n',' | '))
     await pg.screenshot(path='/tmp/dk/rgpd_priv.png'); await pg.click('.priv-sheet .pp-grab'); await pg.wait_for_timeout(400); await pg.wait_for_timeout(200)
     # 4. suppression du compte (seule dans le foyer → tout est effacé)

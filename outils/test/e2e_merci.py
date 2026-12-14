@@ -49,7 +49,7 @@ async def main():
     await pg.click('.hz-t[data-go="foyer"]'); await pg.wait_for_timeout(300)
     print('remote visible:', await pg.locator('text=Appeler le plombier (Emma)').count()>0)
     # suppression d'un papier → fichier supprimé
-    await pg.click('.tab[data-tab="moi"]'); await pg.wait_for_timeout(300)
+    await pg.click('.tab[data-tab="accueil"]'); await pg.click('#famMe'); await pg.wait_for_timeout(300)
     await pg.evaluate("window.moiOpen&&moiOpen('compte')"); await pg.wait_for_timeout(200)
     await pg.click('.ms-row:has-text("Réglages")'); await pg.wait_for_timeout(250); await pg.click('.set-row:has-text("Mon compte")'); await pg.wait_for_timeout(300)
     print('compte:', (await pg.inner_text('#cxAccount')).replace('\n',' | '))

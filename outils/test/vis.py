@@ -41,7 +41,7 @@ async def main():
     await pg.click('.tab[data-tab="budget"]'); await pg.clock.run_for(500); await pg.evaluate('scrollTo(0,0)'); await shot('13_budget')
     await pg.click('#bVolRec summary'); await pg.click('#bVolCat summary'); await pg.clock.run_for(300); await shot('14_budget_open')
     await pg.click('.b-who button:has-text("Moi")'); await pg.clock.run_for(300); await pg.evaluate('scrollTo(0,0)'); await shot('15_budget_moi',False)
-    await pg.click('.tab[data-tab="moi"]'); await pg.clock.run_for(500); await shot('16_moi')
+    await pg.click('.tab[data-tab="accueil"]'); await pg.click('#famMe'); await pg.clock.run_for(500); await shot('16_moi')
     await pg.click('#navAdd'); await pg.clock.run_for(400); await shot('17_sheet',False); await pg.keyboard.press('Escape'); await pg.clock.run_for(300)
     if await pg.is_visible('#sheet'): await pg.click('#sheetBg',force=True); await pg.clock.run_for(300)
     await pg.click('.tab[data-tab="accueil"]'); await pg.clock.run_for(300); await pg.evaluate('scrollTo(0,0)')
