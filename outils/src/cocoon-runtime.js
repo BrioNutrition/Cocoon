@@ -103,7 +103,7 @@
       "#cxGate .cx-sheet .cx-links{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}",
       (function () {
         var R = [
-          ["", "background:#13121C;color:#EDEBF7"],
+          ["", "background:#1D1C29;color:#EDEBF7"],
           [" p, label, .cx-eye", "color:#A3A0BE"],
           [" .cx-eye[aria-pressed='true']", "color:#EDEBF7"],
           [" input", "background:#1E1D2B;border-color:#3A3852;color:#EDEBF7"],

@@ -2,10 +2,10 @@
   "appId": "fr.cocoon.app",
   "appName": "Cocoon",
   "webDir": "www",
-  "backgroundColor": "#13121C",
+  "backgroundColor": "#1D1C29",
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#13121C",
+    "backgroundColor": "#1D1C29",
     "scrollEnabled": true
   }
 }

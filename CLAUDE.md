@@ -177,9 +177,10 @@ Catégories de tâches perso : `CAT[id]` avec `perso:true`, retrouvées via `cat
   « Cocoon » en Inter 800 comme la barre du haut de l'app.
   Création de compte avec une adresse déjà prise (`cocoon_email_exists`, erreur « already registered » ou utilisateur sans identité) :
   `taken(em)` → « Cette adresse e-mail est déjà utilisée… » + « Me connecter à ce compte » (connexion, e-mail prérempli) et « Mot de passe oublié ? ».
+- **Sombre « ardoise violette »** (14 déc., choix A d'Angel parmi A ardoise violette / B graphite / C bleu nuit : « un peu plus clair ») : fond `--bg` #1D1C29 (avant #13121C), `--surface` #2A2939, `--sunk` #343346, `--line` #47455E, `--check` #58557A, `--hero` #353350 ; même couleur dans le lancement, `build.py` (manifeste, `theme-color`, `#cxIntro`), le runtime et `app/capacitor.config.json`.
 - **Thème sombre par défaut partout** (demandé par Angel, connexion et questionnaire compris) : script tout en haut du `<head>` (source et
   `build.py`) : sans choix enregistré → `cocoon.theme=dark` (migration unique des anciens « auto » via `cocoon.themeD`) ; `curTheme()` vaut
-  « dark » par défaut ; « Clair » et « Automatique » restent dans Personnaliser. Manifeste et `theme-color` en #13121C. Démo : sombre aussi.
+  « dark » par défaut ; « Clair » et « Automatique » restent dans Personnaliser. Manifeste et `theme-color` en #1D1C29. Démo : sombre aussi.
 - **Questionnaire refait** (24 oct., choix d'Angel sur 5 maquettes par étape) : fonctions `wq*` avant `renderWizard`, mêmes données `W.a`
   qu'avant (buildPlan/applyPlan inchangés sauf soins décochés `a.petOff` et photo `a.petPhoto`). 1 plaque de porte « Chez les … » (`wqNom`) ;
   2 compteurs Adultes (1–2) / Enfants / Colocataires + prénoms dessous (`wqMenage`, boutons `#wqAdP`, `#wqKidP`, `#wqColP`) ; 3 fiche animal
@@ -202,7 +203,7 @@ Catégories de tâches perso : `CAT[id]` avec `perso:true`, retrouvées via `cat
   « Bienvenue chez toi, … » (`reveal` n'est plus appelé), « Avant de commencer » s'affiche aussitôt (`openCgu(w,true)`, sans fondu) pendant que le
   foyer se prépare derrière (`applyPlan`) ; « C'est parti ! » de Cocoony lance la visite tout de suite, son écran s'efface par-dessus. Plus de phrase « Tu pourras relire ces textes… ». Écran « enfin serein » :
   tout apparaît **en même temps** quand le logo arrive en haut à gauche (`flySplash` → `sp-show` après l'atterrissage).
-- Animation de lancement (`#boot` dans la source, `#cxIntro` dans `build.py`) : même fond uni que l'app (**#13121C = `--bg` de l'app**, préféré par Angel ; clair #F6F5FB ; `--au-bg` vaut la même chose, aussi posé sur `html` pendant l'accueil et le questionnaire : pas de saut de couleur à la fin), **sans lueur derrière le logo** ni halo pendant le vol (`flyLogo`) (demandé par Angel). **Pas de défilement pendant l'entrée** (28 oct., Angel) : `bootLock` (`html.boot-lock` + `touchmove` bloqué) dès que `#boot` existe, levé quand le logo s'est posé (fin de `bootOut`, aussi pour l'écran « enfin serein »), sécurité à 9 s.
+- Animation de lancement (`#boot` dans la source, `#cxIntro` dans `build.py`) : même fond uni que l'app (**#1D1C29 = `--bg` de l'app**, préféré par Angel ; clair #F6F5FB ; `--au-bg` vaut la même chose, aussi posé sur `html` pendant l'accueil et le questionnaire : pas de saut de couleur à la fin), **sans lueur derrière le logo** ni halo pendant le vol (`flyLogo`) (demandé par Angel). **Pas de défilement pendant l'entrée** (28 oct., Angel) : `bootLock` (`html.boot-lock` + `touchmove` bloqué) dès que `#boot` existe, levé quand le logo s'est posé (fin de `bootOut`, aussi pour l'écran « enfin serein »), sécurité à 9 s.
 - **Plus de grain nulle part** (demandé par Angel le 24 oct.) : fonds unis. Ancien : fond du questionnaire et du profil (étape 2) : **uni + grain fin**, sans lueurs (choix A d'Angel parmi 5 ; `.aurora i` masqués, grain SVG
   feTurbulence en fond de `.aurora`). Essayés puis écartés : motif maison, cases ou boutons Liquid Glass.
 - Fin du questionnaire (`warmup`) : **boîte aux lettres** (`.mbx` : l'enveloppe arrive et flotte au-dessus de la fente pendant la préparation ; quand tout est prêt, `warmup` ajoute `.drop` :

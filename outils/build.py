@@ -81,7 +81,7 @@ manifest = {
     "name": "Cocoon", "short_name": "Cocoon", "lang": "fr",
     "description": "Le carnet partagé de la maison : tâches, courses, papiers, budget.",
     "start_url": "./", "scope": "./", "display": "standalone",
-    "background_color": "#13121C", "theme_color": "#13121C",
+    "background_color": "#1D1C29", "theme_color": "#1D1C29",
     "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
               {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
               {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
@@ -215,9 +215,9 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){ var _had=!!navig
 </script>
 """
 INTRO_CSS = """<style>
-html{background:#13121C;color-scheme:light dark}@media (prefers-color-scheme: light){html:not([data-theme="dark"]):not(:has(#boot)):not(:has(#cxIntro)){background:#F6F5FB}}html[data-theme="light"]:not(:has(#boot)):not(:has(#cxIntro)){background:#F6F5FB}
-#cxIntro{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:#13121C!important;pointer-events:none}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #cxIntro{background:radial-gradient(55% 38% at 50% 44%,rgba(255,201,74,.24),transparent 70%),radial-gradient(40% 30% at 70% 70%,rgba(255,156,176,.14),transparent 70%),#13121C}:root:not([data-theme="light"]) #cxIntro .cxi-name{color:#EDEBF7}:root:not([data-theme="light"]) .cx-warn,:root:not([data-theme="light"]) .cx-ask-m{color:#FFB3A6}:root:not([data-theme="light"]) .cx-ask-ic{background:#433A22;color:#FFE3A0}}:root[data-theme="dark"] #cxIntro{background:radial-gradient(55% 38% at 50% 44%,rgba(255,201,74,.24),transparent 70%),radial-gradient(40% 30% at 70% 70%,rgba(255,156,176,.14),transparent 70%),#13121C}:root[data-theme="dark"] #cxIntro .cxi-name{color:#EDEBF7}:root[data-theme="dark"] .cx-warn,:root[data-theme="dark"] .cx-ask-m{color:#FFB3A6}:root[data-theme="dark"] .cx-ask-ic{background:#433A22;color:#FFE3A0}
+html{background:#1D1C29;color-scheme:light dark}@media (prefers-color-scheme: light){html:not([data-theme="dark"]):not(:has(#boot)):not(:has(#cxIntro)){background:#F6F5FB}}html[data-theme="light"]:not(:has(#boot)):not(:has(#cxIntro)){background:#F6F5FB}
+#cxIntro{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:#1D1C29!important;pointer-events:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #cxIntro{background:radial-gradient(55% 38% at 50% 44%,rgba(255,201,74,.24),transparent 70%),radial-gradient(40% 30% at 70% 70%,rgba(255,156,176,.14),transparent 70%),#1D1C29}:root:not([data-theme="light"]) #cxIntro .cxi-name{color:#EDEBF7}:root:not([data-theme="light"]) .cx-warn,:root:not([data-theme="light"]) .cx-ask-m{color:#FFB3A6}:root:not([data-theme="light"]) .cx-ask-ic{background:#433A22;color:#FFE3A0}}:root[data-theme="dark"] #cxIntro{background:radial-gradient(55% 38% at 50% 44%,rgba(255,201,74,.24),transparent 70%),radial-gradient(40% 30% at 70% 70%,rgba(255,156,176,.14),transparent 70%),#1D1C29}:root[data-theme="dark"] #cxIntro .cxi-name{color:#EDEBF7}:root[data-theme="dark"] .cx-warn,:root[data-theme="dark"] .cx-ask-m{color:#FFB3A6}:root[data-theme="dark"] .cx-ask-ic{background:#433A22;color:#FFE3A0}
 html[data-theme="light"] #cxIntro{background:#F6F5FB!important}html[data-theme="light"] #cxIntro .cxi-name{color:#1C1B2E!important}
 @media (prefers-color-scheme: light){html:not([data-theme="dark"]) #cxIntro{background:#F6F5FB!important}html:not([data-theme="dark"]) #cxIntro .cxi-name{color:#1C1B2E!important}}
 #cxIntro .cxi-c{display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -234,7 +234,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}html[data-theme="
 @keyframes cxiRise{from{opacity:0;transform:translateY(22px) scale(.9)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#cxIntro *{animation:none!important}}
 /* même fond que la suite (uni + grain), sans lueur derrière le logo */
-#cxIntro,:root:not([data-theme="light"]) #cxIntro,:root[data-theme="dark"] #cxIntro{background:#13121C!important}#cxIntro .cxi-w::before{display:none}
+#cxIntro,:root:not([data-theme="light"]) #cxIntro,:root[data-theme="dark"] #cxIntro{background:#1D1C29!important}#cxIntro .cxi-w::before{display:none}
 html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-color-scheme: light){html:not([data-theme="dark"]) #cxIntro{background:#F6F5FB!important}}
 #cxGate .cx-card{animation:cxCardIn .5s cubic-bezier(.2,.9,.3,1) both}
 @keyframes cxCardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -281,7 +281,7 @@ head = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#13121C" id="cxTc"><script>(function(){{var r=document.documentElement,m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");function u(){{var t=document.getElementById("cxTc");if(!t)return;var d=r.dataset.theme==="dark"||(r.dataset.theme!=="light"&&m&&m.matches);t.content=d?"#13121C":"#F6F5FB";}}try{{new MutationObserver(u).observe(r,{{attributes:true,attributeFilter:["data-theme"]}});m&&m.addEventListener&&m.addEventListener("change",u);document.addEventListener("DOMContentLoaded",u);}}catch(e){{}}u();}})()</script>
+<meta name="theme-color" content="#1D1C29" id="cxTc"><script>(function(){{var r=document.documentElement,m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");function u(){{var t=document.getElementById("cxTc");if(!t)return;var d=r.dataset.theme==="dark"||(r.dataset.theme!=="light"&&m&&m.matches);t.content=d?"#1D1C29":"#F6F5FB";}}try{{new MutationObserver(u).observe(r,{{attributes:true,attributeFilter:["data-theme"]}});m&&m.addEventListener&&m.addEventListener("change",u);document.addEventListener("DOMContentLoaded",u);}}catch(e){{}}u();}})()</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cocoon">
