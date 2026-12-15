@@ -6758,10 +6758,10 @@ function renderTk3(pool,me){ const box=$("openList"); box.innerHTML=""; box.clas
   const R=isToday?RT.map(r=>({r,...rtItems(r[0],P)})).filter(x=>x.todo.length+x.done.length):[];
   const doneD=P.filter(t=>t.fait&&tkOn(t.faitLe,D)&&!tkRoutine(t)).sort((a,b)=>(a.faitLe||0)-(b.faitLe||0));
   { const st=dayStat(D), dd=parse(D), n=daysTo(D), lab=n===0?"Aujourd'hui":n===1?"Demain":n===-1?"Hier":TKJ.format(dd).replace(/^./,x=>x.toUpperCase());
-    const left=Math.max(0,st.tot-st.done), q=isToday?focusQueue(pool,me):[];
+    const left=Math.max(0,st.tot-st.done);
     const cnt=n<0?(st.done?st.done+" faite"+(st.done>1?"s":""):""):(st.tot?(left?left+" à faire":"Tout est fait"):"");
     const hd=el("div",{class:"tkz-h"},el("span",{class:"tkz-ti tkz-ti-d",text:(S.whoF?(S.whoF===me?"Moi":membre(S.whoF).nom)+" · ":"")+lab}),
-      el("span",{class:"tkz-hr"},cnt?el("small",{class:"tkz-n",text:cnt}):null,q.length?el("button",{type:"button",class:"tk3-fx",id:"tkFocus",onclick:()=>openFocus()},el("span",{"aria-hidden":"true",text:"▶"}),"Focus"):null));
+      el("span",{class:"tkz-hr"},cnt?el("small",{class:"tkz-n",text:cnt}):null));
     const card=el("div",{class:"tk3-card"});
     for(const t of late){ const k=-daysTo(t.echeance), row=tkLine(t,{noDue:true,noRec:true}); row.classList.add("tkz-lt"); const sm=row.querySelector(".tkl-tx small")||el("small"); sm.textContent="En retard "+(k===1?"depuis hier":"depuis "+k+" jours");
       if(!row.querySelector(".tkl-tx small")) row.querySelector(".tkl-tx").append(sm);
