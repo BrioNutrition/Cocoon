@@ -5922,6 +5922,23 @@ html[data-theme="light"] .pz-j{color:var(--yd)}html[data-theme="light"] .pz-j.ho
 .pz-dot{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;background:#FF3B30}.pz-dot.o{background:#FF9F0A}
 .pz-rec .dg-grid{margin:0}
 
+/* (16 déc., choix A d'Angel) Moi façon identifiant Apple */
+.view[data-view="moi"] #spaceHead{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.mo-pf{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0 16px;text-align:center}
+.mo-av{border:0;background:none;padding:0;border-radius:50%;cursor:pointer;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--y);margin-bottom:10px;-webkit-tap-highlight-color:transparent;line-height:0}
+html[data-theme="light"] .mo-av{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--yd)}
+.mo-av>*{width:92px!important;height:92px!important}
+.mo-nm{font:700 25px/1.15 var(--f-body);letter-spacing:-.02em}
+.mo-sub{font-size:14px;color:var(--muted);max-width:100%}
+.mo-pf .mo-ed{display:inline-flex!important;width:auto!important;margin-top:10px;padding:8px 17px!important;border-radius:99px!important;background:var(--surface)!important;font:600 14.5px var(--f-body)!important;color:var(--ink)}
+.mo-pf .mo-ed::after{display:none!important}
+html[data-theme="light"] .mo-pf .mo-ed{background:#fff!important}
+.mo-st3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.mo-st{border:0;border-radius:20px;background:var(--surface);color:var(--ink);padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html[data-theme="light"] .mo-st{background:#fff}
+.mo-st b{font:750 23px/1.1 var(--f-body);font-variant-numeric:tabular-nums}.mo-st small{font-size:12px;color:var(--muted);line-height:1.25}
+.mo-plus{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:14px 16px;margin:12px 0;background:linear-gradient(120deg,#FFC94A,#FF9C80 55%,#E79ADB);color:#1C1B2E;font:inherit;text-align:left;cursor:pointer}
+.mo-pe{font-size:26px;line-height:1}.mo-pt{flex:1;display:flex;flex-direction:column;gap:1px}.mo-pt b{font:750 16px var(--f-body)}.mo-pt small{font-size:13px;opacity:.78}.mo-plus i{font-style:normal;font-size:22px;opacity:.6}
 /* (16 déc., choix B d'Angel) Maison : tableau de bord vivant */
 .view[data-view="maison"] #mHome .mz-home{background:var(--surface);border:0!important;border-radius:28px;padding:14px 16px;gap:13px;margin:0 0 14px;box-shadow:none}
 .view[data-view="maison"] #mHome .mz-home>.dz-e{width:52px;height:52px;border-radius:16px;font-size:28px;background:linear-gradient(135deg,#2FC1C9,#2E8BC0)!important;border:0}
@@ -6714,7 +6731,7 @@ function renderMine(){
   if(!m){ h.append(el("div",{},el("h2",{text:"Mon espace"}),el("p",{text:S.uid?"Crée ton espace en haut de la page pour avoir tes tâches perso.":"Connecte-toi à Claude pour avoir ton espace perso."}))); $("persoList").innerHTML=""; $("assignedList").innerHTML=""; $("mDoneWrap").hidden=true; return; }
   h.style.display="block";
   h.append(moiCard(m));
-  { let F=$("moiFiche"); if(!F){ F=el("div",{id:"moiFiche",class:"pf"}); h.after(F); } pfFill(F,m,{soon:false}); const pd=F.querySelector(".pf-docs"); if(pd&&pd.previousElementSibling) F.append(pd.previousElementSibling,pd); }
+  { let F=$("moiFiche"); if(!F){ F=el("div",{id:"moiFiche",class:"pf"}); h.after(F); } F.hidden=true; pfFill(F,m,{soon:false}); const pd=F.querySelector(".pf-docs"); if(pd&&pd.previousElementSibling) F.append(pd.previousElementSibling,pd); }
   const li=$("lockInfo"); li.innerHTML=""; li.append(lockTag("Visibles par toi seul"));
   const perso=S.perso.filter(t=>!t.fait).sort(sortOpen);
   const assigned=S.foyer.filter(t=>!t.fait&&t.pour===me).sort(sortOpen);
@@ -7191,9 +7208,11 @@ function pfData(m){ const id=m.id, pet=typeOf(m)==="animal", can=canEditProfile(
   const rest=all.filter(x=>!keys.includes(x));
   return {id,pet,can,keys,rest,nb:nextBirthday(m)}; }
 /* Moi façon Réglages d'iPhone (9 nov., Angel) : la carte du profil, comme l'identifiant Apple en haut des Réglages */
-function moiCard(m){ const sub=[typeLabel(m),ageText(m)].filter(Boolean).join(" · ");
-  return el("button",{type:"button",class:"settings ms-me",onclick:()=>openEditor(m.id),"aria-label":"Modifier mon profil"},avatarFor(m,62),
-    el("span",{class:"t"},el("b",{text:m.nom||"Moi"}),el("small",{text:sub||"Mon profil"}),el("small",{class:"ms-me-l",text:"Profil, photo, infos pratiques"}))); }
+function moiCard(m){ /* (16 déc., choix A d'Angel) grand portrait façon identifiant Apple */
+  const fy=S.foyerNom?"Chez les "+S.foyerNom.replace(/^les\s+/i,""):"", sub=[typeLabel(m),ageText(m),fy?fy+(isAdmin()?" 👑":""):""].filter(Boolean).join(" · ");
+  const av=el("button",{type:"button",class:"mo-av","aria-label":"Modifier mon profil",onclick:()=>openEditor(m.id)},avatarFor(m,92));
+  return el("div",{class:"mo-pf"},av,el("b",{class:"mo-nm",text:m.nom||"Moi"}),el("small",{class:"mo-sub",text:sub||"Mon profil"}),
+    el("button",{type:"button",class:"mo-ed settings ms-me",onclick:()=>openEditor(m.id)},"Modifier le profil")); }
 function pwCard(m){ const D=pfData(m), id=D.id, pet=D.pet, can=D.can, keys=D.keys;
   const card=el("div",{class:"pw-card"+(pet?" pet":""),style:"--pw:"+(m.c||"#7552A8")});
   const age=ageText(m), sub=pet?[m.espece||"Animal",m.race,age].filter(Boolean).join(" · "):[typeLabel(m),age].filter(Boolean).join(" · ");
@@ -12187,13 +12206,25 @@ function renderMoiNav(){ const V=document.querySelector('.view[data-view="moi"]'
   const vs=S.vehic||[], v0=vs[0], vNext=v0?[v0.ctProchain?["CT",v0.ctProchain]:null].filter(Boolean)[0]:null;
   /* lignes façon Réglages d'iPhone : icône carrée de couleur, titre, valeur et pastille à droite, › */
   const row=(k,ic,c,t,val,badge,fn)=>el("button",{type:"button",class:"set-row ms-row",onclick:fn||(()=>moiOpen(k))},el("span",{class:"b-ico ms-ic",style:"--stripe:"+c},emoIco(ic,"ms-emo")),el("span",{class:"t"},el("b",{text:t})),val?el("span",{class:"set-v",text:val}):null,badge?el("em",{class:"set-bdg",text:badge}):null);
+  /* (16 déc., choix A d'Angel) 3 chiffres, Mon espace, Cocoon Plus en bandeau, réglages groupés */
+  const w0=weekStartOf(today()), mine=t=>t.fait&&(t.prive||t.faitPar===me||(!t.faitPar&&t.pour===me));
+  const doneAll=S.perso.concat(S.foyer).filter(mine), wk=doneAll.filter(t=>(t.faitLe||0)>=w0).length;
+  const dset=new Set(doneAll.map(t=>t.faitLe?iso(new Date(t.faitLe)):null).filter(Boolean)); let streak=0;
+  { const d=today(); if(!dset.has(iso(d))) d.setDate(d.getDate()-1); while(dset.has(iso(d))&&streak<366){ streak++; d.setDate(d.getDate()-1); } }
+  const myDocs=(S.docs||[]).filter(d=>d.pour===me), dSoon=myDocs.filter(d=>d.expire&&daysTo(d.expire)<=30).length;
+  const stat=(v,l,fn)=>el("button",{type:"button",class:"mo-st",onclick:fn},el("b",{text:v}),el("small",{text:l}));
+  const st=el("div",{class:"mo-st3"},stat(String(wk),"faite"+(wk>1?"s":"")+" cette semaine",()=>moiOpen("perso")),stat((streak>=2?"🔥 ":"")+streak,"jour"+(streak>1?"s":"")+" d'affilée",()=>moiOpen("perso")),stat(String(myDocs.length),"papier"+(myDocs.length>1?"s":"")+" à moi",()=>{ S.docWho=me; S.docCat=null; setTab("documents"); }));
   const g=el("div",{class:"settings"},
     row("perso","🔒","#F2A93B","Mes tâches perso",perso.length?null:"Aucune",perso.length?String(perso.length):null),
     row("confie","📌","#5B8DEF","Confié par le foyer",conf.length?null:"Rien",conf.length?String(conf.length):null),
     row("vehic","🚗","#34C759","Mes véhicules",v0?(v0.nom||"Véhicule"):"Ajouter",null),
-    window.cocoonHost&&$("cxNotif")?row("notif","🔔","#FF3B30","Notifications",null,null):row("perso","✓","#9B7BFF","Tâches réalisées",null,null));
-  const g2=el("div",{class:"settings"},row("reglages","⚙️","#8E8E93","Réglages",null,null),row("premium","✨","#AF52DE","Cocoon Plus",(S.prefs&&S.prefs.premiumInteret)?"Prévenu·e":"Découvrir",null,()=>openPremium()));
-  T.append(el("div",{class:"ms-gl",text:"Mon espace"+(late?" · "+late+" en retard":"")}),g,g2);
+    row("docs","📄","#FF6FA8","Mes papiers",dSoon?null:(myDocs.length?String(myDocs.length):"Aucun"),dSoon?String(dSoon):null,()=>{ S.docWho=me; S.docCat=null; setTab("documents"); }));
+  const prem=!!(S.config&&S.config.premium), plus=el("button",{type:"button",class:"mo-plus",onclick:()=>openPremium()},el("span",{class:"mo-pe","aria-hidden":"true",text:"✨"}),
+    el("span",{class:"mo-pt"},el("b",{text:"Cocoon Plus"}),el("small",{text:prem?"Actif pour tout le foyer":(S.prefs&&S.prefs.premiumInteret)?"Tu seras prévenu·e du lancement":"1 mois d'essai offert"})),el("i",{"aria-hidden":"true",text:"›"}));
+  const g2=el("div",{class:"settings"},window.cocoonHost&&$("cxNotif")?row("notif","🔔","#FF3B30","Notifications",null,null):null,
+    row("app","🎨","#8B7CFF","Apparence",{dark:"Sombre",light:"Clair",auto:"Automatique"}[curTheme()]||null,null,()=>openPalette()),
+    row("reglages","⚙️","#8E8E93","Réglages",null,null));
+  T.append(st,el("div",{class:"ms-gl",text:"Mon espace"+(late?" · "+late+" en retard":"")}),g,plus,g2);
   if(typeOf(m)==="enfant") T.append(el("div",{class:"ms-gl",text:"Mes étoiles"}),starCard(m));
   // sous-page Réglages
   let RG=$("mReglages"); if(!RG){ RG=el("div",{id:"mReglages",class:"sub ms-sub"}); $("mSettings").before(RG); } RG.innerHTML="";
