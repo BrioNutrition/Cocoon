@@ -5653,6 +5653,32 @@ html #cxPage .cx-mini.cx-full .cx-q{width:auto;max-width:100%;align-self:flex-st
 html #cxPage .cx-mini.cx-full .cx-q span{white-space:normal;font-size:15px}
 html[data-theme]:root body .wrap.on-home #accBudget .hz-t>em.hz-dot{top:8px!important;right:8px!important;width:11px!important;height:11px!important;min-width:0!important;padding:0!important;border-radius:50%!important;background:#FF3B30!important;font-size:0!important;text-box:normal}
 /* (15 déc., choix A d'Angel) sombre : tuiles en teinte sombre de leur couleur, icône en couleur */html[data-theme="dark"]:root body .wrap.on-home #accBudget .hz-t{background:linear-gradient(70deg,color-mix(in srgb,var(--sc) 20%,var(--surface)),color-mix(in srgb,var(--sc) 34%,var(--surface)))!important}html[data-theme="dark"]:root body .wrap.on-home #accBudget .hz-t>b{color:#fff!important}html[data-theme="dark"]:root body .wrap.on-home #accBudget .hz-fi svg *{fill:var(--sc)!important}html[data-theme="dark"]:root body .wrap.on-home #accBudget .hz-fi svg .d{stroke:color-mix(in srgb,var(--sc) 30%,var(--surface))!important;fill:none!important}html[data-theme="dark"]:root body .wrap.on-home #accBudget .hz-fi svg .s{stroke:var(--sc)!important;fill:none!important}html[data-theme="dark"]:root body .wrap.on-home #accBudget .hz-fi svg .f,html[data-theme="dark"]:root body .wrap.on-home #accBudget .hz-fi svg .f *{fill:color-mix(in srgb,var(--sc) 30%,var(--surface))!important}
+
+/* (15 déc., choix A d'Angel) liste ouverte : bulle résumé + anneau, articles dans une bulle, plus de crayon ni de × (rester appuyé = fiche de l'article, appuyer puis glisser = déplacer) */
+html body .cl-lin .cl-lhd{border-bottom:0;padding-bottom:4px}
+html body .cl-lin .cl-hero{display:flex;align-items:center;gap:16px;background:var(--surface);border-radius:26px;padding:16px;margin:4px 0 12px;--tr:color-mix(in srgb,var(--ink) 11%,transparent)}
+html body .cl-lin .cl-hero .wgd-rg{position:relative;flex:none}
+html body .cl-lin .cl-hero .wgd-ri{position:absolute;inset:0;display:grid;place-items:center}
+html body .cl-lin .cl-hero .wgd-ri b{font-size:24px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+html body .cl-lin .cl-hero.fin .wgd-ri b{color:#34C759}
+html body .cl-lin .cl-hx{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+html body .cl-lin .cl-hx>b{font-size:18px;font-weight:700;color:var(--ink)}
+html body .cl-lin .cl-hx>small{font-size:14px;color:var(--muted)}
+html body .cl-lin .cl-hch{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+html body .cl-lin .cl-hch span{font-size:13px;font-weight:600;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);border-radius:99px;padding:5px 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .cl-lin #cLists .c-group{background:var(--surface);border-radius:26px;padding:4px 14px}
+html body .cl-lin #cLists .c-list{display:block}
+html body .cl-lin #cLists .c-row{display:flex;align-items:center;gap:0;border:0;background:none}
+html body .cl-lin #cLists .c-row+.c-row{border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+html body .cl-lin #cLists .c-item{padding:10px 0!important;gap:12px;background:none!important}
+html body .cl-lin #cLists .c-n{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;color:var(--ink)}
+html body .cl-lin #cLists .c-item.on .c-n{color:var(--muted)}
+html body .cl-lin #cLists .c-item.on .c-n{text-decoration:none}html body .cl-lin #cLists .c-item.on .c-nt{text-decoration:line-through}html body .cl-lin #cLists .c-nt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+html body .cl-lin #cLists .f-emo{flex:none;width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,var(--ink) 8%,transparent);display:grid;place-items:center;font-size:19px;margin:0;line-height:1}
+html body .cl-lin #cLists .c-qb,html body .cl-lin #cLists .c-qb.none{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--muted);opacity:1;font-size:13px;font-weight:600;padding:5px 10px}
+html body .cl-lin #cLists .c-ed,html body .cl-lin #cLists .c-del{display:none!important}
+html body .cl-lin #cLists .list:has(>.empty){display:none}
+html body .cl-lin #cLists .c-row.c-drag{background:var(--surface)}
 </style>
 
 <div class="boot" id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-c"><div class="bt-logo-w"><i></i><i></i><img class="bt-logo" id="bootLogo" alt="" width="132" height="132"></div><div class="bt-name" id="bootName">Cocoon</div><div class="bt-dots"><i></i><i></i><i></i></div><script>try{if(localStorage.getItem("cocoon.bootSeen"))document.getElementById("boot").classList.add("quick")}catch(e){}</script></div></div>
@@ -13424,13 +13450,13 @@ function courseRow(i,o){ o=o||{}; const me=meId();
   if(flash&&!i.fait&&i.ajoutePar&&i.ajoutePar!==me) meta.push(el("span",{class:"c-new",text:"Nouveau · "+membre(i.ajoutePar).nom}));
   const isSel=!i.fait&&S.cSel.has(i.id);
   const b=el("button",{type:"button",class:"c-item"+(i.fait?" on":"")+(isSel?" sel":"")+(isSel&&S.cSelJust===i.id?" just":"")+(flash?" flash":""),"aria-pressed":String(!!i.fait||isSel),onclick:()=>toggleCourse(i)},el("span",{class:"c-box","aria-hidden":"true"}),
-    el("span",{class:"c-tx"},el("span",{class:"c-n"},foodEmo(i.nom)?el("span",{class:"f-emo","aria-hidden":"true",text:foodEmo(i.nom)}):null,i.nom),meta.length?el("span",{class:"c-meta"},...meta):null),
+    el("span",{class:"c-tx"},el("span",{class:"c-n"},foodEmo(i.nom)?el("span",{class:"f-emo","aria-hidden":"true",text:foodEmo(i.nom)}):null,el("span",{class:"c-nt",text:i.nom})),meta.length?el("span",{class:"c-meta"},...meta):null),
     (()=>{ const who=i.fait?i.faitPar:i.ajoutePar; if(!who||who===me||humains().length<2||!membre(who).nom) return null; return el("span",{class:"c-by",title:(i.fait?"Dans le caddie ":"Ajouté par ")+membre(who).nom},avatar(who,22)); })());
   /* rester appuyé sur la ligne puis glisser = la déplacer (Angel) */
   b.addEventListener("contextmenu",ev=>ev.preventDefault());
   { let lt=0, sx=0, sy=0; const stop=()=>{ clearTimeout(lt); b.classList.remove("lp-hold"); };
     b.addEventListener("pointerdown",ev=>{ if(ev.button>0||S.cDrag) return; sx=ev.clientX; sy=ev.clientY; stop(); b.classList.add("lp-hold");
-      lt=setTimeout(()=>{ b.classList.remove("lp-hold"); const r=b.closest(".c-row"); if(!r) return; b.dataset.lp="1"; cDragStart(r,i,sy); },380); });
+      lt=setTimeout(()=>{ b.classList.remove("lp-hold"); const r=b.closest(".c-row"); if(!r) return; b.dataset.lp="1"; cDragStart(r,i,sy,b.closest(".cl-lin")?()=>cArtEdit(i):null); },380); });
     b.addEventListener("pointermove",ev=>{ if(!S.cDrag&&Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)>10) stop(); });
     b.addEventListener("pointerup",stop); b.addEventListener("pointercancel",stop);
     b.addEventListener("click",ev=>{ if(b.dataset.lp){ ev.stopImmediatePropagation(); ev.preventDefault(); delete b.dataset.lp; } },true); }
@@ -13529,26 +13555,27 @@ const cMergedMsg=()=>S.cMerged&&S.cMerged.length?" Déjà dans la liste : "+esc(
 /* crayon = corriger le nom seulement, dans une petite fenêtre (la quantité se change avec le sélecteur de la ligne) */
 function cArtEdit(i){ if(!needMe()) return; let done=false; const numQ=qNum(i.qte)!=null; let q=numQ?qNum(i.qte):null;
   /* feuille courte façon Calendrier (9 nov.) : le nom et la quantité ; même nom qu'un autre article pas coché de la liste = réunis */
-  const U=upSheet("artPage","Renommer",()=>{ done=true; }); U.sheet.classList.add("ev-sheet","ap-sheet"); const inn=el("div",{class:"pp-in ap-in"}); U.sheet.append(inn);
+  const U=upSheet("artPage","Article",()=>{ done=true; }); U.sheet.classList.add("ev-sheet","ap-sheet"); const inn=el("div",{class:"pp-in ap-in"}); U.sheet.append(inn);
   const end=async ok=>{ if(done) return; done=true; const nom=nm.value.trim(); U.close();
     if(!ok||!nom) return; const nq=numQ?qStr(q):i.qte, qCh=numQ&&(nq||null)!==(i.qte||null); if(nom===i.nom&&!qCh) return;
     const k=foodSg(cKey(nom)), same=nom!==i.nom&&!i.fait&&cItemsOf(S.cListe||CL_DEF).find(x=>x.id!==i.id&&!x.fait&&foodSg(cKey(x.nom))===k), qb=same?qNum(same.qte):null;
     try{ if(same&&q!=null&&qb!=null){ const qs=qStr(q+qb); same.qte=qs; S.cHideIt.add(i.id); renderCourses(); toast("Réuni avec « "+esc(same.nom)+" » : × "+(qs||"1")+".");
         await S.db.collection("courses").doc(same.id).update({qte:qs}); await S.db.collection("courses").doc(i.id).delete(); return; }
       i.nom=nom; if(qCh) i.qte=nq; renderCourses(); await S.db.collection("courses").doc(i.id).update(Object.assign({nom},qCh?{qte:nq||null}:{})); }catch(e){ writeErr(e); } };
-  const H=apHead("Renommer",()=>U.close(),{id:"artOk",label:"Enregistrer",onOk:()=>end(true)});
+  const H=apHead("Article",()=>U.close(),{id:"artOk",label:"Enregistrer",onOk:()=>end(true)});
   const nm=el("input",{class:"ap-ti",type:"text",id:"artNom",maxlength:"120","aria-label":"Nom de l'article",enterkeyhint:"done"}); nm.value=i.nom;
   nm.addEventListener("keydown",e=>{ if(e.key==="Enter") end(true); });
   const qW=el("div"); const qDraw=()=>{ qW.innerHTML=""; if(!numQ) return; const o=[]; for(let n=1;n<=30;n++) o.push([String(n),n===1?"1":"× "+n]); if(q>30||q%1) o.push([String(q),"× "+qStr(q)]);
     qW.append(apRow("tag","Quantité",apSel(o,String(q),v=>{ q=+v; qDraw(); },"Quantité"))); }; qDraw();
-  inn.append(H.hd,el("div",{class:"ap-main",style:"--apc:var(--accent)"},nm,qW),el("p",{class:"ap-hint",text:"Si un autre article de la liste porte ce nom, les deux sont réunis."}));
+  inn.append(H.hd,el("div",{class:"ap-main",style:"--apc:var(--accent)"},nm,qW),el("p",{class:"ap-hint",text:"Si un autre article de la liste porte ce nom, les deux sont réunis."}),
+    el("button",{type:"button",class:"ap-del",id:"artDel",onclick:()=>{ done=true; U.close(); setTimeout(()=>cDelOne(i),280); }},"Retirer de la liste"));
   setTimeout(()=>{ try{ nm.focus({preventScroll:true}); nm.select(); }catch(_){} },350); }
 /* déplacer un article : appui long sur la ligne puis glisser ; l'ordre est enregistré (courses.ordre) */
-function cDragStart(row,it,y0){ const list=row.parentNode; if(!list) return; const rows=[...list.children]; if(rows.length<2){ return; }
+function cDragStart(row,it,y0,tap){ const list=row.parentNode; if(!list) return; const rows=[...list.children]; if(rows.length<2){ if(tap) tap(); return; } let moved=false;
   const from=rows.indexOf(row), H=row.getBoundingClientRect().height+(parseFloat(getComputedStyle(list).rowGap)||0), mids=rows.map(r=>{ const b=r.getBoundingClientRect(); return b.top+b.height/2; }); let to=from;
   S.cDrag=true; row.classList.add("c-drag"); haptic(12); rows.forEach(r=>{ if(r!==row) r.style.transition="transform .18s ease"; });
   const noScroll=ev=>{ if(ev.cancelable) ev.preventDefault(); };
-  const mv=ev=>{ const y=ev.touches?ev.touches[0].clientY:ev.clientY, dy=y-y0; row.style.transform="translateY("+dy+"px) scale(1.02)"; const c=mids[from]+dy; let t=from;
+  const mv=ev=>{ const y=ev.touches?ev.touches[0].clientY:ev.clientY, dy=y-y0; if(Math.abs(dy)>6) moved=true; row.style.transform="translateY("+dy+"px) scale(1.02)"; const c=mids[from]+dy; let t=from;
     for(let k=0;k<rows.length;k++){ if(k<from&&c<mids[k]){ t=k; break; } if(k>from&&c>mids[k]) t=k; }
     if(t!==to){ to=t; haptic(4); rows.forEach((r,k)=>{ if(r===row) return; r.style.transform=(from<to&&k>from&&k<=to)?"translateY("+(-H)+"px)":(to<from&&k>=to&&k<from)?"translateY("+H+"px)":""; }); } };
   const up=async()=>{ removeEventListener("pointermove",mv); removeEventListener("pointerup",up); removeEventListener("pointercancel",up); removeEventListener("touchmove",noScroll); removeEventListener("touchend",up);
@@ -13558,7 +13585,8 @@ function cDragStart(row,it,y0){ const list=row.parentNode; if(!list) return; con
     if(to!==from){ const its=cItemsOf(S.cListe||CL_DEF), byId=new Map(its.map(x=>[x.id,x])), seq=ord.map(r=>byId.get(r.dataset.cid)).filter(Boolean), base=Math.min(...seq.map(cOrd));
       const ups=[]; seq.forEach((x,k)=>{ const v=base+k; if(x.ordre!==v){ x.ordre=v; ups.push(S.db.collection("courses").doc(x.id).update({ordre:v})); } });
       S.cDragDirty=false; renderCourses(); try{ await Promise.all(ups); }catch(err){ writeErr(err); } }
-    else if(S.cDragDirty){ S.cDragDirty=false; renderCourses(); } };
+    else if(S.cDragDirty){ S.cDragDirty=false; renderCourses(); }
+    if(!moved&&tap) tap(); };
   addEventListener("pointermove",mv); addEventListener("pointerup",up); addEventListener("pointercancel",up); addEventListener("touchmove",noScroll,{passive:false}); addEventListener("touchend",up); }
 /* « Dans quelle liste ? » quand on ajoute depuis ailleurs (Repas, frigo, Cocoony, animal…) ; sans autre liste en cours : la liste principale, sans rien demander.
    Résout l'id de la liste (null = « Liste de courses »), ou undefined si on annule */
@@ -13745,7 +13773,7 @@ function clClear(U){ U.sheet.querySelectorAll(":scope>.pp-in,:scope>.ev-pop").fo
 function clLOpen(){ return !!(S.clLU&&!S.clLU._gone); }
 function openCList(id){ if(!meId()) return; const l=clGet(id); if(!l) return; if(S.clSheet&&!S.clSheet._gone) S.clSheet.close();
   if(S.tab!=="courses") setTab("courses");
-  S.clOpenId=S.cListe=id; S.cShowAll=false;
+  S.clOpenId=S.cListe=id; S.cShowAll=true; /* (15 déc., choix A d'Angel) plus de « À prendre / Tout » : tout dans une bulle, les pris barrés */
   if(!clLOpen()){ const U=upSheet("clListPage",l.titre||"Liste de courses",()=>{ U._gone=true; S.clLU=null; S.clOpenId=null; S.cListe=null; S.clLClosing=true;
       const ae=document.activeElement; if(ae&&ae.blur&&U.sheet.contains(ae)) ae.blur();
       /* le champ et la liste reviennent à leur place avant que la feuille ne soit retirée (330 ms) */
@@ -13759,12 +13787,19 @@ function clLSync(){ const U=S.clLU; if(!U||U._gone) return; const l=clGet(S.clOp
   const mb=el("button",{type:"button",class:"ap-cb cl-lmore","aria-label":"Options de la liste","aria-haspopup":"menu",onclick:e=>{ e.stopPropagation(); clMenu(mb,clGet(l.id)); }}); mb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.9" fill="currentColor" stroke="none"/></svg>';
   /* plus de ✓ jaune (9 nov., Angel) : « Valider la liste » est dans le menu ⋯, sous « Enregistrer la liste » */
   const H=apHead(l.titre||"Liste de courses",()=>U.close()); H.ok.replaceWith(mb);
-  const cap=[l.lieu,l.date?clWhen(l.date):"",l.prive?"🔒 moi seul":"",l.recur?"🔁 chaque semaine":""].filter(Boolean).join(" · ");
-  const seg=el("div",{class:"cl-seg",role:"tablist"},...[[false,"À prendre · "+(n-ok)],[true,"Tout · "+n]].map(([v,t])=>el("button",{type:"button",role:"tab","aria-selected":String(!!S.cShowAll===v),class:!!S.cShowAll===v?"on":"",onclick:()=>{ if(!!S.cShowAll===v) return; S.cShowAll=v; haptic(5); renderCourses(); }},t)));
   U.hdW.innerHTML=""; U.hdW.style.setProperty("--c",clCol(l));
   /* titre centré sur la feuille : un nom long rétrécit (jusqu'à 13 px) avant d'être coupé */
   requestAnimationFrame(()=>{ const t=H.hd.querySelector(".ap-ttl"); if(!t) return; let fs=17; t.style.fontSize=""; while(t.scrollWidth>t.clientWidth+1&&fs>13){ fs--; t.style.fontSize=fs+"px"; } });
-  U.hdW.append(H.hd,el("div",{class:"cl-lmeta"},el("span",{text:"🛒 "+ok+" / "+n}),el("span",{class:"cl-lbar"},el("i",{style:"width:"+(n?Math.round(ok/n*100):0)+"%"})),cap?el("small",{text:cap}):null),seg);
+  U.hdW.append(H.hd);
+  /* (15 déc., choix A d'Angel) bulle du haut : anneau de ce qui reste à prendre, magasin, date, qui y va en pastilles */
+  { const me=meId(), todo=n-ok, c=clCol(l), who=l.qui&&membre(l.qui)&&membre(l.qui).id?l.qui:null;
+    const rg=wgdRing(n?ok/n:0,84,9,[el("b",{text:!n?"0":!todo?"✓":String(todo)})]); rg.style.setProperty("--sc",c); rg.style.setProperty("--sc2",c);
+    const chips=[l.lieu?"📍 "+l.lieu:"",l.date?clWhen(l.date):"",who?(who===me?"Tu y vas":(membre(who).nom||"Quelqu'un")+" y va"):"",l.prive?"🔒 Moi seul":"",l.recur?"🔁 Chaque semaine":""].filter(Boolean);
+    const hero=el("div",{class:"cl-hero"+(n&&!todo?" fin":""),style:"--c:"+c},rg,el("div",{class:"cl-hx"},
+      el("b",{text:!n?"Liste vide":!todo?"Tout est dans le caddie 🎉":todo+" à prendre"}),
+      el("small",{text:!n?"Ajoute un premier article en bas.":ok+" sur "+n+" au caddie"}),
+      chips.length?el("div",{class:"cl-hch"},...chips.map(t=>el("span",{text:t}))):null));
+    if(U.hero&&U.hero.parentNode) U.hero.replaceWith(hero); else U.bodyW.prepend(hero); U.hero=hero; }
   const [cForm,cRepas,cHab,cPour,cLists]=CL_NODES;
   for(const x of [cRepas,cHab,cPour,cLists]) if(x&&x.parentNode!==U.bodyW) U.bodyW.append(x);
   if(cForm&&cForm.parentNode!==U.foot) U.foot.append(cForm); }
