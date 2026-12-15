@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="15/12 11:24";</script>
+<script>window.COCOON_BUILD="15/12 11:43";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -5701,6 +5701,11 @@ html #cxPage .sec-ask .sec-go{flex:none}
 .cx-pop{min-width:230px}
 /* (15 déc., Angel) Cocoony : questions toutes prêtes l'une sous l'autre (on fait défiler s'il faut), « Comment puis-je t'aider ? » plus petit et aligné sur elles, plus de titre en haut */
 #cxPage.cx-tab .cxs-h b{visibility:hidden}
+/* (15 déc., Angel) logo du chat en haut à gauche de l'onglet Cocoony, comme sur l'accueil */
+#cxPage .cxs-logo{display:none}
+#cxPage.cx-tab .cxs-logo{display:block;position:absolute;left:8px;top:29px;width:40px;height:40px}
+html #cxPage.cx-tab .cxs-h{min-height:77px;padding-top:6px;padding-bottom:6px}
+#cxPage.cx-tab .cxs-x.cxs-new{top:31px;right:8px}
 #cxPage.cx-tab .cxs-h{min-height:48px;padding-top:6px;padding-bottom:6px}
 html #cxPage .cx-mini.cx-full .sec-thread{overflow-y:auto}
 html #cxPage .cx-full .cx-mid{display:contents}
@@ -10933,7 +10938,7 @@ function cxTabSync(){ const on=S.tab==="cocoony"&&!!meId(), card=document.queryS
   if(!card||!th) return;
   if(!L){ const I=(()=>{ try{ return secIdent(); }catch(_){ return {nom:"Cocoony"}; } })();
     const nw=el("button",{type:"button",class:"cxs-x cxs-new",id:"cxsNew","aria-label":"Nouvelle discussion",onclick:()=>{ haptic(5); if(S.secCtl) S.secCtl.abort(); S.secAns=null; S.secHist=[]; S.secTurns=[]; renderSecAns(); }}); nw.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5H7a2.5 2.5 0 0 0-2.5 2.5v10A2.5 2.5 0 0 0 7 19.5h10a2.5 2.5 0 0 0 2.5-2.5v-5"/><path d="M17.6 3.9a1.9 1.9 0 0 1 2.7 2.7l-7.1 7.1-3.4.7.7-3.4z"/></svg>';
-    L=el("div",{id:"cxPage",class:"cx-full cx-tab",role:"region","aria-label":I.nom||"Cocoony"},el("div",{class:"cx-sheet"},el("div",{class:"cxs-h"},el("b",{id:"cxsNm",text:I.nom||"Cocoony"}),nw)));
+    L=el("div",{id:"cxPage",class:"cx-full cx-tab",role:"region","aria-label":I.nom||"Cocoony"},el("div",{class:"cx-sheet"},el("div",{class:"cxs-h"},el("img",{class:"cxs-logo",alt:"",src:(document.querySelector(".brand-logo")||{}).src||""}),el("b",{id:"cxsNm",text:I.nom||"Cocoony"}),nw)));
     L.hidden=true; document.body.append(L); }
   { const nm=$("cxsNm"); try{ const I=secIdent(); if(nm&&I.nom) nm.textContent=I.nom; }catch(_){} }
   const sh=L.querySelector(".cx-sheet"); if(card.parentNode!==sh){ const g=$("cxGreet"); if(g) g.remove(); card.classList.add("cx-mini","cx-full"); card.style.height=""; sh.append(card); }
