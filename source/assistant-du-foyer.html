@@ -5720,6 +5720,9 @@ html[data-theme="light"] .tk3 .tkz-b{--tr:#E6E5EA;--tl:#F3F2EF}
 html[data-theme="light"] .tk3 .tkz-ti:before{background:var(--yd)}
 .tk3 .tkz-ti-d{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><path d='M12 7.5V12l3 2'/></svg>")}
 .tk3 .tkz-ti-c{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><rect x='3.5' y='3.5' width='7' height='7' rx='2'/><rect x='13.5' y='3.5' width='7' height='7' rx='2'/><rect x='3.5' y='13.5' width='7' height='7' rx='2'/><rect x='13.5' y='13.5' width='7' height='7' rx='2'/></svg>")}
+.tk3 .tkz-ti-n{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 13.5 6 5.5h12l2.5 8V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z'/><path d='M3.5 13.5h5l1.2 2.2h4.6l1.2-2.2h5'/></svg>")}
+.tk3 .tkz-more{display:block;width:100%;border:0;background:none;color:var(--yd);font:650 14.5px var(--f-body);padding:10px 0 2px;cursor:pointer}
+html[data-theme="dark"] .tk3 .tkz-more{color:var(--y)}
 .tk3 .tkz-hr{display:flex;align-items:center;gap:10px;flex:none}
 .tk3 .tkz-n{font:600 13.5px var(--f-body);color:var(--muted)}
 .tk3 .tkz-h .tk3-fx{padding:7px 12px;font-size:13.5px}
@@ -6772,6 +6775,12 @@ function renderTk3(pool,me){ const box=$("openList"); box.innerHTML=""; box.clas
     const b=el("div",{class:"tkz-b tkz-day"},hd);
     if(card.childNodes.length) b.append(card); else b.append(el("p",{class:"tkz-empty",text:isToday?"Rien de prévu aujourd'hui.":"Rien de prévu ce jour-là."}));
     box.append(b); }
+  /* (15 déc., Angel) bulle « Tâches sans date » sous « Aujourd'hui » */
+  { const L=P.filter(t=>tkShown(t)&&!t.fait&&!t.echeance&&!rtState(t)).sort((a,b)=>(b.creeLe||0)-(a.creeLe||0));
+    if(L.length){ const card=el("div",{class:"tk3-card"}), all=S.sdAll||L.length<=5; for(const t of (all?L:L.slice(0,4))) card.append(tkLine(t,{plus:true}));
+      const b=el("div",{class:"tkz-b tkz-nd"},el("div",{class:"tkz-h"},el("span",{class:"tkz-ti tkz-ti-n",text:"Tâches sans date"}),el("span",{class:"tkz-hr"},el("small",{class:"tkz-n",text:String(L.length)}))),card);
+      if(L.length>5) b.append(el("button",{type:"button",class:"tkz-more",onclick:()=>{ S.sdAll=!S.sdAll; haptic(5); renderFoyer(); }},S.sdAll?"Moins":"Voir les "+L.length+" ›"));
+      box.append(b); } }
   /* (15 déc., Angel) les catégories en tuiles à anneau (à la place des routines) : fait cette semaine / à faire ; toucher = ses tâches, triées par date */
   { const w0t=w0.getTime(), by=new Map();
     for(const t of P){ const k=tkCatOf(t)||"maison", open=tkShown(t)&&!t.fait, dn=t.fait&&(t.faitLe||0)>=w0t; if(!open&&!dn) continue;
