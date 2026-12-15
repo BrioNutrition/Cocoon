@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="15/12 17:50";</script>
+<script>window.COCOON_BUILD="15/12 17:55";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -3123,7 +3123,7 @@ html.cl-open .selbar{z-index:80}
 .cl-panel .c-group .c-cart-t .count{font-size:12px}
 .cl-panel .c-cart .c-ck{display:none}
 .cl-panel .c-cart.open .c-list{margin-top:0}
-.cl-panel .c-item.on{opacity:.55}.cl-panel .c-item.on .c-n{text-decoration:line-through}
+.cl-panel .c-item.on>*:not(.c-box){opacity:.55}.cl-panel .c-item.on .c-n{text-decoration:line-through}
 .f-emo{display:inline-block;margin-right:6px;text-decoration:none}
 .cl-favs{display:flex;flex-direction:column;gap:8px}
 .cl-fav-r{display:flex;align-items:center;gap:4px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 4px 4px 0}
@@ -5872,6 +5872,19 @@ html[data-theme="dark"] .tkc-add{color:var(--y)}
 .tkl .tkl-ck.tk-ok path{stroke-dasharray:22;stroke-dashoffset:22;animation:tkOkDraw .26s .12s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes tkOkDraw{to{stroke-dashoffset:0}}
 .tk3 .tkl.tap:active,.tkc-in .tkl.tap:active{background:none}
+
+/* (15 déc., Angel : « fais pareil partout ») un seul rond validé dans toute l'app = celui des tâches :
+   rond 24 px vert #3CC37A, coche blanche 13 px (même tracé que .tkl-ck), centrée */
+:root{--ck-ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11.9l4.5 4.5L19 6.9'/%3E%3C/svg%3E")}
+html body .ad-ck,html body .ev-ck,html body .ing-ck,html body .gd-ck i,html body .hb-ck i{box-sizing:border-box;border-radius:50%!important;width:24px;height:24px;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent);-webkit-tap-highlight-color:transparent}
+html body .gd-ck i,html body .hb-ck i{flex:none}
+html[data-theme]:root body .ad-ck.ok,html body .ev-ck.on,html body .ing-ck.on,html body .ing-in .ing-ck.on,html body .gd-ck.on i,html body .hb-ck.ok i,
+html body .c-item.on .c-box,html body .item.done .check,html body .item[data-key].done .check,html body .jt-r.ok .ck{
+  background:#3CC37A var(--ck-ok) center/54% 54% no-repeat!important;background-origin:border-box!important;border-color:#3CC37A!important}
+html[data-theme]:root body .ad-ck.ok:after,html body .ev-ck.on::after,html body .ing-ck.on::after,html body .gd-ck.on i::after,html body .c-item.on .c-box::after,html body .jt-r.ok .ck:after{display:none!important;content:none!important}
+html body .item.done .check svg,html body .jt-r.ok .ck svg,html body .c-item.on .c-box svg{visibility:hidden}
+html[data-theme]:root body .wrap.on-home .adt-c .ad-ck{width:24px;height:24px;flex:none}
+html[data-theme]:root body .wrap.on-home .adt-c:not(.more){padding-top:5px;padding-bottom:5px;padding-left:6px}
 </style>
 
 <div class="boot" id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-c"><div class="bt-logo-w"><i></i><i></i><img class="bt-logo" id="bootLogo" alt="" width="132" height="132"></div><div class="bt-name" id="bootName">Cocoon</div><div class="bt-dots"><i></i><i></i><i></i></div><script>try{if(localStorage.getItem("cocoon.bootSeen"))document.getElementById("boot").classList.add("quick")}catch(e){}</script></div></div>
