@@ -5922,6 +5922,31 @@ html[data-theme="light"] .pz-j{color:var(--yd)}html[data-theme="light"] .pz-j.ho
 .pz-dot{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;background:#FF3B30}.pz-dot.o{background:#FF9F0A}
 .pz-rec .dg-grid{margin:0}
 
+/* (16 déc., choix B d'Angel) Maison : tableau de bord vivant */
+.view[data-view="maison"] #mHome .mz-home{background:var(--surface);border:0!important;border-radius:28px;padding:14px 16px;gap:13px;margin:0 0 14px;box-shadow:none}
+.view[data-view="maison"] #mHome .mz-home>.dz-e{width:52px;height:52px;border-radius:16px;font-size:28px;background:linear-gradient(135deg,#2FC1C9,#2E8BC0)!important;border:0}
+.view[data-view="maison"] #mHome .mz-home .dz-tx b{font:700 18px/1.2 var(--f-body)}.view[data-view="maison"] #mHome .mz-home .dz-tx small{font-size:13.5px;font-weight:500}
+.view[data-view="maison"] #mHome .mz-home>button{background:none;box-shadow:none;border:0;color:var(--muted)}
+.mzb-due{margin:0 0 14px}.mzb-r{cursor:pointer}
+.mzb-btn{flex:none;border:0;border-radius:99px;background:var(--y);color:#1C1B2E;font:650 13.5px var(--f-body);padding:8px 13px;cursor:pointer}
+html[data-theme="light"] .mzb-btn{background:var(--yd);color:#fff}
+.m-tiles.mzb-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}.m-tiles.mzb-g[hidden]{display:none}
+.mzb-t{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:112px;padding:13px 14px;border:0;border-radius:22px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
+html[data-theme="light"] .mzb-t,html[data-theme="light"] .view[data-view="maison"] #mHome .mz-home{background:#fff}
+.mzb-hd{display:flex;align-items:center;gap:7px;font-size:15px;max-width:100%}.mzb-hd b{font:600 15px/1.2 var(--f-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mzb-v{flex:1;display:flex;align-items:center;min-height:30px;width:100%}
+.mzb-big{font:750 24px/1.1 var(--f-body);letter-spacing:-.02em}.mzb-big.tx{font-size:18px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mzb-r .pz-j{font-variant-numeric:normal}
+.mzb-t small{font-size:12.5px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mzb-t small.hot{color:var(--y)}
+html[data-theme="light"] .mzb-t small.hot{color:var(--yd)}
+.mzb-bins{display:flex;gap:7px;align-items:flex-end;padding-top:4px}
+.mzb-bins i{position:relative;width:13px;height:17px;border-radius:2px 2px 4px 4px;background:var(--bc)}.mzb-bins i:before{content:"";position:absolute;left:-2px;right:-2px;top:-4px;height:4px;border-radius:2px;background:var(--bc);filter:brightness(1.18)}
+.mzb-spk{display:block;width:100%;height:30px}.mzb-spk svg{width:100%;height:100%;overflow:visible}.mzb-spk polyline{fill:none;stroke:var(--y);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+html[data-theme="light"] .mzb-spk polyline{stroke:var(--yd)}
+.mzb-avs{display:flex}.mzb-avs i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ct);color:#fff;font:700 11px/1 var(--f-body);font-style:normal;margin-left:-7px;box-shadow:0 0 0 2px var(--surface)}
+.mzb-avs i:first-child{margin-left:0}.mzb-avs i.mo{background:var(--sunk);color:var(--ink)}
+html[data-theme="light"] .mzb-avs i{box-shadow:0 0 0 2px #fff}
+
 /* (15 déc., Angel) Calendrier : jour choisi = rond jaune plein + chiffre blanc ; place sous le chiffre pour les traits, comme le Calendrier d'Apple */
 .agz-c{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start!important;height:62px!important;padding-top:4px!important;gap:6px;background:none!important}
 .agz-c .agz-dn2{width:34px;height:34px;border-radius:50%}
@@ -10497,27 +10522,44 @@ function renderMDash(){ const D=$("mDash"), T=$("mTiles"); if(!D||!T) return; co
   for(const x of (S.equip||[])){ if(!x.garantieFin) continue; const n=daysTo(x.garantieFin); if(n<0||n>60) continue;
     al.push({o:5,d:n,ic:"🧾",col:"#8FB8FF",cap:"🧾 Fin de garantie",t:"Garantie : "+(x.nom||(EQ[x.type]||EQ.autre).nom),s:"Se termine "+(n===0?"aujourd'hui":"dans "+n+" jour"+(n>1?"s":"")+" · "+fmtDue(x.garantieFin)),pill:n<=60?(n<=31?n+" j":Math.round(n/30)+" mois"):"",go:goSec("equip")}); }
   al.sort((a,b)=>a.o-b.o||a.d-b.d);
-  if(al.length){ const a=al[0], H=el("div",{class:"mz-hero",style:"--c:"+a.col},el("div",{class:"dz-cap",text:a.cap}),
-      el("div",{class:"dz-hr"},el("span",{class:"dz-e big",style:"--c:"+a.col,text:a.ic}),el("span",{class:"dz-tx"},el("b",{text:a.t}),el("small",{text:a.s}))));
-    const acts=el("div",{class:"dz-acts"}); if(a.btn&&me){ const b=el("button",{type:"button",class:"dz-b y",id:"mzGo",text:a.btn[0]}); b.addEventListener("click",()=>a.btn[1](b)); acts.append(b); }
-    acts.append(el("button",{type:"button",class:"dz-b",onclick:a.go},"Voir")); H.append(acts); D.append(H);
-    const rest=al.slice(1,4); if(rest.length){ D.append(el("div",{class:"dg-sec mz-sec",text:"Bientôt"}));
-      D.append(el("div",{class:"mz-grp"},...rest.map(x=>el("button",{type:"button",class:"mz-l",onclick:x.go},el("span",{class:"dz-e",style:"--c:"+x.col,text:x.ic}),el("span",{class:"dz-tx"},el("b",{text:x.t}),el("small",{text:x.s})),x.pill?el("span",{class:"dz-st "+(x.late||x.d<=1?"r":x.d<=14?"o":""),text:x.pill}):null)))); } }
-  else if((S.bins||[]).length||(S.equip||[]).length||(S.releves||[]).length) D.append(el("div",{class:"mz-hero ok",style:"--c:#3CC37A"},el("div",{class:"dz-hr"},el("span",{class:"dz-e big",style:"--c:#3CC37A",text:"✅"}),el("span",{class:"dz-tx"},el("b",{text:"Rien d'urgent cette semaine"}),el("small",{text:"Poubelles, entretiens et relevés sont à jour."})))));
-  // les tuiles
-  const bins=S.bins||[], days=[...new Set(bins.flatMap(b=>b.jours||[]))].sort((a,b)=>((a+6)%7)-((b+6)%7));
-  const eqs=S.equip||[], eqSoon=eqs.filter(x=>{ const n=eqNext(x); return n&&daysTo(n)<=45; }).length, cts=S.contacts||[], L=meterLast();
-  const binTdy=bins.some(b=>{ const nx=binNext(b); return nx&&iso(nx.sortie)===t0; });
-  const info={bins:[bins.length?bins.length+" bac"+(bins.length>1?"s":"")+(days.length?" · "+days.map(d=>JOURS_COURTS[d]).join(" "):""):"À régler",binTdy?["Ce soir","o"]:null],
-    contacts:[cts.length?cts.length+" numéro"+(cts.length>1?"s":""):"Aucun",null],
-    equip:[eqs.length?eqs.length+" appareil"+(eqs.length>1?"s":""):"Aucun",eqSoon?[eqSoon+" entretien"+(eqSoon>1?"s":""),"r"]:null],
-    meters:[L?"Il y a "+Math.max(0,-daysTo(L.date))+" j":"Aucun relevé",L&&daysTo(L.date)<-30?["Relevé","o"]:null],
-    garde:[(S.garde&&Object.keys(S.garde).length)?"Fiche prête":"À préparer",null],
-    vac:[vacOn()?"Jusqu'au "+fmtDue(S.vac.fin):S.vac&&S.vac.debut>iso(today())?"Départ "+dueLabel(S.vac.debut):"Rien de prévu",vacOn()?["En cours","o"]:null]};
-  T.className="m-tiles dz-g3";
-  for(const [k,n,c] of MSECS){ const [sub,badge]=info[k];
-    const t=el("button",{type:"button",class:"dz-t",style:"--c:"+c,"aria-label":n+", "+sub,onclick:()=>k==="garde"?openGarde():k==="vac"?openVac():mOpen(k)},el("span",{class:"dz-te","aria-hidden":"true",text:MSEC_EMO[k]||"✨"}),el("span",{class:"dz-tn",text:k==="garde"?"Baby-sitter":n}),el("span",{class:"dz-tk",text:sub}));
-    if(badge) t.append(el("span",{class:"dz-st "+badge[1],text:badge[0]})); T.append(t); }
+  /* (16 déc., choix B d'Angel) Tableau de bord vivant : logement en tête, « À surveiller » en anneaux, une tuile vivante par rubrique */
+  { const hm=$("mHome"); if(hm&&hm.nextElementSibling!==D&&D.parentNode) D.parentNode.insertBefore(hm,D); }
+  const nW=n=>n<0?"En retard":n===0?"Aujourd'hui":"J-"+n;
+  if(al.length){ const B=el("div",{class:"agz-b pz-b mzb-due"}), all=S.mzAll, rows=el("div",{class:"pz-rows"});
+    B.append(el("div",{class:"agz-h"},agIcon('<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.2 1.6M9.5 3h5M12 3v2.5"/>'),el("b",{class:"agz-ti",text:"À surveiller"}),el("span",{class:"agz-n",text:String(al.length)})));
+    for(const x of (all?al:al.slice(0,4))){ const n=x.d, bin=x.ic==="🗑️", late=x.o===1||x.ic==="⚡", hot=late||(!bin&&n<=7);
+      const g=bin?["#FFC94A","#FF9C80"]:hot?["#FF6B6B","#FF9C80"]:x.ic==="🧾"?["#5B9BFF","#8B7CFF"]:["#FFC94A","#FF9C80"];
+      const pr=bin?(n===0?1:.5):late?1:x.ic==="🧾"?Math.max(.06,Math.min(1,n/60)):Math.max(.06,Math.min(1,1-n/45));
+      const rg=wgdRing(pr,42,4,[el("span",{class:"pz-re",text:x.ic})]); rg.style.cssText+=";--sc:"+g[0]+";--sc2:"+g[1];
+      let right; if(x.btn&&me){ right=el("button",{type:"button",class:"mzb-btn",text:x.btn[0].replace(/^✓\s*/,"")}); right.addEventListener("click",ev=>{ ev.stopPropagation(); x.btn[1](right); }); if(bin&&n===0) right.id="mzGo"; }
+      else right=el("span",{class:"pz-j"+(hot?" hot":""),text:x.ic==="⚡"?"À faire":nW(n)});
+      rows.append(el("div",{class:"pz-r mzb-r",role:"button",tabindex:"0",onclick:x.go,onkeydown:ev=>{ if(ev.key==="Enter") x.go(); }},rg,el("span",{class:"pz-tx"},el("b",{text:x.t}),el("small",{text:x.s})),right)); }
+    B.append(rows);
+    if(al.length>4) B.append(el("button",{type:"button",class:"pz-more",text:all?"Voir moins":"Voir les "+al.length+" ›",onclick:()=>{ S.mzAll=!all; renderMDash(); }}));
+    D.append(B); }
+  else if((S.bins||[]).length||(S.equip||[]).length||(S.releves||[]).length){ const rg=wgdRing(1,42,4,[el("span",{class:"pz-re",text:"✓"})]); rg.style.cssText+=";--sc:#3CC37A;--sc2:#2FC1C9";
+    D.append(el("div",{class:"agz-b pz-b mzb-due"},el("div",{class:"pz-r mzb-r"},rg,el("span",{class:"pz-tx"},el("b",{text:"Rien d'urgent"}),el("small",{text:"Tout est à jour à la maison."}))))); }
+  // les tuiles vivantes
+  const bins=S.bins||[], eqs=S.equip||[], cts=(S.contacts||[]).slice().sort((a,b)=>(a.role||a.nom||"").localeCompare(b.role||b.nom||"","fr")), L=meterLast();
+  const eqSoon=eqs.filter(x=>{ const n=eqNext(x); return n&&daysTo(n)<=45; }).length;
+  let nb=null; for(const b of bins){ const nx=binNext(b); if(nx&&(!nb||nx.sortie<nb)) nb=nx.sortie; }
+  const nbLab=nb?(iso(nb)===t0?(h>=16?"ce soir":"aujourd'hui"):daysTo(iso(nb))===1?"demain":new Intl.DateTimeFormat("fr-FR",{weekday:"long"}).format(nb)):null;
+  const vis={}, big=t=>el("b",{class:"mzb-big"+(/^[\d\s.,—-]+$/.test(t)?"":" tx"),text:t});
+  vis.bins=[bins.length?el("span",{class:"mzb-bins"},...bins.slice(0,6).map(b=>el("i",{style:"--bc:"+binCol(b)}))):big("À régler"),bins.length?(nbLab?"Prochaine : "+nbLab:bins.length+" bac"+(bins.length>1?"s":"")):"Jours de collecte",nb&&iso(nb)===t0];
+  { const rs=L?(S.releves||[]).filter(r=>r.compteur===L.compteur&&isFinite(Number(r.valeur))).sort((a,b)=>a.date<b.date?-1:1).slice(-7):[]; let v=null;
+    if(rs.length>1){ const ys=rs.map(r=>Number(r.valeur)), mn=Math.min(...ys), mx=Math.max(...ys), w=120, hh=30;
+      const pts=ys.map((y,i)=>(2+i*(w-4)/(ys.length-1)).toFixed(1)+","+(mx===mn?hh/2:(hh-3-(y-mn)/(mx-mn)*(hh-6))).toFixed(1)).join(" ");
+      v=el("span",{class:"mzb-spk"}); v.innerHTML='<svg viewBox="0 0 120 30" preserveAspectRatio="none"><polyline points="'+pts+'"/></svg>'; }
+    else v=big(L?Number(L.valeur).toLocaleString("fr-FR"):"—");
+    vis.meters=[v,L?"Relevé il y a "+Math.max(0,-daysTo(L.date))+" j":"Aucun relevé",L&&daysTo(L.date)<-30]; }
+  vis.equip=[big(String(eqs.length)),eqSoon?eqSoon+" entretien"+(eqSoon>1?"s":"")+" à prévoir":eqs.length?"Tout est à jour":"Aucun appareil",!!eqSoon];
+  vis.contacts=[cts.length?el("span",{class:"mzb-avs"},...cts.slice(0,3).map(c=>el("i",{style:"--ct:"+(c.c||"#8E8AA8"),text:((c.nom||c.role||"?").trim()[0]||"?").toUpperCase()})),cts.length>3?el("i",{class:"mo",text:"+"+(cts.length-3)}):null):big("Aucun"),cts.length?cts.slice(0,2).map(c=>c.role||c.nom).join(", ")+(cts.length>2?"…":""):"Plombier, syndic…"];
+  { const ok=S.garde&&Object.keys(S.garde).length; vis.garde=[big(ok?"Fiche prête":"À préparer"),ok?"Partager le lien":"Pour la baby-sitter"]; }
+  { const on=vacOn(), fut=S.vac&&S.vac.debut>t0; vis.vac=[big(on?"En vacances":fut?"Départ "+dueLabel(S.vac.debut):"Rien de prévu"),on?"Retour le "+fmtDue(S.vac.fin):fut?"Retour le "+fmtDue(S.vac.fin):"Préparer un départ",on]; }
+  T.className="m-tiles mzb-g";
+  for(const [k,n,c] of MSECS){ const [v,sub,hot]=vis[k], nm=k==="garde"?"Baby-sitter":n;
+    T.append(el("button",{type:"button",class:"mzb-t",style:"--c:"+c,"aria-label":nm+", "+sub,onclick:()=>k==="garde"?openGarde():k==="vac"?openVac():mOpen(k)},
+      el("span",{class:"mzb-hd"},el("span",{"aria-hidden":"true",text:MSEC_EMO[k]||"✨"}),el("b",{text:nm})),el("span",{class:"mzb-v"},v),el("small",{class:hot?"hot":"",text:sub}))); }
 }
 function renderCars(){
   const cw=$("mCars"); if(!cw) return; cw.innerHTML=""; const me=meId(); if(!me) return; const q=(S.config&&S.config.questionnaire)||{};
