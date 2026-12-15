@@ -5861,15 +5861,19 @@ section[data-view="agenda"] .ag-cal{background:none;border:0;border-radius:0;pad
 .agz-nv svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .agz-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 2px}
 .agz-dn{text-align:center;font:700 11.5px/1 var(--f-body);color:var(--muted);padding:2px 0 6px}
-.agz-c{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;height:50px;padding:6px 0 0;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.agz-c b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font:600 15.5px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.agz-mo{--tr:color-mix(in srgb,var(--ink) 11%,transparent);--tl:color-mix(in srgb,var(--surface) 88%,var(--ink));--sc:#5B9BFF;--sc2:#8B7CFF}
+html[data-theme="light"] .agz-mo{--tr:#E6E5EA;--tl:#F3F2EF}
+.agz-c{position:relative;display:grid;place-items:center;height:56px;padding:0;border:0;border-radius:16px;background:none;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.agz-c .wgd-rg{position:relative;flex:none}.agz-c .wgd-rg svg{display:block}
+.agz-c .wgd-ri{position:absolute;inset:0;display:grid;place-items:center}
+.agz-c .wgd-ri b{font:700 14px/1 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
 .agz-c.om{opacity:.28;pointer-events:none}
-.agz-c.past b{color:var(--muted)}
-.agz-c.td b{color:var(--y)}
-.agz-c.on{background:var(--sunk)}
-.agz-c.on b{background:var(--y);color:#1C1B2E;font-weight:750}
-.agz-tr{display:flex;flex-direction:column;gap:2px;width:60%;max-width:28px}
-.agz-tr i{display:block;height:4px;border-radius:2px}
+.agz-c.past .wgd-ri b{color:var(--muted)}
+.agz-c.td .wgd-ri b,.agz-c.on .wgd-ri b{color:var(--y)}
+html[data-theme="light"] .agz-c.td .wgd-ri b,html[data-theme="light"] .agz-c.on .wgd-ri b{color:var(--yd)}
+.agz-c.on{background:var(--tl)}
+.agz-tr{position:absolute;left:0;right:0;bottom:3px;display:flex;justify-content:center;gap:2px}
+.agz-tr i{display:block;width:7px;height:3px;border-radius:2px}
 .agz-rows{display:flex;flex-direction:column}
 .agz-r{position:relative;display:flex;align-items:center;gap:11px;padding:11px 4px 11px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .agz-r+.agz-r:before{content:"";position:absolute;left:52px;right:0;top:0;height:1px;background:var(--line);opacity:.6}
@@ -5883,14 +5887,13 @@ section[data-view="agenda"] .ag-cal{background:none;border:0;border-radius:0;pad
 .agz-tx small{font-size:13.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .agz-st{font-style:normal;font-size:11.5px;font-weight:700;color:#1C1B2E;background:var(--y);border-radius:99px;padding:2px 7px;margin-left:7px;vertical-align:2px}
 .agz-tm{flex:none;font:650 14.5px/1 var(--f-body);color:var(--y);font-variant-numeric:tabular-nums}
-html[data-theme="light"] .agz-tm,html[data-theme="light"] .agz-c.td b{color:var(--yd)}
+html[data-theme="light"] .agz-tm{color:var(--yd)}
 .agz-r.done .agz-tx b{text-decoration:line-through;color:var(--muted)}.agz-r.done .agz-tm,.agz-r.done .agz-em{opacity:.5}
 .agz-empty{margin:4px 4px 8px;color:var(--muted);font-size:15px}
 .agz-seg{display:flex;gap:4px;padding:3px;margin:0 0 14px;border-radius:12px;background:var(--sunk)}
 .agz-seg button{flex:1;height:34px;border:0;border-radius:9px;background:none;color:var(--ink);font:600 14.5px/1 var(--f-body);cursor:pointer}
 .agz-seg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 html[data-theme="light"] .agz-chip:not([aria-pressed="true"]),html[data-theme="light"] .agz-b{background:#fff}
-html[data-theme="light"] .agz-c.on{background:#F3F2EF}
 html[data-theme="light"] .agz-seg button[aria-pressed="true"]{background:#fff;box-shadow:none}
 </style>
 
@@ -8735,11 +8738,12 @@ function renderAgenda(){ const W=$("agWho"), C=$("agCal"); if(!W||!C) return; W.
   for(const l of ["L","M","M","J","V","S","D"]) g.append(el("span",{class:"agz-dn","aria-hidden":"true",text:l}));
   const lead=(M0.getDay()+6)%7, rows=Math.ceil((lead+dim)/7);
   for(let i=0;i<rows*7;i++){ const x=new Date(Y,Mo,1-lead+i), k=iso(x), d=x.getDate();
-    if(x.getMonth()!==Mo){ g.append(el("span",{class:"agz-c om","aria-hidden":"true"},el("b",{text:String(d)}))); continue; }
-    const its=agItems(k).filter(z=>!z.fait), ks=AGK_ORD.filter(c=>its.some(z=>z.kind===c)).slice(0,3);
+    if(x.getMonth()!==Mo){ g.append(el("span",{class:"agz-c om","aria-hidden":"true"},wgdRing(0,36,3.5,[el("b",{text:String(d)})]))); continue; }
+    const all=agItems(k), its=all.filter(z=>!z.fait), ks=AGK_ORD.filter(c=>its.some(z=>z.kind===c)).slice(0,3);
+    const fin=all.filter(z=>z.fait||(z.r&&rdvState(z.r)==="fini")||(!z.r&&k<td)).length, pr=all.length?fin/all.length:0;
     let lab=d+" "+mn+(its.length?", "+its.length+" chose"+(its.length>1?"s":""):"");
     g.append(el("button",{type:"button",class:"agz-c"+(k===sel?" on":"")+(k===td?" td":"")+(k<td?" past":""),"aria-label":lab,"aria-pressed":String(k===sel),onclick:()=>{ haptic(5); S.agDay=k; renderAgenda(); renderRdv(); }},
-      el("b",{text:String(d)}),el("span",{class:"agz-tr","aria-hidden":"true"},...ks.map(c=>el("i",{style:"background:"+AGK[c][1]}))))); }
+      wgdRing(pr,36,3.5,[el("b",{text:String(d)})]),el("span",{class:"agz-tr","aria-hidden":"true"},...ks.map(c=>el("i",{style:"background:"+AGK[c][1]}))))); }
   B.append(g); C.append(B);
 }
 /* Bandeau ponctuel : quelqu'un fait les courses, un merci reçu */
