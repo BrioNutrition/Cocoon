@@ -5766,7 +5766,15 @@ html[data-theme="dark"] .tk3 .tkz-more{color:var(--y)}
 .tkc-in .tk3-card{background:none;border-radius:0}.tkc-in .tk3-card .tkl{padding:10px 2px}.tkc-in .tk3-card>*+*{border-top:1px solid var(--line)}
 .tkc-add{display:block;width:100%;margin:4px 0 0;border:0;border-radius:18px;padding:14px;background:none;color:var(--yd);font:650 15px var(--f-body);cursor:pointer}
 html[data-theme="dark"] .tkc-add{color:var(--y)}
-.tkl .tkl-ck{position:relative;box-sizing:border-box}.tkl .tkl-ck svg{position:absolute;left:50%;top:50%;width:13px;height:13px;margin:0;transform:translate(-50%,-50%)}
+.tkl .tkl-ck{position:relative;box-sizing:border-box}.tkl .tkl-ck svg{position:absolute;inset:0;width:13px;height:13px;margin:auto;transform:none!important}
+/* (15 déc., Angel) plus de rectangle au toucher du rond ; validation = le rond se remplit en vert et la coche se dessine */
+.tkl .tkl-ck{-webkit-tap-highlight-color:transparent;outline:0;transition:background-color .18s ease,border-color .18s ease}
+.tkl.tap:has(.tkl-ck:active),.tkl.tap:has(.tkl-take:active){background:none}
+.tkl .tkl-ck.tk-ok{background:#3CC37A;border-color:#3CC37A}
+.tkl .tkl-ck.tk-ok svg{opacity:1}
+.tkl .tkl-ck.tk-ok path{stroke-dasharray:22;stroke-dashoffset:22;animation:tkOkDraw .26s .12s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes tkOkDraw{to{stroke-dashoffset:0}}
+.tk3 .tkl.tap:active,.tkc-in .tkl.tap:active{background:none}
 </style>
 
 <div class="boot" id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-c"><div class="bt-logo-w"><i></i><i></i><img class="bt-logo" id="bootLogo" alt="" width="132" height="132"></div><div class="bt-name" id="bootName">Cocoon</div><div class="bt-dots"><i></i><i></i><i></i></div><script>try{if(localStorage.getItem("cocoon.bootSeen"))document.getElementById("boot").classList.add("quick")}catch(e){}</script></div></div>
@@ -6635,7 +6643,7 @@ const tkKey=t=>(t.prive?"ptaches:":"taches:")+t.id;
 const tkCatOf=t=>CAT[t.cat]?t.cat:"maison";
 /* une ligne de tâche (frise, routines) */
 function tkLine(t,o){ o=o||{}; const me=meId(), c=CAT[tkCatOf(t)]||CAT.maison, key=(t.prive?"p:":"f:")+t.id, ed=canEditTask(t)&&!S.readOnly&&!!me&&!o.asDone, isDone=t.fait||!!o.asDone;
-  const ck=el("button",{type:"button",class:"check tkl-ck","aria-label":isDone?"Remettre « "+t.titre+" » à faire":"« "+t.titre+" » : c'est fait",onclick:()=>o.asDone?rtUndo(t):toggleDone(t)}); ck.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const ck=el("button",{type:"button",class:"check tkl-ck","aria-label":isDone?"Remettre « "+t.titre+" » à faire":"« "+t.titre+" » : c'est fait",onclick:()=>o.asDone?rtUndo(t):toggleDone(t)}); ck.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11.9l4.5 4.5L19 6.9"/></svg>';
   if(S.readOnly||!me) ck.disabled=true;
   const sub=[], par=o.asDone?t.creePar:t.faitPar; if(isDone){ if(par&&!t.prive&&membre(par).nom) sub.push("Fait par "+(par===me?"toi":membre(par).nom)); else sub.push("Fait"); }
   else { if(t.echeance&&!o.noDue){ const n=daysTo(t.echeance); sub.push(n<0?(n===-1?"Hier":"En retard · "+dueLabel(t.echeance)):dueLabel(t.echeance).replace(/^./,x=>x.toUpperCase())); } else if(t.echeance&&daysTo(t.echeance)<0) sub.push("En retard");
@@ -8317,16 +8325,11 @@ function okPop(x,y){
 }
 /* Petite animation de validation sur la case de la tâche */
 /* validation d'une tâche (Angel, 28 oct.) : le rond devient vert, petite lueur verte derrière, 2-3 petits feux d'artifice de chaque côté, puis la ligne s'efface */
-const DN_B=[[-24,-10,"#FFC94A",0],[-31,8,"#3CC37A",.07],[-15,19,"#F28DB8",.13],[24,-12,"#F28DB8",.03],[31,6,"#FFC94A",.1],[17,19,"#3CC37A",.16]];
-function doneAnim(tasks){ return Promise.resolve(); /* (15 déc., Angel) plus d'animation à la validation */
+function doneAnim(tasks){ /* (15 déc., Angel) juste le rond qui devient vert avec la coche, puis la tâche passe dans les validées */
   const reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches; let any=false;
   for(const t of tasks){ const k=(t.prive?"ptaches:":"taches:")+t.id;
-    document.querySelectorAll('[data-key="'+k+'"]').forEach(row=>{ any=true; const ck=row.querySelector(".check"); row.classList.remove("selected"); if(!ck) return; ck.classList.remove("sel"); ck.classList.add("dn-ok");
-      if(reduced) return;
-      const fx=el("span",{class:"dn-fx","aria-hidden":"true"},el("span",{class:"dn-glow"}));
-      for(const [x,y,c,dl] of DN_B){ const b=el("span",{class:"dn-b",style:"--x:"+x+"px;--y:"+y+"px;--c:"+c}); for(let r=0;r<6;r++){ const i=document.createElement("i"); i.style.cssText="--r:"+(r*60+(x>0?15:0))+"deg;--dl:"+(.12+dl)+"s"; b.append(i); } fx.append(b); }
-      ck.append(fx); row.classList.add("dn-anim"); }); }
-  return new Promise(res=>setTimeout(res,any&&!reduced?950:0));
+    document.querySelectorAll('[data-key="'+k+'"] .tkl-ck').forEach(ck=>{ any=true; ck.classList.add("tk-ok"); }); }
+  return new Promise(res=>setTimeout(res,any?(reduced?120:520):0));
 }
 /* ===== Budget (V2) ===== */
 const BCATS=[{id:"courses",nom:"Courses",c:"#7FD39A"},{id:"logement",nom:"Logement",c:"#7FCDB9"},{id:"energie",nom:"Énergie",c:"#FFC94A"},{id:"internet",nom:"Internet & mobile",c:"#8FB8FF"},{id:"streaming",nom:"Streaming",c:"#E79ADB"},{id:"assurance",nom:"Assurances",c:"#B9A8F0"},{id:"transport",nom:"Transport",c:"#A9B4C2"},{id:"loisirs",nom:"Loisirs",c:"#FF9C80"},{id:"sante",nom:"Santé",c:"#7CCFE0"},{id:"animaux",nom:"Animaux",c:"#F4A7A7"},{id:"enfants",nom:"Enfants",c:"#A8D672"},{id:"credit",nom:"Crédits",c:"#9AA6F5"},{id:"autre",nom:"Autre",c:"#C9C7DD"}];
