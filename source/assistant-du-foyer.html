@@ -5866,11 +5866,11 @@ html[data-theme="light"] .agz-mo{--tr:#E6E5EA;--tl:#F3F2EF}
 .agz-c{position:relative;display:grid;place-items:center;height:56px;padding:0;border:0;border-radius:16px;background:none;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .agz-c .wgd-rg{position:relative;flex:none}.agz-c .wgd-rg svg{display:block}
 .agz-c .wgd-ri{position:absolute;inset:0;display:grid;place-items:center}
-.agz-c .wgd-ri b{font:700 14px/1 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
+.agz-dn2{display:grid;place-items:center;width:36px;height:36px}.agz-c .agz-dn2 b{font:650 16px/1 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
 .agz-c.om{opacity:.28;pointer-events:none}
-.agz-c.past .wgd-ri b{color:var(--muted)}
-.agz-c.td .wgd-ri b,.agz-c.on .wgd-ri b{color:var(--y)}
-html[data-theme="light"] .agz-c.td .wgd-ri b,html[data-theme="light"] .agz-c.on .wgd-ri b{color:var(--yd)}
+.agz-c.past .agz-dn2 b{color:var(--muted)}
+.agz-c.td .agz-dn2 b,.agz-c.on .agz-dn2 b{color:var(--y)}
+html[data-theme="light"] .agz-c.td .agz-dn2 b,html[data-theme="light"] .agz-c.on .agz-dn2 b{color:var(--yd)}
 .agz-c.on{background:var(--tl)}
 .agz-tr{position:absolute;left:0;right:0;bottom:3px;display:flex;justify-content:center;gap:2px}
 .agz-tr i{display:block;width:7px;height:3px;border-radius:2px}
@@ -8774,12 +8774,11 @@ function renderAgenda(){ const W=$("agWho"), C=$("agCal"); if(!W||!C) return; W.
   for(const l of ["L","M","M","J","V","S","D"]) g.append(el("span",{class:"agz-dn","aria-hidden":"true",text:l}));
   const lead=(M0.getDay()+6)%7, rows=Math.ceil((lead+dim)/7);
   for(let i=0;i<rows*7;i++){ const x=new Date(Y,Mo,1-lead+i), k=iso(x), d=x.getDate();
-    if(x.getMonth()!==Mo){ g.append(el("span",{class:"agz-c om","aria-hidden":"true"},wgdRing(0,36,3.5,[el("b",{text:String(d)})]))); continue; }
+    if(x.getMonth()!==Mo){ g.append(el("span",{class:"agz-c om","aria-hidden":"true"},el("span",{class:"agz-dn2"},el("b",{text:String(d)})))); continue; }
     const all=agItems(k), its=all.filter(z=>!z.fait), ks=AGK_ORD.filter(c=>its.some(z=>z.kind===c)).slice(0,3);
-    const fin=all.filter(z=>z.fait||(z.r&&rdvState(z.r)==="fini")||(!z.r&&k<td)).length, pr=all.length?fin/all.length:0;
     let lab=d+" "+mn+(its.length?", "+its.length+" chose"+(its.length>1?"s":""):"");
     g.append(el("button",{type:"button",class:"agz-c"+(k===sel?" on":"")+(k===td?" td":"")+(k<td?" past":""),"aria-label":lab,"aria-pressed":String(k===sel),onclick:()=>{ haptic(5); S.agDay=k; renderAgenda(); renderRdv(); }},
-      wgdRing(pr,36,3.5,[el("b",{text:String(d)})]),el("span",{class:"agz-tr","aria-hidden":"true"},...ks.map(c=>el("i",{style:"background:"+AGK[c][1]}))))); }
+      el("span",{class:"agz-dn2"},el("b",{text:String(d)})),el("span",{class:"agz-tr","aria-hidden":"true"},...ks.map(c=>el("i",{style:"background:"+AGK[c][1]}))))); }
   B.append(g); C.append(B);
 }
 /* Bandeau ponctuel : quelqu'un fait les courses, un merci reçu */
