@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="15/12 17:55";</script>
+<script>window.COCOON_BUILD="15/12 18:12";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -5885,6 +5885,58 @@ html[data-theme]:root body .ad-ck.ok:after,html body .ev-ck.on::after,html body 
 html body .item.done .check svg,html body .jt-r.ok .ck svg,html body .c-item.on .c-box svg{visibility:hidden}
 html[data-theme]:root body .wrap.on-home .adt-c .ad-ck{width:24px;height:24px;flex:none}
 html[data-theme]:root body .wrap.on-home .adt-c:not(.more){padding-top:5px;padding-bottom:5px;padding-left:6px}
+
+/* (15 déc., choix A d'Angel) Repas en bulles */
+.rz{--tr:color-mix(in srgb,var(--ink) 11%,transparent);--tl:color-mix(in srgb,var(--surface) 88%,var(--ink));--sc:#FF7A59;--sc2:#F2558A}
+html[data-theme="light"] .rz{--tr:#E6E5EA;--tl:#F3F2EF}
+.rz .rz-b{display:block;width:100%;box-sizing:border-box;background:var(--surface);border:0;border-radius:28px;padding:14px;margin:0 0 12px;text-align:left;font:inherit;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.rz .rz-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 8px;min-height:26px}
+.rz .rz-ti{display:flex;align-items:center;min-width:0;font:600 15px/1.2 var(--f-body);letter-spacing:-.01em}
+.rz .rz-ti:before{content:"";flex:none;width:21px;height:21px;margin-right:8px;background:var(--y);-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat}
+html[data-theme="light"] .rz .rz-ti:before{background:var(--yd)}
+.rz .rz-ti-s{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z'/></svg>")}.rz .rz-ti-j{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='4.2'/><path d='M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6'/></svg>")}.rz .rz-ti-m{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 9h12v4.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM16.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-1.8M8 3.5v2.5M12 3.5v2.5'/></svg>")}.rz .rz-ti-f{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M7 3v7a2.5 2.5 0 0 0 5 0V3M9.5 3v18M17 3c-2 1-3 3.5-3 7h3v11'/></svg>")}.rz .rz-ti-r{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='3' width='14' height='18' rx='3'/><path d='M5 10h14M8.5 6.5v1M8.5 13v2'/></svg>")}.rz .rz-ti-d{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><path d='M12 7.5V12l3 2'/></svg>")}
+.rz .rz-n{font:600 13.5px var(--f-body);color:var(--muted)}
+.rz .rz-wkb{padding:10px 8px}
+.rz .rz-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;touch-action:pan-y}
+.rz .rz-d{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;border-radius:16px;padding:6px 0;color:var(--muted);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rz .rz-d small{font-size:11.5px;font-weight:700}
+.rz .rz-d.on{background:var(--tl)}.rz .rz-d.today small{color:var(--ink)}.rz .rz-d.past:not(.on){opacity:.6}
+.rz .wgd-rg{position:relative;flex:none}.rz .wgd-rg svg{display:block}
+.rz .wgd-ri{position:absolute;inset:0;display:grid;place-items:center}
+.rz .rz-d .wgd-ri b{font:700 14px/1 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
+.rz .rz-d.on .wgd-ri b{color:var(--y)}html[data-theme="light"] .rz .rz-d.on .wgd-ri b{color:var(--yd)}
+.rz .rz-hero{background:linear-gradient(150deg,color-mix(in srgb,#FF7A59 18%,var(--surface)),var(--surface) 72%)}
+.rz .rz-hp{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:2px 2px 12px;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.rz .rz-he{font-size:44px;line-height:1;flex:none}
+.rz .rz-hx{min-width:0}.rz .rz-hx b{display:block;font:750 24px/1.15 var(--f-body);letter-spacing:-.02em}.rz .rz-hx small{display:block;font:500 13.5px var(--f-body);color:var(--muted);margin-top:3px}
+.rz .rz-hero.e .rz-hx b{color:var(--muted)}
+.rz .rz-btns{display:flex;flex-wrap:wrap;gap:8px}
+.rz .rz-bt{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:9px 14px;font:650 14px var(--f-body);background:var(--tl);color:var(--ink);cursor:pointer}
+.rz .rz-bt svg{width:16px;height:16px}
+.rz .rz-bt.y{background:var(--y);color:#1C1B2E}
+.rz .rz-list>*+*{border-top:1px solid var(--line)}
+.rz .rz-r{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;padding:9px 2px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rz .rz-me{width:42px;height:42px;border-radius:13px;background:var(--tl);display:grid;place-items:center;font-size:23px;flex:none}
+.rz .rz-r.e .rz-me{background:none;border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent);color:var(--muted);font-size:18px;box-sizing:border-box}
+.rz .rz-mt{flex:1;min-width:0}.rz .rz-mt small{display:block;font:650 11.5px var(--f-body);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rz .rz-mt b{display:block;font:650 16px var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rz .rz-r.e .rz-mt b{color:var(--muted);font-weight:550}.rz .rz-r.past{opacity:.55}
+.rz .rz-ch{flex:none;font:650 13px var(--f-body);color:#1C1B2E;background:var(--y);border-radius:99px;padding:6px 12px}
+.rz .rz-av{flex:none;display:flex}
+.rz .rz-chev{flex:none;width:8px;height:8px;border:solid color-mix(in srgb,var(--ink) 35%,transparent);border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 4px 0 2px}
+.rz .rz-res{cursor:pointer}
+.rz .rz-stk{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.rz .rz-stk span{background:var(--tl);border-radius:99px;padding:6px 11px;font:550 13.5px var(--f-body)}
+.rz .rz-stk span.w{background:color-mix(in srgb,#FF8A65 24%,var(--surface));color:#FF9C80}
+html[data-theme="light"] .rz .rz-stk span.w{color:#D9542E}
+.rz .rz-ln{display:flex;align-items:center;gap:4px;font:550 14px var(--f-body);color:var(--muted);padding:0 2px}
+.rz .rz-ln b{color:#FF9C80;font-weight:650}.rz .rz-ln .rz-chev{margin-left:auto}
+html[data-theme="light"] .rz .rz-ln b{color:#D9542E}
+.rz .rz-hrs{display:block;margin:0}
+.rz .rz-hrs .r-hr{display:flex;flex-direction:row;align-items:center;min-height:50px;justify-content:space-between;gap:10px;padding:8px 2px;margin:0;border:0;border-top:1px solid var(--line);background:none;font:600 15.5px var(--f-body);color:var(--ink)}
+.rz .rz-hrs .r-hr:first-child{border-top:0}
+.rz .rz-hrs .r-hr input{width:auto;min-width:0;border:0;border-radius:10px;background:var(--tl);color:var(--ink);padding:6px 10px;font:600 15px var(--f-body);font-variant-numeric:tabular-nums;box-shadow:none;outline:0}
+.rz .rz-hrs .r-hr input:disabled{opacity:.7}
 </style>
 
 <div class="boot" id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-c"><div class="bt-logo-w"><i></i><i></i><img class="bt-logo" id="bootLogo" alt="" width="132" height="132"></div><div class="bt-name" id="bootName">Cocoon</div><div class="bt-dots"><i></i><i></i><i></i></div><script>try{if(localStorage.getItem("cocoon.bootSeen"))document.getElementById("boot").classList.add("quick")}catch(e){}</script></div></div>
@@ -14390,55 +14442,58 @@ function openRepas(ds,sl,pre){ if(!needMe()) return; const sn=(RSLOTS.find(r=>r[
   const f=repasEditor(ds,sl,sn,m,U.close); inn.append(f); const pi=f.querySelector("#rPlat"); if(pre&&pi&&!m){ pi.value=pre; pi.dispatchEvent(new Event("input")); }
   if(!m&&!pre) setTimeout(()=>{ try{ pi.focus({preventScroll:true}); }catch(_){} },360); }
 function renderRepas(){
-  const box=$("rBody"); if(!box) return; box.innerHTML=""; const me=meId(), shown=repasSlots();
-  const t0=iso(today()), sel=S.rDay||t0, base=weekStartOf(today()); S.rWeek=Math.round((weekStartOf(parse(sel))-base)/(7*864e5)); const ws=base+S.rWeek*7*864e5;
+  /* (15 déc., choix A d'Angel) Repas en bulles : semaine en anneaux, « Ce soir » à la une, la journée, les réserves, les heures habituelles */
+  const box=$("rBody"); if(!box) return; box.innerHTML=""; box.classList.add("rz"); const me=meId(), shown=repasSlots();
+  const t0=iso(today()), sel=S.rDay||t0, base=weekStartOf(today()); S.rWeek=Math.round((weekStartOf(parse(sel))-base)/(7*864e5)); const ws=weekStartOf(parse(sel));
   const slots=RSLOTS.filter(r=>shown.includes(r[0]));
   const nm=id=>id&&humains().some(h=>h.id===id)?(id===me?"Toi":membre(id).nom):null;
-  /* 1. le prochain repas, en vedette */
+  const bub=(cls,ti,ic,right,...kids)=>el("div",{class:"rz-b "+cls},el("div",{class:"rz-h"},el("span",{class:"rz-ti rz-ti-"+ic,text:ti}),right||null),...kids);
+  /* 1. la semaine en anneaux (repas prévus / repas du jour) ; glisser = semaine voisine */
+  { const wk=el("div",{class:"rz-wk",role:"group","aria-label":"Semaine des repas"}), J=["L","M","M","J","V","S","D"];
+    for(let i=0;i<7;i++){ const dd=new Date(ws+i*864e5), d=iso(new Date(dd.getFullYear(),dd.getMonth(),dd.getDate())), n=slots.filter(([sl])=>repasOf(d,sl)).length;
+      wk.append(el("button",{type:"button",class:"rz-d"+(d===sel?" on":"")+(d===t0?" today":"")+(d<t0?" past":""),"aria-pressed":String(d===sel),"aria-label":JOURS_LONGS[i]+" "+dd.getDate()+" : "+n+" repas sur "+slots.length,
+        onclick:()=>{ if(wk._sw) return; S.rDay=d===t0?null:d; haptic(5); renderRepas(); }},el("small",{text:J[i]}),wgdRing(slots.length?n/slots.length:0,36,3.5,[el("b",{text:String(dd.getDate())})]))); }
+    let x0=null; wk.addEventListener("pointerdown",e=>{ x0=e.clientX; wk._sw=false; });
+    wk.addEventListener("pointerup",e=>{ if(x0==null) return; const dx=e.clientX-x0; x0=null; if(Math.abs(dx)<50) return; wk._sw=true; setTimeout(()=>wk._sw=false,50);
+      const p=parse(sel), nd=iso(new Date(p.getFullYear(),p.getMonth(),p.getDate()+(dx<0?7:-7))); S.rDay=nd===t0?null:nd; haptic(6); renderRepas(); });
+    box.append(el("div",{class:"rz-b rz-wkb"},wk)); }
+  /* 2. le prochain repas à la une */
   if((S.rWeek||0)===0){ const [hd,hs]=nextMealSlot(), hm=repasOf(hd,hs);
-    const hero=el("div",{class:"r-hero"+(hm?"":" e")});
-    hero.append(el("div",{class:"r-hk",text:mealWhen(hd,hs)+" · "+heureTxt(repasH(hs,hm))}));
+    const hero=bub("rz-hero"+(hm?"":" e"),mealWhen(hd,hs),hs==="soir"?"s":hs==="matin"?"m":"j",el("small",{class:"rz-n",text:heureTxt(repasH(hs,hm))}));
     if(hm){ const ck=nm(hm.cuisine), vs=nm(hm.vaisselle);
-      hero.append(el("button",{type:"button",class:"r-hp",onclick:()=>openRepas(hd,hs)},el("span",{class:"r-he","aria-hidden":"true",text:platEmoji(hm.plat,hs)}),el("b",{text:hm.plat})));
-      if(ck||vs) hero.append(el("div",{class:"r-hw"},ck?el("span",{},avatar(hm.cuisine,20),(ck==="Toi"?"Tu cuisines":ck+" cuisine")):"",vs?el("span",{},avatar(hm.vaisselle,20),(vs==="Toi"?"Toi":vs)+" : vaisselle"):""));
-      hero.append(el("div",{class:"r-hb"},el("button",{type:"button",class:"r-hbt",onclick:()=>openIngSheet(hm.plat)},uic("cart"),"Ingrédients"),el("button",{type:"button",class:"r-hbt",onclick:()=>openRepas(hd,hs)},"✎ Changer"))); }
-    else { hero.append(el("button",{type:"button",class:"r-hp",onclick:()=>openRepas(hd,hs)},el("span",{class:"r-he","aria-hidden":"true",text:"🤔"}),el("b",{text:"Rien de prévu"})));
-      const ids=el("div",{class:"r-hb"}); for(const p of platsConnus(hs).slice(0,3)) ids.append(el("button",{type:"button",class:"r-hbt",onclick:()=>openRepas(hd,hs,p.nom)},platEmoji(p.nom,hs)+" "+p.nom));
-      ids.prepend(el("button",{type:"button",class:"r-hbt dk",onclick:()=>openFrigo()},"🧊 Une idée avec le frigo")); ids.append(el("button",{type:"button",class:"r-hbt",onclick:()=>openRepas(hd,hs)},"Choisir un plat"));
+      hero.append(el("button",{type:"button",class:"rz-hp",onclick:()=>openRepas(hd,hs)},el("span",{class:"rz-he","aria-hidden":"true",text:platEmoji(hm.plat,hs)}),
+        el("span",{class:"rz-hx"},el("b",{text:hm.plat}),(ck||vs)?el("small",{text:[ck?"Cuisine : "+ck:"",vs?"Vaisselle : "+vs:""].filter(Boolean).join(" · ")}):null)));
+      hero.append(el("div",{class:"rz-btns"},el("button",{type:"button",class:"rz-bt y",onclick:()=>openIngSheet(hm.plat)},uic("cart"),"Ingrédients"),el("button",{type:"button",class:"rz-bt",onclick:()=>openRepas(hd,hs)},"Changer"))); }
+    else { hero.append(el("button",{type:"button",class:"rz-hp",onclick:()=>openRepas(hd,hs)},el("span",{class:"rz-he","aria-hidden":"true",text:"🤔"}),el("span",{class:"rz-hx"},el("b",{text:"Rien de prévu"}))));
+      const ids=el("div",{class:"rz-btns"},el("button",{type:"button",class:"rz-bt y",onclick:()=>openFrigo()},"🧊 Une idée avec le frigo"),el("button",{type:"button",class:"rz-bt",onclick:()=>openRepas(hd,hs)},"Choisir un plat"));
       hero.append(ids); }
-    /* les réserves en une ligne au bas de « Ce soir » (28 oct., choix A d'Angel : les cartes « frigo » et « réserves » prenaient trop de place) */
-    { const st=S.stock||[], bt=st.filter(x=>stockJ(x)!=null&&stockJ(x)<=stockAlerte(x)).length;
-      hero.append(el("button",{type:"button",class:"r-stk",id:"rStock",onclick:()=>openStock()},el("span",{"aria-hidden":"true",text:"🥫"}),el("b",{text:"Réserves"}),
-        el("small",{},st.length?st.length+" produit"+(st.length>1?"s":""):"Frigo, congélateur, placard",bt?" · ":"",bt?el("em",{text:bt+" à finir vite"}):""),el("i",{"aria-hidden":"true"}))); }
     box.append(hero); }
-  /* 2. la frise de la semaine */
-  /* même rangée de jours que l'accueil ; « + » déplie le mois. Points = repas prévus (petit-déj, déjeuner, repas) */
-  const RC={matin:"#E9A86B",midi:"#6FA8DC",soir:"#E0B21C"};
-  box.append(el("div",{class:"jr-card r-jm"},jmGrid({sel,open:!!S.rOpen,mo:S.rMo?parse(S.rMo):null,dots:k=>slots.filter(([sl])=>repasOf(k,sl)).map(([sl])=>RC[sl]),
-    pick:k=>{ S.rDay=k===t0?null:k; haptic(5); renderRepas(); },
-    toggle:op=>{ S.rOpen=op; if(!op&&S.rMo){ S.rMo=null; renderRepas(); return; } const J=box.querySelector(".r-jm .jm"); if(J&&J._set){ J._set(op); haptic(6); } else renderRepas(); },
-    month:n=>{ const d=S.rMo?parse(S.rMo):new Date(parse(sel).getFullYear(),parse(sel).getMonth(),1); S.rMo=iso(new Date(d.getFullYear(),d.getMonth()+n,1)); renderRepas(); },
-    legend:slots.map(([sl,sn])=>[RC[sl],sn.toLowerCase()])})));
-  /* 3. les repas du jour choisi, en grandes cartes */
-  const sd=parse(sel), past=sel<t0, now=sel===t0, hr=new Date().getHours()+new Date().getMinutes()/60;
-  const slPast=sl=>past||(now&&repasFini(sel,sl,hr));
-  box.append(el("div",{class:"r-dayh",text:(now?"Aujourd'hui · ":sel===iso(new Date(today().getTime()+864e5))?"Demain · ":"")+JOURS_LONGS[(sd.getDay()+6)%7]+" "+sd.getDate()+" "+MOIS_C(sd)}));
-  const list=el("div",{class:"r-dlist"});
-  for(const [sl,sn] of slots){ const m=repasOf(sel,sl);
-    const c=el("button",{type:"button",class:"r-cell r-big r-"+sl+(m?"":" e")+(now?" now":"")+(slPast(sl)?" past":""),"aria-label":sn+" : "+(m?m.plat:"ajouter un plat"),onclick:()=>openRepas(sel,sl)});
-    c.append(el("span",{class:"r-be","aria-hidden":"true",text:m?platEmoji(m.plat,sl):"+"}));
-    const tx=el("span",{class:"r-bt"},el("small",{class:"r-bs",text:sn+" · "+heureTxt(repasH(sl,m))}),el("span",{class:"r-cp",text:m?m.plat:slPast(sl)?"Rien de noté":"À prévoir"}));
-    if(m){ const ck=nm(m.cuisine), vs=nm(m.vaisselle); const w=[ck?"👩‍🍳 "+ck:"",vs?"🧽 "+vs:""].filter(Boolean).join(" · "); if(w) tx.append(el("small",{class:"r-bw",text:w})); }
-    c.append(tx); list.append(c); }
-  box.append(list);
-  /* (28 oct., Angel : « Idées pour … » et « Repas affichés » retirés de la page ; S.rSlots / cocoon.repasSlots restent tels quels) */
-  /* heures habituelles du foyer : modifiables par les admins, chaque repas peut avoir la sienne dans sa fiche */
-  const hrs=el("div",{class:"r-hrs"});
-  for(const [v,l] of RSLOTS){ if(!shown.includes(v)) continue; const inp=el("input",{type:"time",step:"300",id:"rH-"+v,"aria-label":"Heure habituelle : "+l.toLowerCase(),disabled:isAdmin()?null:true}); inp.value=repasH(v);
-    inp.addEventListener("change",async()=>{ if(!inp.value||!S.db) return; const rh=Object.assign({},(S.config&&S.config.repasH)||{},{[v]:inp.value}); S.config=Object.assign({},S.config||{},{repasH:rh});
-      try{ await S.db.doc("foyer/config").set(S.config); toast(l+" : "+heureTxt(inp.value)+" par défaut."); }catch(e){ writeErr(e); } renderRepas(); });
-    hrs.append(el("label",{class:"r-hr",for:"rH-"+v},el("span",{text:l}),inp)); }
-  box.append(el("div",{class:"r-dayh",text:"Heures habituelles"+(isAdmin()?"":" · réglées par l'admin")}),hrs);
+  /* 3. la journée choisie */
+  { const sd=parse(sel), past=sel<t0, now=sel===t0, hr=new Date().getHours()+new Date().getMinutes()/60, slPast=sl=>past||(now&&repasFini(sel,sl,hr));
+    const ti=now?"Aujourd'hui":sel===iso(new Date(today().getTime()+864e5))?"Demain":JOURS_LONGS[(sd.getDay()+6)%7]+" "+sd.getDate()+" "+MOIS_C(sd);
+    const n=slots.filter(([sl])=>repasOf(sel,sl)).length, card=el("div",{class:"rz-list"});
+    for(const [sl,sn] of slots){ const m=repasOf(sel,sl), pp=slPast(sl);
+      const c=el("button",{type:"button",class:"rz-r r-"+sl+(m?"":" e")+(now?" now":"")+(pp?" past":""),"aria-label":sn+" : "+(m?m.plat:"ajouter un plat"),onclick:()=>openRepas(sel,sl)},
+        el("span",{class:"rz-me","aria-hidden":"true",text:m?platEmoji(m.plat,sl):"+"}),
+        el("span",{class:"rz-mt"},el("small",{text:sn+" · "+heureTxt(repasH(sl,m))}),el("b",{text:m?m.plat:pp?"Rien de noté":"Rien de prévu"})));
+      if(m){ if(m.cuisine&&nm(m.cuisine)) c.append(el("span",{class:"rz-av",title:"Cuisine : "+nm(m.cuisine)},avatar(m.cuisine,24))); c.append(el("i",{class:"rz-chev","aria-hidden":"true"})); }
+      else if(!pp) c.append(el("span",{class:"rz-ch",text:"Choisir"}));
+      card.append(c); }
+    box.append(bub("rz-day",ti,"f",el("small",{class:"rz-n",text:n+" sur "+slots.length}),card)); }
+  /* 4. les réserves */
+  { const st=(S.stock||[]).slice().sort((a,b)=>(stockJ(a)??1e9)-(stockJ(b)??1e9)), bt=st.filter(x=>stockJ(x)!=null&&stockJ(x)<=stockAlerte(x)).length;
+    const chips=el("div",{class:"rz-stk"});
+    for(const x of st.slice(0,3)){ const j=stockJ(x), w=j!=null&&j<=stockAlerte(x); chips.append(el("span",{class:w?"w":""},[foodEmo(x.nom),x.nom].filter(Boolean).join(" ")+(w?" · "+(j<0?"périmé":j===0?"aujourd'hui":j===1?"demain":"dans "+j+" j"):""))); }
+    const b=el("button",{type:"button",class:"rz-b rz-res",id:"rStock",onclick:()=>openStock()},el("div",{class:"rz-h"},el("span",{class:"rz-ti rz-ti-r",text:"Réserves"})),
+      st.length?chips:null,el("div",{class:"rz-ln"},st.length?st.length+" produit"+(st.length>1?"s":""):"Frigo, congélateur, placard",bt?" · ":"",bt?el("b",{text:bt+" à finir vite"}):"",el("i",{class:"rz-chev","aria-hidden":"true"})));
+    box.append(b); }
+  /* 5. heures habituelles du foyer : modifiables par les admins */
+  { const hrs=el("div",{class:"r-hrs rz-hrs"});
+    for(const [v,l] of RSLOTS){ if(!shown.includes(v)) continue; const inp=el("input",{type:"time",step:"300",id:"rH-"+v,"aria-label":"Heure habituelle : "+l.toLowerCase(),disabled:isAdmin()?null:true}); inp.value=repasH(v);
+      inp.addEventListener("change",async()=>{ if(!inp.value||!S.db) return; const rh=Object.assign({},(S.config&&S.config.repasH)||{},{[v]:inp.value}); S.config=Object.assign({},S.config||{},{repasH:rh});
+        try{ await S.db.doc("foyer/config").set(S.config); toast(l+" : "+heureTxt(inp.value)+" par défaut."); }catch(e){ writeErr(e); } renderRepas(); });
+      hrs.append(el("label",{class:"r-hr",for:"rH-"+v},el("span",{text:l}),inp)); }
+    box.append(bub("rz-hb","Heures habituelles","d",isAdmin()?null:el("small",{class:"rz-n",text:"réglées par l'admin"}),hrs)); }
 }
 const MOIS_C=d=>["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."][d.getMonth()];
 /* fiche d'un repas façon Calendrier (9 nov., Angel) : ✕ · Déjeuner · ✓ ; le plat, le jour et l'heure ; idées ; qui cuisine, qui fait la vaisselle ; ingrédients ; retirer */
