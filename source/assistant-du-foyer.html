@@ -8798,6 +8798,8 @@ function apAmt(inp){ inp.placeholder="0,00"; const w=el("label",{class:"ap-amtw"
 function apIc(k){ const i=el("i",{class:"ap-ic","aria-hidden":"true"}); i.innerHTML='<svg viewBox="0 0 24 24">'+(AP_IC[k]||k)+'</svg>'; return i; }
 function apSec(t){ return el("p",{class:"ap-sec",text:t}); }
 function apPick(lab,input){ const w=el("span",{class:"ap-pk"},el("span",{text:lab})); w.append(input); return w; }
+document.addEventListener("click",e=>{ const i=e.target; if(!i||!i.matches||!i.matches('.ap-pk>input[type="date"],.ap-pk>input[type="time"]')) return;
+  let fine=false; try{ fine=matchMedia("(hover: hover) and (pointer: fine)").matches; }catch(_){} if(!fine) return; try{ i.showPicker(); }catch(_){} },true);
 /* menu déroulant natif sous la valeur affichée (roue sur iPhone) */
 function apSel(opts,val,fn,aria,id){ const v0=String(val==null?"":val), s=el("select",{"aria-label":aria,id:id||null}); for(const [v,l] of opts) s.append(el("option",{value:String(v),text:l})); s.value=v0;
   s.addEventListener("change",()=>fn(s.value)); const c=opts.find(o=>String(o[0])===v0); return apPick(c?c[1]:"—",s); }
@@ -8852,12 +8854,17 @@ function openRdvSheet(){ const F=S.rdvForm; if(!F) return; const me=meId(), t0=i
     if(!F.id) inn.append(el("div",{class:"agz-seg",role:"group","aria-label":"Type"},...[[false,"Événement"],[true,"Rappel"]].map(([v,l])=>el("button",{type:"button","aria-pressed":String(!!F.rappel===v),onclick:()=>{ if(!!F.rappel===v) return; haptic(5); F.rappel=v; draw(); }},l))));
     /* titre + date / heure */
     const ti=el("input",{type:"text",class:"ap-ti",id:"rdvTitre",maxlength:"80",placeholder:"Titre ou description","aria-label":"Titre",enterkeyhint:"done"}); ti.value=F.titre||""; ti.addEventListener("input",()=>{ F.titre=ti.value; });
-    const da=el("input",{type:"date",id:"rdvDate","aria-label":"Date"}); da.value=F.date||""; da.addEventListener("change",()=>{ F.date=da.value||F.date; draw(); });
-    const dt=el("div",{class:"ap-dt"},pick(F.date?D.format(parse(F.date)):"Date",da));
+    const da=el("input",{type:"date",id:"rdvDate","aria-label":"Date"}); da.value=F.date||"";
+    const daP=pick(F.date?D.format(parse(F.date)):"Date",da), dt=el("div",{class:"ap-dt"},daP);
+    const daSet=()=>{ if(da.value){ F.date=da.value; daP.firstChild.textContent=D.format(parse(F.date)); } else da.value=F.date||""; };
+    da.addEventListener("input",daSet); da.addEventListener("change",daSet);
     { const he=el("input",{type:"time",id:"rdvHeure","aria-label":"Début"}), hf=el("input",{type:"time",id:"rdvFin","aria-label":"Fin"}); he.value=F.heure||""; hf.value=F.heureFin||"";
-      he.addEventListener("change",()=>{ const old=F.heure; F.heure=he.value; if(F.heure&&(!F.heureFin||(old&&F.heureFin<=F.heure))){ const [H,M]=F.heure.split(":").map(Number), t=Math.min(23*60+59,H*60+M+60); F.heureFin=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); } draw(); });
-      hf.addEventListener("change",()=>{ F.heureFin=hf.value; draw(); });
-      dt.append(F.rappel?el("span",{class:"ap-hrs"},el("span",{text:"à"}),pick(F.heure||"--:--",he)):el("span",{class:"ap-hrs"},pick(F.heure||"--:--",he),el("span",{text:"–"}),pick(F.heureFin||"--:--",hf))); }
+      const heP=pick(F.heure||"--:--",he), hfP=pick(F.heureFin||"--:--",hf);
+      const heSet=()=>{ if(!he.value){ he.value=F.heure||""; return; } const old=F.heure; F.heure=he.value; heP.firstChild.textContent=F.heure;
+        if(!F.heureFin||(old&&F.heureFin<=F.heure)||F.heureFin<=F.heure){ const [H,M]=F.heure.split(":").map(Number), t=Math.min(23*60+59,H*60+M+60); F.heureFin=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); hf.value=F.heureFin; hfP.firstChild.textContent=F.heureFin; } };
+      const hfSet=()=>{ if(!hf.value){ hf.value=F.heureFin||""; return; } F.heureFin=hf.value; hfP.firstChild.textContent=F.heureFin; };
+      he.addEventListener("input",heSet); he.addEventListener("change",heSet); hf.addEventListener("input",hfSet); hf.addEventListener("change",hfSet);
+      dt.append(F.rappel?el("span",{class:"ap-hrs"},el("span",{text:"à"}),heP):el("span",{class:"ap-hrs"},heP,el("span",{text:"–"}),hfP)); }
     inn.append(el("div",{class:"ap-main",style:F.rappel?"--apc:var(--y)":null},ti,dt));
     {
       if(!F.rappel){ inn.append(sec("Localisation"));
