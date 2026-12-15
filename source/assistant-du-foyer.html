@@ -5707,6 +5707,47 @@ html .cl-lfoot #cForm input[type=text],html .clf-in.clf-in input{flex:1;min-widt
 html .cl-lfoot #cForm .btn{position:static!important;transform:none!important;order:2;flex:none;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;background:var(--y)!important;color:#1C1B2E!important;box-shadow:none!important;display:grid;place-items:center}
 html .cl-lfoot #cForm .btn::before{display:none}
 html .cl-lfoot #cForm .btn svg{width:22px;height:22px;stroke-width:2}
+
+/* (15 déc., choix B d'Angel) Tâches : semaine, « Aujourd'hui » et « Catégories » en bulles comme l'accueil et les Courses */
+.tk3 .tkz-b{--tr:color-mix(in srgb,var(--ink) 11%,transparent);--tl:color-mix(in srgb,var(--surface) 88%,var(--ink));background:var(--surface);border-radius:28px;padding:14px;margin:0 0 12px}
+html[data-theme="light"] .tk3 .tkz-b{--tr:#E6E5EA;--tl:#F3F2EF}
+.tk3 .tkz-wkb{padding:8px 8px 6px}
+.tk3 .tkz-wkb .tk3-d.on{background:var(--tl)}
+.tk3 .tkz-wkb{--tk-rbg:var(--tr)}
+.tk3 .tkz-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 6px;min-height:34px}
+.tk3 .tkz-ti{display:flex;align-items:center;min-width:0;font:600 15px/1.2 var(--f-body);color:var(--ink);letter-spacing:-.01em}
+.tk3 .tkz-ti:before{content:"";flex:none;width:21px;height:21px;margin-right:8px;background:var(--y);-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat}
+html[data-theme="light"] .tk3 .tkz-ti:before{background:var(--yd)}
+.tk3 .tkz-ti-d{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><path d='M12 7.5V12l3 2'/></svg>")}
+.tk3 .tkz-ti-c{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><rect x='3.5' y='3.5' width='7' height='7' rx='2'/><rect x='13.5' y='3.5' width='7' height='7' rx='2'/><rect x='3.5' y='13.5' width='7' height='7' rx='2'/><rect x='13.5' y='13.5' width='7' height='7' rx='2'/></svg>")}
+.tk3 .tkz-hr{display:flex;align-items:center;gap:10px;flex:none}
+.tk3 .tkz-n{font:600 13.5px var(--f-body);color:var(--muted)}
+.tk3 .tkz-h .tk3-fx{padding:7px 12px;font-size:13.5px}
+.tk3 .tkz-b .tk3-card{background:none;border-radius:0;margin:0}
+.tk3 .tkz-b .tk3-card>*+*{border-top:1px solid var(--line)}
+.tk3 .tkz-b .tk3-card .tkl{padding:10px 2px}
+.tk3 .tkz-b .tk3-rt{padding:12px 2px}
+.tk3 .tkz-lt .tkl-tx small{color:#FF6B5E!important;font-weight:600}
+.tk3 .tkz-lt .tkl-ck{border-color:#FF6B5E}
+.tk3 .tkz-empty{margin:10px 2px 6px;color:var(--muted);font:500 15px var(--f-body)}
+.tk3 .tkz-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tk3 .tkz-t{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:10px 8px 12px;border:0;border-radius:20px;background:var(--tl);color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .15s}
+.tk3 .tkz-t.on{outline-color:var(--c)}
+.tk3 .tkz-tt{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 2px}
+.tk3 .tkz-tt small{font:600 12px var(--f-body);color:var(--muted);font-variant-numeric:tabular-nums}
+.tk3 .tkz-dot{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.tk3 .tkz-t .wgd-rg{position:relative;flex:none}.tk3 .tkz-t .wgd-rg svg{display:block}
+.tk3 .tkz-t .wgd-ri{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.tk3 .tkz-t .wgd-ri b{font:700 17px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.tk3 .tkz-t.fin .wgd-ri b{color:#34C759}
+.tk3 .tkz-tn{max-width:100%;font:650 13.5px/1.2 var(--f-body);text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.tk3 .tkz-cl{margin-top:14px;padding-top:4px}
+.tk3 .tkz-clh{display:flex;align-items:center;justify-content:space-between;margin:0 2px 2px}
+.tk3 .tkz-clh b{display:flex;align-items:center;gap:8px;font:700 17px var(--f-body)}
+.tk3 .tkz-clh b:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.tk3 .tkz-x{width:32px;height:32px;border:0;border-radius:50%;background:var(--tl);color:var(--muted);font:500 20px/1 var(--f-body);cursor:pointer}
+.tk3 .tkz-sub{margin:12px 2px 2px;font:600 12px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.tk3 .tkz-sub.r{color:#FF6B5E}
 </style>
 
 <div class="boot" id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-c"><div class="bt-logo-w"><i></i><i></i><img class="bt-logo" id="bootLogo" alt="" width="132" height="132"></div><div class="bt-name" id="bootName">Cocoon</div><div class="bt-dots"><i></i><i></i><i></i></div><script>try{if(localStorage.getItem("cocoon.bootSeen"))document.getElementById("boot").classList.add("quick")}catch(e){}</script></div></div>
@@ -6691,69 +6732,50 @@ function renderTk3(pool,me){ const box=$("openList"); box.innerHTML=""; box.clas
       const b=el("button",{type:"button",class:"tk3-d"+(d===D?" on":"")+(d<t0?" past":"")+(d===t0?" today":""),"aria-pressed":String(d===D),"aria-label":TKJ.format(dd)+(st.tot?" : "+st.done+" sur "+st.tot:" : rien"),onclick:()=>{ S.tkDay=d; S.rtOpen=null; S.tk3Done=false; haptic(5); renderFoyer(); }},
         el("small",{text:J[i]}),tkHtml(el("span",{class:"tk3-rg"}),tkRingSvg(st.done,st.tot,d===t0||d===D?wcol:"var(--tk-rfg)"),el("b",{text:String(dd.getDate())})));
       wk.append(b); }
-    box.append(wk); }
-  /* l'en-tête du jour */
+    box.append(el("div",{class:"tkz-b tkz-wkb"},wk)); }
+  /* (15 déc., choix B d'Angel) bulle « Aujourd'hui » (ou le jour choisi) : retards, tâches du jour, routines, faites barrées */
   const items=P.filter(t=>tkShown(t)&&t.echeance===D&&!(isToday&&rtState(t)==="todo"));
   const late=isToday?P.filter(t=>tkShown(t)&&t.echeance&&t.echeance<t0&&!rtState(t)).sort(sortOpen):[];
   const R=isToday?RT.map(r=>({r,...rtItems(r[0],P)})).filter(x=>x.todo.length+x.done.length):[];
-  const doneD=P.filter(t=>t.fait&&tkOn(t.faitLe,D)).sort((a,b)=>(b.faitLe||0)-(a.faitLe||0));
-  { const st=dayStat(D), dd=parse(D), n=daysTo(D), lab=n===0?"Aujourd'hui":TKJ.format(dd).replace(/ [a-zéû]+$/,"").replace(/^./,x=>x.toUpperCase());
-    const sub=isToday?(st.tot?st.done+" sur "+st.tot+" faite"+(st.done>1?"s":""):""):n<0?(st.done?st.done+" faite"+(st.done>1?"s":""):""):(st.tot?st.tot+" à faire":"");
-    const q=isToday?focusQueue(pool,me):[];
-    /* (16 nov., Angel) plus de titre du jour : la semaine en haut le montre déjà ; juste le compte et Focus */
-    if(sub||q.length) box.append(el("div",{class:"tk3-dh","aria-label":lab},el("span",{class:"tk3-st",text:(S.whoF?(S.whoF===me?"Moi":membre(S.whoF).nom)+" · ":"")+sub}),
-      q.length?el("button",{type:"button",class:"tk3-fx",id:"tkFocus",onclick:()=>openFocus()},el("span",{"aria-hidden":"true",text:"▶"}),"Focus"):null));
-    if(isToday&&st.tot) box.append(el("div",{class:"tk3-pb","aria-hidden":"true"},el("i",{style:"width:"+Math.round(st.done/st.tot*100)+"%"}))); }
-  /* le retard, à part */
-  if(late.length){ const c=el("div",{class:"tk3-late"});
-    for(const t of late){ const n=-daysTo(t.echeance), row=tkLine(t,{noDue:true,noRec:true}); const sm=row.querySelector(".tkl-tx small")||el("small"); sm.textContent="en retard "+(n===1?"depuis hier":"depuis "+n+" jours");
+  const doneD=P.filter(t=>t.fait&&tkOn(t.faitLe,D)&&!tkRoutine(t)).sort((a,b)=>(a.faitLe||0)-(b.faitLe||0));
+  { const st=dayStat(D), dd=parse(D), n=daysTo(D), lab=n===0?"Aujourd'hui":n===1?"Demain":n===-1?"Hier":TKJ.format(dd).replace(/^./,x=>x.toUpperCase());
+    const left=Math.max(0,st.tot-st.done), q=isToday?focusQueue(pool,me):[];
+    const cnt=n<0?(st.done?st.done+" faite"+(st.done>1?"s":""):""):(st.tot?(left?left+" à faire":"Tout est fait"):"");
+    const hd=el("div",{class:"tkz-h"},el("span",{class:"tkz-ti tkz-ti-d",text:(S.whoF?(S.whoF===me?"Moi":membre(S.whoF).nom)+" · ":"")+lab}),
+      el("span",{class:"tkz-hr"},cnt?el("small",{class:"tkz-n",text:cnt}):null,q.length?el("button",{type:"button",class:"tk3-fx",id:"tkFocus",onclick:()=>openFocus()},el("span",{"aria-hidden":"true",text:"▶"}),"Focus"):null));
+    const card=el("div",{class:"tk3-card"});
+    for(const t of late){ const k=-daysTo(t.echeance), row=tkLine(t,{noDue:true,noRec:true}); row.classList.add("tkz-lt"); const sm=row.querySelector(".tkl-tx small")||el("small"); sm.textContent="En retard "+(k===1?"depuis hier":"depuis "+k+" jours");
       if(!row.querySelector(".tkl-tx small")) row.querySelector(".tkl-tx").append(sm);
-      const tk=row.querySelector(".tkl-take"); if(tk) tk.textContent="Je m'en occupe"; c.append(row); }
-    box.append(c); }
-  /* la journée par moment */
-  const slots={m:[],j:[],s:[]};
-  for(const x of R){ const k=x.r[0]==="matin"?"m":x.r[0]==="soir"?"s":"j"; slots[k].push({rt:x}); }
-  for(const t of items.sort(sortOpen)) slots[tkMoment(t)].push({t});
-  let any=false;
-  for(const [k,ic,lab] of TK_MO){ const L=slots[k]; if(!L.length) continue; any=true; const card=el("div",{class:"tk3-card"});
-    for(const it of L){ if(it.t){ card.append(tkLine(it.t,{noDue:true,plus:true})); continue; }
-      const x=it.rt, [rk]=x.r, n=x.todo.length+x.done.length, d=x.done.length, open=S.rtOpen===rk;
-      const bars=n<=6?el("span",{class:"tk3-mini","aria-hidden":"true"},...Array.from({length:n},(_,i)=>el("i",{class:i<d?"f":""}))):null;
-      card.append(el("button",{type:"button",class:"tk3-rt"+(open?" on":""),"aria-expanded":String(open),onclick:()=>{ S.rtOpen=open?null:rk; haptic(5); renderFoyer(); }},el("b",{text:TK_RTN[rk]||x.r[2]}),bars,el("small",{text:d+"/"+n}),el("span",{class:"tk3-chev","aria-hidden":"true",text:"›"})));
+      const tk=row.querySelector(".tkl-take"); if(tk) tk.textContent="Je m'en occupe"; card.append(row); }
+    const mo={m:0,j:1,s:2}; for(const t of items.sort((a,b)=>mo[tkMoment(a)]-mo[tkMoment(b)]||sortOpen(a,b))) card.append(tkLine(t,{noDue:true,plus:true}));
+    for(const x of R){ const [rk]=x.r, nn=x.todo.length+x.done.length, d=x.done.length, open=S.rtOpen===rk;
+      const bars=nn<=6?el("span",{class:"tk3-mini","aria-hidden":"true"},...Array.from({length:nn},(_,i)=>el("i",{class:i<d?"f":""}))):null;
+      card.append(el("button",{type:"button",class:"tk3-rt"+(open?" on":""),"aria-expanded":String(open),onclick:()=>{ S.rtOpen=open?null:rk; haptic(5); renderFoyer(); }},el("b",{text:TK_RTN[rk]||x.r[2]}),bars,el("small",{text:d+"/"+nn}),el("span",{class:"tk3-chev","aria-hidden":"true",text:"›"})));
       if(open){ for(const t of x.todo) card.append(tkLine(t,{noRec:true,noDue:daysTo(t.echeance||t0)>=0,plus:true})); for(const t of x.done) card.append(tkLine(t,{noRec:true,asDone:!t.fait})); } }
-    box.append(el("div",{class:"tk3-slot"},el("em",{"aria-label":lab,text:ic}),card)); }
-  /* (16 nov., Angel) juste une phrase au milieu ; ce qui a été fait est dans la boîte aux lettres */
-  if(!any&&!late.length) box.append(el("div",{class:"tk3-empty"},el("b",{text:isToday?"Rien de prévu aujourd'hui.":"Rien de prévu ce jour-là."})));
-  /* « Quand tu as un moment » : les tâches sans date en post-it */
-  { const L0=P.filter(t=>tkShown(t)&&!t.echeance&&!rtState(t)).sort((a,b)=>(b.creeLe||0)-(a.creeLe||0));
-    if(L0.length){ const kinds=new Set(L0.map(tkDur)); if(S.sdDur&&!kinds.has(S.sdDur)) S.sdDur=null; const L=L0.filter(t=>!S.sdDur||tkDur(t)===S.sdDur);
-      const pick=()=>{ if(!L.length) return; const t=L[Math.floor(Math.random()*L.length)], i=L.indexOf(t); haptic(10); if(i>=6&&!S.sdAll){ S.sdAll=true; renderFoyer(); }
-        setTimeout(()=>{ const c=box.querySelector('.tk3-pi[data-key="'+tkKey(t)+'"]'); if(c){ c.classList.remove("pick"); void c.offsetWidth; c.classList.add("pick"); c.scrollIntoView({block:"center",behavior:"smooth"}); } toast("Et si tu faisais : « "+esc(t.titre)+" » ?"); },60); };
-      box.append(el("div",{class:"tk3-sdh"},el("div",{},el("b",{text:"Quand tu as un moment"}),el("small",{text:L0.length+" tâche"+(L0.length>1?"s":"")+" sans date"})),el("button",{type:"button",class:"tk3-dice",id:"tkPick",onclick:pick},el("span",{"aria-hidden":"true",text:"🎲"}),"Pioche")));
-      if(kinds.size>1) box.append(el("div",{class:"tk3-dur",role:"group","aria-label":"Durée"},...[[null,"Tout"],["5","5 min"],["30","30 min"],["g","Gros chantier"]].filter(([k])=>!k||kinds.has(k)).map(([k,l])=>el("button",{type:"button",class:(S.sdDur||null)===k?"on":"","aria-pressed":String((S.sdDur||null)===k),onclick:()=>{ S.sdDur=k; haptic(5); renderFoyer(); }},l))));
-      const g=el("div",{class:"tk3-post"});
-      for(const t of (S.sdAll?L:L.slice(0,6))){ const c=CAT[tkCatOf(t)]||CAT.maison, ed=canEditTask(t)&&!S.readOnly&&!!me;
-        const ck=el("button",{type:"button",class:"tk3-pck","aria-label":"« "+t.titre+" » : c'est fait",onclick:e=>{ e.stopPropagation(); toggleDone(t); }}); ck.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; if(!ed) ck.disabled=true;
-        let who=null; if(!t.prive&&(t.pour==="tous"||!t.pour)&&humains().length>1&&ed) who=el("button",{type:"button",class:"tk3-take","aria-label":"Je prends « "+t.titre+" »",onclick:async e=>{ e.stopPropagation(); haptic(8); t.pour=me; renderTaskViews(); try{ await colFor(t).doc(t.id).update({pour:me}); toast("C'est pour toi : « "+esc(t.titre)+" »."); }catch(err){ writeErr(err); } }},"+");
-        else if(!t.prive&&t.pour&&t.pour!=="tous"&&membre(t.pour).nom) who=avatar(t.pour,22);
-        const pi=el("div",{class:"tk3-pi","data-key":tkKey(t),style:"--c:"+c.c,role:ed?"button":null,tabindex:ed?"0":null},ck,el("b",{text:t.titre}),el("div",{class:"tk3-pft"},el("i",{text:TK_DURL[tkDur(t)]}),who));
-        if(ed){ pi.addEventListener("click",e=>{ if(e.target.closest("button")) return; haptic(5); openTaskEdit(t); }); pi.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target===pi){ e.preventDefault(); openTaskEdit(t); } }); }
-        g.append(pi); }
-      box.append(g);
-      if(L.length>6) box.append(el("button",{type:"button",class:"tk3-more",onclick:()=>{ S.sdAll=!S.sdAll; renderFoyer(); }},S.sdAll?"Moins":"Voir les "+L.length+" ›")); } }
-  /* « Plus tard » : rangé par mois */
-  { const L=P.filter(t=>tkShown(t)&&t.echeance&&t.echeance>wEnd&&!rtState(t)).sort(sortOpen);
-    if(L.length){ box.append(el("div",{class:"tk-sec tk3-lth"},el("span",{text:"Plus tard"}),el("em",{text:String(L.length)})));
-      const by=new Map(); for(const t of L){ const k=t.echeance.slice(0,7); if(!by.has(k)) by.set(k,[]); by.get(k).push(t); }
-      const keys=[...by.keys()], grp=keys.slice(0,3).map(k=>({k,ts:by.get(k)})); if(keys.length>3) grp.push({k:"loin",ts:keys.slice(3).flatMap(k=>by.get(k))});
-      const card=el("div",{class:"tk3-lt"});
-      for(const g of grp){ const f=g.ts[0], dd=parse(f.echeance), open=S.ltOpen===g.k, n=g.ts.length, ys=new Set(g.ts.map(t=>t.echeance.slice(0,4)));
-        const box1=g.k==="loin"?el("span",{class:"tk3-m y",text:ys.size===1?[...ys][0]:"Après"}):el("span",{class:"tk3-m"},el("small",{text:MOIS_C(dd).replace(".","").toUpperCase()}),el("b",{text:String(dd.getDate())}));
-        const tt=g.k==="loin"?g.ts.slice(0,3).map(t=>t.titre).join(", ")+(n>3?"…":""):f.titre;
-        const sub=g.k==="loin"?"plus loin":n>1?"+ "+(n-1)+" autre"+(n>2?"s":"")+" ce mois-ci":(recNorm(f.recur)?recText(f.recur):dueLabel(f.echeance));
-        card.append(el("button",{type:"button",class:"tk3-mo"+(open?" on":""),"data-key":tkKey(f),"aria-expanded":String(open),onclick:()=>{ S.ltOpen=open?null:g.k; haptic(5); renderFoyer(); }},box1,el("span",{class:"tkl-tx"},el("b",{text:tt}),el("small",{text:sub})),el("span",{class:"tk3-n",text:(n>1?n+" ":"")+"›"})));
-        if(open) for(const t of g.ts) card.append(tkLine(t,{plus:true})); }
-      box.append(card); } }
+    for(const t of doneD) card.append(tkLine(t,{noDue:true}));
+    const b=el("div",{class:"tkz-b tkz-day"},hd);
+    if(card.childNodes.length) b.append(card); else b.append(el("p",{class:"tkz-empty",text:isToday?"Rien de prévu aujourd'hui.":"Rien de prévu ce jour-là."}));
+    box.append(b); }
+  /* (15 déc., Angel) les catégories en tuiles à anneau (à la place des routines) : fait cette semaine / à faire ; toucher = ses tâches, triées par date */
+  { const w0t=w0.getTime(), by=new Map();
+    for(const t of P){ const k=tkCatOf(t)||"maison", open=tkShown(t)&&!t.fait, dn=t.fait&&(t.faitLe||0)>=w0t; if(!open&&!dn) continue;
+      if(!by.has(k)) by.set(k,{k,open:[],done:0}); const o=by.get(k); if(open) o.open.push(t); else o.done++; }
+    const L=[...by.values()].filter(o=>o.open.length||o.done).sort((a,b)=>b.open.length-a.open.length||((CAT[a.k]||{}).nom||"").localeCompare((CAT[b.k]||{}).nom||""));
+    if(S.tkCat&&!by.has(S.tkCat)) S.tkCat=null;
+    if(L.length){ const g=el("div",{class:"tkz-g"});
+      for(const o of L){ const c=CAT[o.k]||CAT.maison, n=o.open.length, tot=n+o.done, on=S.tkCat===o.k, f=o.open.slice().sort(sortOpen)[0];
+        g.append(el("button",{type:"button",class:"tkz-t"+(on?" on":"")+(!n?" fin":""),style:"--c:"+c.c+";--sc:"+c.c+";--sc2:"+ringG2(c.c),"data-cat":o.k,"data-key":f?tkKey(f):null,"aria-pressed":String(on),"aria-label":c.nom+" : "+(n?n+" à faire":"tout est fait"),onclick:()=>{ S.tkCat=on?null:o.k; haptic(5); renderFoyer(); }},
+          el("span",{class:"tkz-tt"},el("i",{class:"tkz-dot","aria-hidden":"true"}),el("small",{text:o.done+"/"+tot})),
+          wgdRing(tot?o.done/tot:0,54,6,[el("b",{text:n?String(n):"✓"})]),el("span",{class:"tkz-tn",text:c.nom}))); }
+      const b=el("div",{class:"tkz-b tkz-cat"},el("div",{class:"tkz-h"},el("span",{class:"tkz-ti tkz-ti-c",text:"Catégories"})),g);
+      if(S.tkCat){ const o=by.get(S.tkCat), c=CAT[S.tkCat]||CAT.maison, ts=o.open.slice().sort((a,b)=>(a.echeance||"9999")<(b.echeance||"9999")?-1:(a.echeance||"9999")>(b.echeance||"9999")?1:sortOpen(a,b));
+        const grp=t=>!t.echeance?"Sans date":t.echeance<t0?"En retard":t.echeance===t0?"Aujourd'hui":t.echeance<=wEnd?"Cette semaine":"Plus tard";
+        const cl=el("div",{class:"tkz-cl",style:"--c:"+c.c},el("div",{class:"tkz-clh"},el("b",{text:c.nom}),el("button",{type:"button",class:"tkz-x","aria-label":"Fermer",onclick:()=>{ S.tkCat=null; haptic(5); renderFoyer(); }},"×")));
+        let last=null, card=null;
+        for(const t of ts){ const gk=grp(t); if(gk!==last){ last=gk; cl.append(el("div",{class:"tkz-sub"+(gk==="En retard"?" r":""),text:gk})); card=el("div",{class:"tk3-card"}); cl.append(card); } card.append(tkLine(t,{plus:true})); }
+        if(!ts.length) cl.append(el("p",{class:"tkz-empty",text:"Tout est fait dans cette catégorie."}));
+        b.append(cl); }
+      box.append(b); } }
   if(!S.foyer.length&&!(S.perso||[]).length) box.append(el("div",{class:"empty tk-empty"},el("strong",{text:"Aucune tâche pour le foyer"}),"Touche le + en haut pour ajouter la première.")); }
 /* mode focus : la prochaine chose à faire aujourd'hui (selon la personne et la catégorie choisies) */
 function focusQueue(pool,me){ me=me||meId(); pool=pool||(S.whoF&&S.whoF===me?S.foyer.concat(S.perso||[]):S.foyer);
@@ -9066,6 +9088,11 @@ function wgdSemaine(wide,D){ const t0=iso(today()), ws=new Date(weekStart()), F=
 /* (14 déc., choix A d'Angel « Jauges ») un dessin par raccourci, un seul chiffre : anneaux, demi-jauge, assiettes */
 let WGD_N=0;
 function wgdChk(c){ const x=el("span",{class:c}); x.innerHTML=WGD_CHK; return x; }
+/* (15 déc., Angel) 2e couleur du dégradé d'un anneau, comme les widgets : la même teinte décalée (vert d'eau → bleu, rose → orange…) */
+function ringG2(c){ const m=/^#?([0-9a-f]{6})$/i.exec(c||""); if(!m) return "color-mix(in oklch,"+c+" 70%,#2A2470)";
+  const n=parseInt(m[1],16), r=(n>>16)/255, g=(n>>8&255)/255, b=(n&255)/255, mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2, d=mx-mn;
+  let h=0, sa=d?d/(1-Math.abs(2*l-1)):0; if(d){ h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4; h*=60; }
+  return "hsl("+Math.round((h+38+360)%360)+" "+Math.round(Math.min(1,sa*1.05)*100)+"% "+Math.round(Math.max(.28,l-.06)*100)+"%)"; }
 function wgdRing(p,size,sw,inner){ const id="wgg"+(++WGD_N), r=(size-sw)/2, c=2*Math.PI*r, v=Math.max(0,Math.min(1,p||0));
   const d=el("div",{class:"wgd-rg",style:"width:"+size+"px;height:"+size+"px"});
   d.innerHTML='<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sc)"/><stop offset="1" style="stop-color:var(--sc2)"/></linearGradient></defs><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" style="stroke:var(--tr)" stroke-width="'+sw+'"/>'+(v>0?'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="url(#'+id+')" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+(c*v).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 '+size/2+' '+size/2+')"/>':'')+'</svg>';
@@ -13731,7 +13758,7 @@ function clTile(l){ const its=cItemsOf(l.id), n=its.length, todo=its.filter(i=>!
   const vt="clc-"+String(l.id).replace(/[^A-Za-z0-9_-]/g,"_"), tg=()=>{ haptic(5); openCList(l.id); };
   const who=l.qui&&membre(l.qui)&&membre(l.qui).id?l.qui:null;
   const sub=[l.lieu||"",who?(who===me?"Tu y vas":(membre(who).nom||"Quelqu'un")+" y va"):""].filter(Boolean).join(" · ")||(n?n+" article"+(n>1?"s":""):"Liste vide");
-  const rg=wgdRing(n?(n-todo)/n:0,64,7,[el("b",{text:!n?"0":!todo?"✓":String(todo)})]); rg.style.setProperty("--sc",c); rg.style.setProperty("--sc2",c);
+  const rg=wgdRing(n?(n-todo)/n:0,64,7,[el("b",{text:!n?"0":!todo?"✓":String(todo)})]); rg.style.setProperty("--sc",c); rg.style.setProperty("--sc2",ringG2(c));
   return el("div",{class:"clz-t"+(n&&!todo?" fin":""),role:"button",tabindex:"0","data-vt":vt,style:"--c:"+c+";view-transition-name:"+(S.clClosing===l.id?"cl-x":vt),
       "aria-label":(l.titre||"Liste")+", "+(l.date?clWhen(l.date):"sans date")+", "+(n?todo+" à prendre sur "+n:"liste vide"),
       onclick:tg,onkeydown:e=>{ if(e.target===e.currentTarget&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); tg(); } }},
@@ -13833,7 +13860,7 @@ function clLSync(){ const U=S.clLU; if(!U||U._gone) return; const l=clGet(S.clOp
   U.hdW.append(H.hd);
   /* (15 déc., choix A d'Angel) bulle du haut : anneau de ce qui reste à prendre, magasin, date, qui y va en pastilles */
   { const me=meId(), todo=n-ok, c=clCol(l), who=l.qui&&membre(l.qui)&&membre(l.qui).id?l.qui:null;
-    const rg=wgdRing(n?ok/n:0,84,9,[el("b",{text:!n?"0":!todo?"✓":String(todo)})]); rg.style.setProperty("--sc",c); rg.style.setProperty("--sc2",c);
+    const rg=wgdRing(n?ok/n:0,84,9,[el("b",{text:!n?"0":!todo?"✓":String(todo)})]); rg.style.setProperty("--sc",c); rg.style.setProperty("--sc2",ringG2(c));
     const chips=[l.lieu?"📍 "+l.lieu:"",l.date?clWhen(l.date):"",who?(who===me?"Tu y vas":(membre(who).nom||"Quelqu'un")+" y va"):"",l.prive?"🔒 Moi seul":"",l.recur?"🔁 Chaque semaine":""].filter(Boolean);
     const hero=el("div",{class:"cl-hero"+(n&&!todo?" fin":""),style:"--c:"+c},rg,el("div",{class:"cl-hx"},
       el("b",{text:!n?"Liste vide":!todo?"Tout est dans le caddie 🎉":todo+" à prendre"}),
