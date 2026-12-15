@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="15/12 11:18";</script>
+<script>window.COCOON_BUILD="15/12 11:21";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -5689,10 +5689,10 @@ html #cxPage .sec-ask .sec-plus svg,html #cxPage .sec-ask .sec-mic svg{width:21p
 html #cxPage .sec-ask .sec-plus svg{width:19px;height:19px}
 /* (15 déc., Angel) dictée : le micro devient un carré plein, le champ laisse la place à un spectre qui défile */
 html #cxPage .sec-ask .sec-mic .mic-s{display:none}
-html #cxPage .sec-ask .sec-mic.on{background:var(--ink)!important;color:var(--bg)!important}
+html #cxPage .sec-ask .sec-mic.on{background:none!important;color:var(--ink)!important}
 html #cxPage .sec-ask .sec-mic.on .mic-i{display:none}
-html #cxPage .sec-ask .sec-mic.on .mic-s{display:block;width:22px;height:22px}
-html #cxPage .sec-ask.rec input[type=text],html #cxPage .sec-ask.rec .sec-plus,html #cxPage .sec-ask.rec .sec-go{display:none!important}
+html #cxPage .sec-ask .sec-mic.on .mic-s{display:block;width:24px;height:24px}
+html #cxPage .sec-ask.rec input[type=text],html #cxPage .sec-ask.rec .sec-plus{display:none!important}
 html #cxPage .sec-ask .cx-wave{flex:1;min-width:0;color:var(--ink);height:38px;margin:0 6px 0 14px;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}
 html #cxPage .sec-ask .cx-wave[hidden]{display:none}
 html #cxPage .sec-ask .cx-wave canvas{display:block;width:100%;height:100%}
@@ -5707,7 +5707,7 @@ html #cxPage .cx-full .cx-mid{display:contents}
 html #cxPage .cx-full .cx-hero{align-self:center;margin:auto auto 22px;width:min(50vw,210px)}
 html #cxPage .cx-full .cx-ht{align-self:stretch;text-align:left;font:650 16px/1.25 var(--f-body);letter-spacing:-.01em;color:var(--muted);margin:0 0 10px 4px}
 html #cxPage .cx-mini.cx-full .cx-qs{display:flex;flex-direction:column;align-items:stretch;gap:8px;overflow:visible;margin:0;padding:0}
-html #cxPage .cx-mini.cx-full .cx-q{width:100%;justify-content:flex-start;text-align:left;border-radius:16px;padding:13px 15px;gap:10px}
+html #cxPage .cx-mini.cx-full .cx-q{width:auto;max-width:100%;align-self:flex-start;justify-content:flex-start;text-align:left;border-radius:16px;padding:13px 15px;gap:10px}
 html #cxPage .cx-mini.cx-full .cx-q span{white-space:normal;font-size:15px}
 </style>
 
@@ -5798,7 +5798,7 @@ html #cxPage .cx-mini.cx-full .cx-q span{white-space:normal;font-size:15px}
         <button type="button" class="sec-plus" id="secPlus" aria-label="Ajouter une photo ou un fichier" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         <input type="text" id="secQ" maxlength="200" enterkeyhint="send" placeholder="Demande à Cocoony…" aria-label="Écrire à Cocoony">
         <div class="cx-wave" id="cxWave" hidden aria-hidden="true"><canvas></canvas></div>
-        <button type="button" class="sec-mic" id="secMic" aria-label="Dicter à Cocoony" aria-pressed="false"><svg class="mic-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><svg class="mic-s" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.8" fill="currentColor"/></svg></button>
+        <button type="button" class="sec-mic" id="secMic" aria-label="Dicter à Cocoony" aria-pressed="false"><svg class="mic-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><svg class="mic-s" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="3.2" fill="currentColor"/></svg></button>
         <button type="submit" class="sec-go" aria-label="Demander"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
       <div class="sec-chips" id="secChips"></div>
@@ -10975,16 +10975,18 @@ function cxWaveStart(){ cxWaveStop(); const box=$("cxWave"), cv=box.querySelecto
  }
     requestAnimationFrame(frame); };
   requestAnimationFrame(frame); }
+/* pendant la dictée, la flèche arrête et envoie ce qui a été dit à Cocoony */
+document.querySelector("#secAsk .sec-go").addEventListener("click",e=>{ if(!CX_REC) return; e.preventDefault(); e.stopImmediatePropagation(); CX_REC._send=true; cxMicStop(); },true);
 function cxWaveStop(){ const W=CX_W; CX_W=null; if(W){ W.run=false; try{ W.st&&W.st.getTracks().forEach(t=>t.stop()); }catch(_){} try{ W.ctx&&W.ctx.close(); }catch(_){} }
   const f=$("secAsk"), box=$("cxWave"); if(f) f.classList.remove("rec"); if(box) box.hidden=true; }
-$("secMic").addEventListener("click",e=>{ e.preventDefault(); const b=e.currentTarget, q=$("secQ"); if(CX_REC){ cxMicStop(); return; }
+$("secMic").addEventListener("click",e=>{ e.preventDefault(); const b=e.currentTarget, q=$("secQ"); if(CX_REC){ CX_REC._send=false; cxMicStop(); return; }
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){ q.focus(); toast("Touche le micro de ton clavier pour dicter."); return; }
-  haptic(8); const r=new SR(); CX_REC=r; r.lang="fr-FR"; r.interimResults=true; r.continuous=true; let fin="";
+  haptic(8); const r=new SR(); CX_REC=r; r._send=false; r.lang="fr-FR"; r.interimResults=true; r.continuous=true; let fin="";
   b.classList.add("on"); b.setAttribute("aria-pressed","true"); b.setAttribute("aria-label","Arrêter et envoyer"); q.value=""; cxWaveStart();
   r.onresult=ev=>{ let t=""; for(const x of ev.results) t+=x[0].transcript; q.value=t; if(CX_W) CX_W.heard=performance.now(); if(ev.results[ev.results.length-1].isFinal) fin=t; };
   r.onerror=ev=>{ if(ev.error==="not-allowed"||ev.error==="service-not-allowed") toast("Autorise le micro pour parler à Cocoony."); else if(ev.error!=="no-speech"&&ev.error!=="aborted") toast("Je n'ai pas bien entendu."); };
-  r.onend=()=>{ CX_REC=null; cxWaveStop(); b.classList.remove("on"); b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label","Dicter à Cocoony"); const v=(fin||q.value).trim(); if(v){ q.value=""; haptic(6); hubAsk(v); } };
+  r.onend=()=>{ CX_REC=null; cxWaveStop(); b.classList.remove("on"); b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label","Dicter à Cocoony"); const v=(fin||q.value).trim(); if(v&&r._send){ q.value=""; haptic(6); hubAsk(v); } else q.value=v; };
   try{ r.start(); }catch(_){ CX_REC=null; cxWaveStop(); b.classList.remove("on"); q.focus(); toast("Touche le micro de ton clavier pour dicter."); } });
 /* (13 nov., Angel) fenêtre de discussion avec Cocoony, comme Cocoon Plus mais discrète : la vraie conversation (.secretary.sec-chat)
    est déplacée dans la feuille #cxPage, puis rangée dans #cxView à la fermeture */
