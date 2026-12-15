@@ -5921,6 +5921,14 @@ html[data-theme="light"] .pz-j{color:var(--yd)}html[data-theme="light"] .pz-j.ho
 .pz-t small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .pz-dot{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;background:#FF3B30}.pz-dot.o{background:#FF9F0A}
 .pz-rec .dg-grid{margin:0}
+
+/* (15 déc., Angel) Calendrier : jour choisi = rond jaune plein + chiffre blanc ; place sous le chiffre pour les traits, comme le Calendrier d'Apple */
+.agz-c{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start!important;height:62px!important;padding-top:4px!important;gap:6px;background:none!important}
+.agz-c .agz-dn2{width:34px;height:34px;border-radius:50%}
+.agz-c.on .agz-dn2{background:var(--y)}
+.agz-c.on .agz-dn2 b,html[data-theme="light"] .agz-c.on .agz-dn2 b{color:#fff!important;font-weight:750}
+.agz-tr{position:static!important;flex-direction:column!important;align-items:center;gap:3px!important}
+.agz-tr i{width:22px!important;height:3px!important}
 </style>
 
 <div class="boot" id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-c"><div class="bt-logo-w"><i></i><i></i><img class="bt-logo" id="bootLogo" alt="" width="132" height="132"></div><div class="bt-name" id="bootName">Cocoon</div><div class="bt-dots"><i></i><i></i><i></i></div><script>try{if(localStorage.getItem("cocoon.bootSeen"))document.getElementById("boot").classList.add("quick")}catch(e){}</script></div></div>
