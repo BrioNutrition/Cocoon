@@ -13718,8 +13718,7 @@ function renderCHome(){ const H=$("cHome"); if(!H) return; if(!meId()){ clStash(
   if(S.clF&&!act.some(l=>clFOk(l,S.clF))) S.clF="";
   const L=act.filter(l=>clFOk(l,S.clF));
   const fb=act.length>1?el("button",{type:"button",class:"clz-f"+(S.clF?" on":""),id:"clFilt","aria-haspopup":"menu","aria-expanded":"false","aria-label":"Filtrer les listes : "+clFLab(S.clF),onclick:e=>{ haptic(5); clFMenu(e.currentTarget,act); }},el("i",{"aria-hidden":"true"}),el("span",{text:clFLab(S.clF)})):null;
-  const g=el("div",{class:"clz-g"},!act.length?el("p",{class:"clz-none",text:"Aucune liste en cours."}):null,...L.map(clTile),
-    S.readOnly?null:el("button",{type:"button",class:"clz-t clz-new",id:"clNewT",onclick:()=>{ haptic(5); if(needMe()) openCListPick(); }},el("span",{class:"clz-pl","aria-hidden":"true",text:"＋"}),el("b",{text:"Nouvelle liste"})));
+  const g=el("div",{class:"clz-g"},!act.length?el("p",{class:"clz-none",text:"Aucune liste en cours."}):null,...L.map(clTile));
   H.append(el("div",{class:"clz-b clz-ls"},el("div",{class:"clz-h"},el("span",{class:"clz-ti",text:"Mes listes"}),fb),g));
   const hb=S.readOnly?[]:habList();
   if(hb.length) H.append(el("div",{class:"clz-b clz-hb"},el("div",{class:"clz-h"},el("span",{class:"clz-ti",text:"Souvent achetés"})),
