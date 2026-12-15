@@ -5820,7 +5820,8 @@ html[data-theme="light"] .rz .rz-ti:before{background:var(--yd)}
 .rz .rz-list>*+*{border-top:1px solid var(--line)}
 .rz .rz-r{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;padding:9px 2px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rz .rz-me{width:42px;height:42px;border-radius:13px;background:var(--tl);display:grid;place-items:center;font-size:23px;flex:none}
-.rz .rz-r.e .rz-me{background:none;border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent);color:var(--muted);font-size:18px;box-sizing:border-box}
+.rz .rz-r.e .rz-me{background:none;border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent);color:var(--muted);box-sizing:border-box;position:relative}
+.rz .rz-pl svg{position:absolute;inset:0;margin:auto;display:block}
 .rz .rz-mt{flex:1;min-width:0}.rz .rz-mt small{display:block;font:650 11.5px var(--f-body);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .rz .rz-mt b{display:block;font:650 16px var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rz .rz-r.e .rz-mt b{color:var(--muted);font-weight:550}.rz .rz-r.past{opacity:.55}
@@ -14342,6 +14343,7 @@ function openRepas(ds,sl,pre){ if(!needMe()) return; const sn=(RSLOTS.find(r=>r[
   const U=upSheet("repasPage",sn); U.sheet.classList.add("ev-sheet","ap-sheet","r-sheet"); const inn=el("div",{class:"pp-in ap-in r-in"}); U.sheet.append(inn);
   const f=repasEditor(ds,sl,sn,m,U.close); inn.append(f); const pi=f.querySelector("#rPlat"); if(pre&&pi&&!m){ pi.value=pre; pi.dispatchEvent(new Event("input")); }
   if(!m&&!pre) setTimeout(()=>{ try{ pi.focus({preventScroll:true}); }catch(_){} },360); }
+const rzPlus=()=>{ const i=el("span",{class:"rz-me rz-pl","aria-hidden":"true"}); i.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'; return i; };
 function renderRepas(){
   /* (15 déc., choix A d'Angel) Repas en bulles : semaine en anneaux, « Ce soir » à la une, la journée, les réserves, les heures habituelles */
   const box=$("rBody"); if(!box) return; box.innerHTML=""; box.classList.add("rz"); const me=meId(), shown=repasSlots();
@@ -14375,10 +14377,9 @@ function renderRepas(){
     const n=slots.filter(([sl])=>repasOf(sel,sl)).length, card=el("div",{class:"rz-list"});
     for(const [sl,sn] of slots){ const m=repasOf(sel,sl), pp=slPast(sl);
       const c=el("button",{type:"button",class:"rz-r r-"+sl+(m?"":" e")+(now?" now":"")+(pp?" past":""),"aria-label":sn+" : "+(m?m.plat:"ajouter un plat"),onclick:()=>openRepas(sel,sl)},
-        el("span",{class:"rz-me","aria-hidden":"true",text:m?platEmoji(m.plat,sl):"+"}),
+        m?el("span",{class:"rz-me","aria-hidden":"true",text:platEmoji(m.plat,sl)}):rzPlus(),
         el("span",{class:"rz-mt"},el("small",{text:sn+" · "+heureTxt(repasH(sl,m))}),el("b",{text:m?m.plat:pp?"Rien de noté":"Rien de prévu"})));
       if(m){ if(m.cuisine&&nm(m.cuisine)) c.append(el("span",{class:"rz-av",title:"Cuisine : "+nm(m.cuisine)},avatar(m.cuisine,24))); c.append(el("i",{class:"rz-chev","aria-hidden":"true"})); }
-      else if(!pp) c.append(el("span",{class:"rz-ch",text:"Choisir"}));
       card.append(c); }
     box.append(bub("rz-day",ti,"f",el("small",{class:"rz-n",text:n+" sur "+slots.length}),card)); }
   /* 4. les réserves */
