@@ -5895,6 +5895,32 @@ html[data-theme="light"] .agz-tm{color:var(--yd)}
 .agz-seg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 html[data-theme="light"] .agz-chip:not([aria-pressed="true"]),html[data-theme="light"] .agz-b{background:#fff}
 html[data-theme="light"] .agz-seg button[aria-pressed="true"]{background:#fff;box-shadow:none}
+
+/* (15 déc., choix A d'Angel) Papiers en bulles : À renouveler (anneaux), Classeurs, Ajoutés récemment */
+.pz-b{--tr:color-mix(in srgb,var(--ink) 11%,transparent);--tl:color-mix(in srgb,var(--surface) 88%,var(--ink))}
+html[data-theme="light"] .pz-b{--tr:#E6E5EA;--tl:#F3F2EF}
+.view[data-view="documents"] .pap-search{border-radius:99px;box-shadow:none;background:var(--surface)}
+.pap-frise>.pz-b{margin:0 0 4px}
+.pz-rows{display:flex;flex-direction:column}
+.pz-r{position:relative;display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 2px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pz-r+.pz-r:before{content:"";position:absolute;left:56px;right:0;top:0;height:1px;background:var(--line);opacity:.6}
+.pz-b .wgd-rg{position:relative;flex:none}.pz-b .wgd-rg svg{display:block}.pz-b .wgd-ri{position:absolute;inset:0;display:grid;place-items:center}
+.pz-re{font-size:18px;line-height:1}
+.pz-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pz-tx b{font:600 16px/1.25 var(--f-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pz-tx small{font-size:13.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pz-j{flex:none;letter-spacing:0;font:650 14.5px/1 var(--f-body);color:var(--y);font-variant-numeric:tabular-nums}.pz-j.hot{color:#FF6B6B}
+html[data-theme="light"] .pz-j{color:var(--yd)}html[data-theme="light"] .pz-j.hot{color:#E5484D}
+.pz-more,.pz-all{border:0;background:none;color:var(--muted);font:600 13.5px var(--f-body);cursor:pointer;padding:6px 2px}
+.pz-more{display:block;margin:2px auto 0}
+.pz-all{margin-left:auto}
+.pz-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pz-t{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:18px;background:var(--tl);color:var(--ink);font:inherit;cursor:pointer;padding:8px;-webkit-tap-highlight-color:transparent;min-width:0}
+.pz-te{font-size:30px;line-height:1;margin-bottom:4px}
+.pz-t b{font:600 13.5px/1.2 var(--f-body);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pz-t small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pz-dot{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;background:#FF3B30}.pz-dot.o{background:#FF9F0A}
+.pz-rec .dg-grid{margin:0}
 </style>
 
 <div class="boot" id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-c"><div class="bt-logo-w"><i></i><i></i><img class="bt-logo" id="bootLogo" alt="" width="132" height="132"></div><div class="bt-name" id="bootName">Cocoon</div><div class="bt-dots"><i></i><i></i><i></i></div><script>try{if(localStorage.getItem("cocoon.bootSeen"))document.getElementById("boot").classList.add("quick")}catch(e){}</script></div></div>
@@ -7564,15 +7590,7 @@ function renderDocs(){
   const pool=S.docs.filter(d=>!S.docWho||(d.pour||"foyer")===S.docWho);
   // résumé
   const due=pool.filter(d=>d.expire&&daysTo(d.expire)<=90), late=due.filter(d=>daysTo(d.expire)<0).length;
-  H.hidden=!S.docs.length;
-  if(due.length){ const L=due.slice().sort((x,y)=>x.expire<y.expire?-1:1), d=L[0], c=catOf(d.cat||"documents"), n=daysTo(d.expire), o=d.pour||"foyer";
-    const col=n<=30?"#FF9C80":"#FFC94A", nom=d.titre+(o!=="foyer"&&o!==me&&membre(o).nom?" "+de(membre(o).nom):"");
-    H.className="dz-hero"; H.style.setProperty("--c",col);
-    H.append(el("div",{class:"dz-cap",text:"⚠️ "+(late?late+" expiré"+(late>1?"s":"")+" · ":"")+due.length+" papier"+(due.length>1?"s":"")+" à renouveler"}),
-      el("div",{class:"dz-hr"},el("span",{class:"dz-e big",style:"--c:"+(c.c||"#A9B4C2"),text:docEmo(c.id)}),el("span",{class:"dz-tx"},el("b",{text:nom}),el("small",{text:n<0?"Expiré depuis "+(-n)+" jour"+(-n>1?"s":"")+" · "+fmtDue(d.expire):n===0?"Expire aujourd'hui":"Expire dans "+n+" jour"+(n>1?"s":"")+" · "+fmtDue(d.expire)}))),
-      el("div",{class:"dz-acts"},S.readOnly||!me?null:el("button",{type:"button",class:"dz-b y",id:"docRenew",onclick:()=>docRenew(d)},"🔁 C'est renouvelé"),el("button",{type:"button",class:"dz-b",onclick:()=>{ if(d.assetId) openViewer(d); else goDoc(d); }},"Voir")));
-    if(L.length>1) H.append(el("div",{class:"dz-next"},"Ensuite : ",...L.slice(1,3).flatMap((x,i)=>{ const k=daysTo(x.expire); return [i?" · ":"",el("b",{text:x.titre})," ("+(k<0?"expiré":k+" j")+")"]; }))); }
-  else H.hidden=true;
+  H.hidden=true;
   if(!S.docs.length){ G0.append(el("div",{class:"empty"},el("strong",{text:"Aucun papier rangé"}),"Bail, carte grise, assurances, carte d'identité : range-les ici avec leur date d'expiration, Cocoon te prévient avant.")); return; }
   const showWho=owners.length>1&&!S.docWho;
   const sortDocs=ds=>ds.slice().sort((a,b)=>{ const ea=a.expire||"9999", eb=b.expire||"9999"; return ea<eb?-1:ea>eb?1:(b.ajouteLe||0)-(a.ajouteLe||0); });
@@ -7606,14 +7624,32 @@ function renderDocs(){
   if(!pool.length){ G0.append(el("div",{class:"bd-none",text:"Aucun papier pour "+(S.docWho===me?"toi":ownerName(S.docWho))+" pour l'instant."})); return; }
   const urg=ds=>{ const e=ds.filter(d=>d.expire).map(d=>daysTo(d.expire)); return e.length?Math.min(...e):9999; };
   const order=Object.keys(groups).sort((a,b)=>{ const ua=urg(groups[a])<=90?urg(groups[a]):9999, ub=urg(groups[b])<=90?urg(groups[b]):9999; return ua-ub||groups[b].length-groups[a].length; });
-  const grid=el("div",{class:"dz-g3"});
-  const tile=(e,col,nom,sub,badge,cls,fn,lab)=>grid.append(el("button",{type:"button",class:"dz-t",style:"--c:"+col,"aria-label":lab||nom+", "+sub,onclick:fn},el("span",{class:"dz-te","aria-hidden":"true",text:e}),el("span",{class:"dz-tn",text:nom}),el("span",{class:"dz-tk",text:sub}),badge?el("span",{class:"dz-st "+(cls||""),text:badge}):null));
+  /* (15 déc., choix A d'Angel) Papiers en bulles : À renouveler (anneaux), Classeurs (tuiles), Ajoutés récemment */
+  { const L=due.slice().sort((x,y)=>x.expire<y.expire?-1:1);
+    if(L.length){ const B=el("div",{class:"agz-b pz-b pz-due"}), all=S.pzDueAll;
+      B.append(el("div",{class:"agz-h"},agIcon('<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.2 1.6M9.5 3h5M12 3v2.5"/>'),el("b",{class:"agz-ti",text:"À renouveler"}),el("span",{class:"agz-n",text:String(L.length)})));
+      const rows=el("div",{class:"pz-rows"});
+      for(const d of (all?L:L.slice(0,4))){ const c=catOf(d.cat||"documents"), n=daysTo(d.expire), o=d.pour||"foyer", hot=n<=30;
+        const who=o==="foyer"?"Foyer":o===me?"Moi":(membre(o).nom||"");
+        const g=hot?["#FF6B6B","#FF9C80"]:n<=60?["#FFC94A","#FF9C80"]:["#5B9BFF","#8B7CFF"];
+        const rg=wgdRing(n<0?0:Math.max(.06,Math.min(1,n/90)),42,4,[el("span",{class:"pz-re",text:docEmo(c.id)})]); rg.style.cssText+=";--sc:"+g[0]+";--sc2:"+g[1];
+        rows.append(el("button",{type:"button",class:"pz-r","data-key":"documents:"+d.id,"aria-label":d.titre+", "+(n<0?"expiré":"expire dans "+n+" jours"),onclick:()=>docMenu(d)},rg,
+          el("span",{class:"pz-tx"},el("b",{text:d.titre}),el("small",{text:[who,n<0?"expiré le "+fmtDue(d.expire):"le "+fmtDue(d.expire)].filter(Boolean).join(" · ")})),
+          el("span",{class:"pz-j"+(hot?" hot":""),text:n<0?"Expiré":n===0?"Aujourd'hui":"J-"+n}))); }
+      B.append(rows);
+      if(L.length>4) B.append(el("button",{type:"button",class:"pz-more",text:all?"Voir moins":"Voir les "+L.length+" ›",onclick:()=>{ S.pzDueAll=!all; renderDocs(); }}));
+      G0.append(B); } }
+  const B2=el("div",{class:"agz-b pz-b pz-cls"}), grid=el("div",{class:"pz-g3"});
+  B2.append(el("div",{class:"agz-h"},agIcon('<path d="M3 7.5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),el("b",{class:"agz-ti",text:"Classeurs"}),
+    order.length>1?el("button",{type:"button",class:"pz-all",text:"Tout voir ›",onclick:()=>{ S.docCat="__all"; renderDocs(); topNow(); }}):null));
+  const tile=(e,col,nom,sub,dot,fn,lab)=>grid.append(el("button",{type:"button",class:"pz-t",style:"--c:"+col,"aria-label":lab||nom+", "+sub,onclick:fn},dot?el("i",{class:"pz-dot "+dot,"aria-hidden":"true"}):null,el("span",{class:"pz-te","aria-hidden":"true",text:e}),el("b",{text:nom}),el("small",{text:sub})));
   for(const cid of order){ const c=catOf(cid), ds=groups[cid], lt=ds.filter(d=>d.expire&&daysTo(d.expire)<0).length, u=urg(ds);
-    tile(docEmo(cid),c.c||"#A9B4C2",c.nom,ds.length+" papier"+(ds.length>1?"s":""),lt?lt+" expiré"+(lt>1?"s":""):u<=90?(u<=60?u+" j":Math.round(u/30)+" mois"):null,lt||u<=30?"r":"o",()=>{ S.docCat=cid; renderDocs(); topNow(); }); }
+    tile(docEmo(cid),c.c||"#A9B4C2",c.nom,String(ds.length),lt||u<=30?"r":u<=90?"o":null,()=>{ S.docCat=cid; renderDocs(); topNow(); },c.nom+", "+ds.length+" papier"+(ds.length>1?"s":"")+(lt?", "+lt+" expiré"+(lt>1?"s":""):"")); }
   if(gars.length){ const on=gars.filter(g=>daysTo(g.fin)>=0), soon=on.filter(g=>daysTo(g.fin)<=60).length;
-    tile("✅","#A8D672","Garanties",on.length+" en cours",soon?soon+" bientôt":null,"o",()=>{ S.docCat="__gar"; renderDocs(); topNow(); }); }
-  if(order.length>1) tile("🗂️","#B9A8F0","Tout voir",pool.length+" papiers",null,null,()=>{ S.docCat="__all"; renderDocs(); topNow(); });
-  G0.append(grid);
+    tile("🛡️","#A8D672","Garanties",String(on.length),soon?"o":null,()=>{ S.docCat="__gar"; renderDocs(); topNow(); },"Garanties, "+on.length+" en cours"); }
+  B2.append(grid); G0.append(B2);
+  { const rec=pool.slice().sort((a,b)=>(b.ajouteLe||0)-(a.ajouteLe||0)).slice(0,3);
+    if(rec.length) G0.append(el("div",{class:"agz-b pz-b pz-rec"},el("div",{class:"agz-h"},agIcon('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),el("b",{class:"agz-ti",text:"Ajoutés récemment"})),docGrid(rec,showWho))); }
 }
 function renderFeed(box){
   const f=box||document.querySelector("#npanel .np-feed"); if(!f) return; f.innerHTML="";
