@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="15/12 17:20";</script>
+<script>window.COCOON_BUILD="15/12 17:31";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -5845,6 +5845,22 @@ html[data-theme="light"] .tk3 .tkz-ti:before{background:var(--yd)}
 .tk3 .tkz-x{width:32px;height:32px;border:0;border-radius:50%;background:var(--tl);color:var(--muted);font:500 20px/1 var(--f-body);cursor:pointer}
 .tk3 .tkz-sub{margin:12px 2px 2px;font:600 12px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .tk3 .tkz-sub.r{color:#FF6B5E}
+
+/* (15 déc., Angel) tuiles des catégories : icône pleine façon iPhone au milieu de l'anneau ; feuille d'une catégorie ; coche bien centrée */
+.tk3 .tkz-tt{justify-content:flex-end}
+.tk3 .tkz-t .tkz-sf{display:grid;place-items:center;color:var(--c)}
+.tkz-sf svg{display:block}.tkz-sf .d{fill:none;stroke:var(--tl,var(--surface));stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tkz-sf .w{fill:var(--tl,var(--surface))}
+.tkc-in{padding-bottom:30px}
+.tkc-in .tkz-b{--tl:var(--surface)}
+.tkc-in .tkc-hero{display:flex;align-items:center;gap:16px;padding:16px}
+.tkc-in .tkc-hero .wgd-rg{position:relative;flex:none}.tkc-in .tkc-hero .wgd-rg svg{display:block}
+.tkc-in .tkc-hero .wgd-ri{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--c)}
+.tkc-in .tkc-hx b{display:block;font:750 22px/1.2 var(--f-body)}.tkc-in .tkc-hx small{font:500 14px var(--f-body);color:var(--muted)}
+.tkc-in .tkz-sub{margin:0 2px 4px}
+.tkc-in .tk3-card{background:none;border-radius:0}.tkc-in .tk3-card .tkl{padding:10px 2px}.tkc-in .tk3-card>*+*{border-top:1px solid var(--line)}
+.tkc-add{display:block;width:100%;margin:4px 0 0;border:0;border-radius:18px;padding:14px;background:none;color:var(--yd);font:650 15px var(--f-body);cursor:pointer}
+html[data-theme="dark"] .tkc-add{color:var(--y)}
+.tkl .tkl-ck{position:relative;box-sizing:border-box}.tkl .tkl-ck svg{position:absolute;left:50%;top:50%;width:13px;height:13px;margin:0;transform:translate(-50%,-50%)}
 </style>
 
 <div class="boot" id="boot" aria-hidden="true"><div class="bt-bg"></div><div class="bt-c"><div class="bt-logo-w"><i></i><i></i><img class="bt-logo" id="bootLogo" alt="" width="132" height="132"></div><div class="bt-name" id="bootName">Cocoon</div><div class="bt-dots"><i></i><i></i><i></i></div><script>try{if(localStorage.getItem("cocoon.bootSeen"))document.getElementById("boot").classList.add("quick")}catch(e){}</script></div></div>
@@ -6788,7 +6804,7 @@ function tkDurRow(o){ const g=tkDur({titre:o.titre||""});
 const TK_MO=[["m","☀️","Le matin"],["j","🌤️","Dans la journée"],["s","🌙","Le soir"]];
 const TK_RTN={matin:"Routine du matin",soir:"Routine du soir",jour:"Chaque jour",semaine:"Cette semaine",mois:"Ce mois-ci"};
 function tkRingSvg(done,tot,col,sz){ sz=sz||40; const r=sz/2-3, c=2*Math.PI*r, full=tot&&done>=tot, p=tot?Math.min(1,done/tot):0;
-  const bg='<circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="var(--tk-rbg)" stroke-width="3.5"'+(tot?'':' stroke-dasharray="3 4"')+'/>';
+  const bg='<circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="var(--tk-rbg)" stroke-width="3.5"/>'; /* (15 déc., Angel) contour gris plein, plus de pointillés */
   const fg=p?'<circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="'+(full?"#34C759":col)+'" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="'+(c*p).toFixed(1)+' '+c.toFixed(1)+'"/>':'';
   return '<svg viewBox="0 0 '+sz+' '+sz+'" aria-hidden="true">'+bg+fg+'</svg>'; }
 const tkDayIso=()=>S.tkDay&&S.tkDay>=iso(tkWeek0())&&S.tkDay<=iso(new Date(tkWeek0().getTime()+6*864e5))?S.tkDay:iso(today());
@@ -6860,20 +6876,13 @@ function renderTk3(pool,me){ const box=$("openList"); box.innerHTML=""; box.clas
     for(const t of P){ const k=tkCatOf(t)||"maison", open=tkShown(t)&&!t.fait, dn=t.fait&&(t.faitLe||0)>=w0t; if(!open&&!dn) continue;
       if(!by.has(k)) by.set(k,{k,open:[],done:0}); const o=by.get(k); if(open) o.open.push(t); else o.done++; }
     const L=[...by.values()].filter(o=>o.open.length||o.done).sort((a,b)=>b.open.length-a.open.length||((CAT[a.k]||{}).nom||"").localeCompare((CAT[b.k]||{}).nom||""));
-    if(S.tkCat&&!by.has(S.tkCat)) S.tkCat=null;
     if(L.length){ const g=el("div",{class:"tkz-g"});
       for(const o of L){ const c=CAT[o.k]||CAT.maison, n=o.open.length, tot=n+o.done, on=S.tkCat===o.k, f=o.open.slice().sort(sortOpen)[0];
-        g.append(el("button",{type:"button",class:"tkz-t"+(on?" on":"")+(!n?" fin":""),style:"--c:"+c.c+";--sc:"+c.c+";--sc2:"+ringG2(c.c),"data-cat":o.k,"data-key":f?tkKey(f):null,"aria-pressed":String(on),"aria-label":c.nom+" : "+(n?n+" à faire":"tout est fait"),onclick:()=>{ S.tkCat=on?null:o.k; haptic(5); renderFoyer(); }},
-          el("span",{class:"tkz-tt"},el("i",{class:"tkz-dot","aria-hidden":"true"}),el("small",{text:o.done+"/"+tot})),
-          wgdRing(tot?o.done/tot:0,54,6,[el("b",{text:n?String(n):"✓"})]),el("span",{class:"tkz-tn",text:c.nom}))); }
+        g.append(el("button",{type:"button",class:"tkz-t"+(on?" on":"")+(!n?" fin":""),style:"--c:"+c.c+";--sc:"+c.c+";--sc2:"+ringG2(c.c),"data-cat":o.k,"data-key":f?tkKey(f):null,"aria-label":c.nom+" : "+o.done+" sur "+tot+" faites cette semaine",onclick:()=>{ haptic(5); openTkCat(o.k); }},
+          el("span",{class:"tkz-tt"},el("small",{text:o.done+"/"+tot})),
+          wgdRing(tot?o.done/tot:0,56,6,[tkSf(o.k)]),el("span",{class:"tkz-tn",text:c.nom}))); }
       const b=el("div",{class:"tkz-b tkz-cat"},el("div",{class:"tkz-h"},el("span",{class:"tkz-ti tkz-ti-c",text:"Catégories"})),g);
-      if(S.tkCat){ const o=by.get(S.tkCat), c=CAT[S.tkCat]||CAT.maison, ts=o.open.slice().sort((a,b)=>(a.echeance||"9999")<(b.echeance||"9999")?-1:(a.echeance||"9999")>(b.echeance||"9999")?1:sortOpen(a,b));
-        const grp=t=>!t.echeance?"Sans date":t.echeance<t0?"En retard":t.echeance===t0?"Aujourd'hui":t.echeance<=wEnd?"Cette semaine":"Plus tard";
-        const cl=el("div",{class:"tkz-cl",style:"--c:"+c.c},el("div",{class:"tkz-clh"},el("b",{text:c.nom}),el("button",{type:"button",class:"tkz-x","aria-label":"Fermer",onclick:()=>{ S.tkCat=null; haptic(5); renderFoyer(); }},"×")));
-        let last=null, card=null;
-        for(const t of ts){ const gk=grp(t); if(gk!==last){ last=gk; cl.append(el("div",{class:"tkz-sub"+(gk==="En retard"?" r":""),text:gk})); card=el("div",{class:"tk3-card"}); cl.append(card); } card.append(tkLine(t,{plus:true})); }
-        if(!ts.length) cl.append(el("p",{class:"tkz-empty",text:"Tout est fait dans cette catégorie."}));
-        b.append(cl); }
+      if(S.tkCatDraw) S.tkCatDraw();
       box.append(b); } }
   if(!S.foyer.length&&!(S.perso||[]).length) box.append(el("div",{class:"empty tk-empty"},el("strong",{text:"Aucune tâche pour le foyer"}),"Touche le + en haut pour ajouter la première.")); }
 /* mode focus : la prochaine chose à faire aujourd'hui (selon la personne et la catégorie choisies) */
@@ -8399,7 +8408,7 @@ function okPop(x,y){
 /* Petite animation de validation sur la case de la tâche */
 /* validation d'une tâche (Angel, 28 oct.) : le rond devient vert, petite lueur verte derrière, 2-3 petits feux d'artifice de chaque côté, puis la ligne s'efface */
 const DN_B=[[-24,-10,"#FFC94A",0],[-31,8,"#3CC37A",.07],[-15,19,"#F28DB8",.13],[24,-12,"#F28DB8",.03],[31,6,"#FFC94A",.1],[17,19,"#3CC37A",.16]];
-function doneAnim(tasks){
+function doneAnim(tasks){ return Promise.resolve(); /* (15 déc., Angel) plus d'animation à la validation */
   const reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches; let any=false;
   for(const t of tasks){ const k=(t.prive?"ptaches:":"taches:")+t.id;
     document.querySelectorAll('[data-key="'+k+'"]').forEach(row=>{ any=true; const ck=row.querySelector(".check"); row.classList.remove("selected"); if(!ck) return; ck.classList.remove("sel"); ck.classList.add("dn-ok");
@@ -9187,6 +9196,40 @@ function wgdSemaine(wide,D){ const t0=iso(today()), ws=new Date(weekStart()), F=
 /* (14 déc., choix A d'Angel « Jauges ») un dessin par raccourci, un seul chiffre : anneaux, demi-jauge, assiettes */
 let WGD_N=0;
 function wgdChk(c){ const x=el("span",{class:c}); x.innerHTML=WGD_CHK; return x; }
+/* (15 déc., Angel) icônes pleines façon iPhone pour les catégories de tâches (.d = détail creusé à la couleur du fond) */
+const TK_SF={
+ factures:'<circle cx="12" cy="12" r="9.5"/><path class="d" d="M15 8.4a4.2 4.2 0 1 0 0 7.2M7.2 10.8h5.6M7.2 13.2h5.6"/>',
+ entretien:'<path d="M15.2 3.2a5 5 0 0 0-4.7 6.7l-6.6 6.6a2.2 2.2 0 0 0 3.1 3.1l6.6-6.6a5 5 0 0 0 6.7-4.7c0-.5 0-.9-.2-1.3l-2.8 2.8-3-.8-.8-3 2.8-2.8c-.4-.1-.8-.2-1.3-.2z"/>',
+ courses:'<path d="M6 6.5h14.4a1 1 0 0 1 1 1.3l-1.9 6.4a1.6 1.6 0 0 1-1.5 1.1H8.4z"/><path d="M2.6 4h2.6l2.9 12.6h10.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.3" cy="19.6" r="1.7"/><circle cx="17.2" cy="19.6" r="1.7"/>',
+ colis:'<path d="M12 2.6l8.6 4.3v10.2L12 21.4l-8.6-4.3V6.9z"/><path class="d" d="M3.8 7.1 12 11.2l8.2-4.1M12 11.2v10M7.8 4.9l8.3 4.2"/>',
+ animaux:'<ellipse cx="7.2" cy="8.4" rx="2.1" ry="2.7"/><ellipse cx="12" cy="6.2" rx="2.1" ry="2.7"/><ellipse cx="16.8" cy="8.4" rx="2.1" ry="2.7"/><ellipse cx="4.6" cy="13.2" rx="1.8" ry="2.3"/><ellipse cx="19.4" cy="13.2" rx="1.8" ry="2.3"/><path d="M12 11.8c-2.8 0-5.6 3.6-5.6 6.2 0 2.4 2.6 2.6 5.6 2.6s5.6-.2 5.6-2.6c0-2.6-2.8-6.2-5.6-6.2z"/>',
+ rdv:'<rect x="3" y="4.2" width="18" height="16.8" rx="4"/><path class="d" d="M3.5 9.4h17"/><path d="M8 2.6v3.6M16 2.6v3.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><g class="w"><circle cx="8" cy="13.4" r="1.3"/><circle cx="12" cy="13.4" r="1.3"/><circle cx="16" cy="13.4" r="1.3"/><circle cx="8" cy="17.2" r="1.3"/><circle cx="12" cy="17.2" r="1.3"/></g>',
+ maison:'<path d="M12 2.8 2.4 11a1 1 0 0 0 .7 1.8h1.5v6.9c0 .8.6 1.4 1.4 1.4h12c.8 0 1.4-.6 1.4-1.4v-6.9h1.5a1 1 0 0 0 .7-1.8z"/><rect class="w" x="9.8" y="14.4" width="4.4" height="7" rx="1.2"/>',
+ documents:'<path d="M6.4 2.5h7.4l5.6 5.6v11.6c0 1-.8 1.8-1.8 1.8H6.4c-1 0-1.8-.8-1.8-1.8V4.3c0-1 .8-1.8 1.8-1.8z"/><path class="d" d="M13.6 2.8v4.6c0 .6.4 1 1 1h4.6M8.4 13h7.2M8.4 16.6h5"/>',
+ voitures:'<path d="M5.6 6.6A2.6 2.6 0 0 1 8 5h8a2.6 2.6 0 0 1 2.4 1.6l1.6 4 .9.6c.7.5 1.1 1.2 1.1 2v3.6c0 .8-.6 1.4-1.4 1.4H3.4c-.8 0-1.4-.6-1.4-1.4v-3.6c0-.8.4-1.5 1.1-2l.9-.6z"/><rect x="3.6" y="16.4" width="4" height="4" rx="1.4"/><rect x="16.4" y="16.4" width="4" height="4" rx="1.4"/><path class="w" d="M7.4 10.4l1-2.7c.2-.5.6-.8 1.1-.8h5c.5 0 .9.3 1.1.8l1 2.7z"/><g class="w"><circle cx="6.4" cy="13.8" r="1.3"/><circle cx="17.6" cy="13.8" r="1.3"/></g>',
+ enfants:'<circle cx="6.2" cy="6.2" r="3"/><circle cx="17.8" cy="6.2" r="3"/><circle cx="12" cy="13" r="8.2"/><g class="w"><circle cx="9.2" cy="11.6" r="1.1"/><circle cx="14.8" cy="11.6" r="1.1"/><ellipse cx="12" cy="16" rx="3" ry="2.3"/></g><circle cx="12" cy="15.3" r=".95"/>',
+ menage:'<path d="M10 3.4c.4 3.8 2 5.4 5.8 5.8-3.8.4-5.4 2-5.8 5.8-.4-3.8-2-5.4-5.8-5.8 3.8-.4 5.4-2 5.8-5.8z"/><path d="M17.6 12.6c.3 2.4 1.3 3.4 3.6 3.6-2.3.3-3.3 1.3-3.6 3.6-.3-2.3-1.3-3.3-3.6-3.6 2.3-.2 3.3-1.2 3.6-3.6zM6.2 15.6c.2 1.7.9 2.4 2.6 2.6-1.7.2-2.4.9-2.6 2.6-.2-1.7-.9-2.4-2.6-2.6 1.7-.2 2.4-.9 2.6-2.6z"/>',
+ jardin:'<path d="M20.4 3.6C9.4 3 3.6 8.4 4.4 16.4c.1.9.8 1.6 1.7 1.7 8 .8 13.4-5 14.3-14.5z"/><path class="d" d="M3.2 20.8 15.6 8.4"/>',
+ sante:'<rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2"/><path class="w" d="M10.2 6.8h3.6v3.4h3.4v3.6h-3.4v3.4h-3.6v-3.4H6.8v-3.6h3.4z"/>',
+ ecole:'<path d="M9 3.6c0-.6.4-1 1-1h4c.6 0 1 .4 1 1v1.8h-1.8V4.4h-2.4v1H9z"/><path d="M7.4 5.4h9.2a3.6 3.6 0 0 1 3.6 3.6v10.2c0 1.2-1 2.2-2.2 2.2H6c-1.2 0-2.2-1-2.2-2.2V9a3.6 3.6 0 0 1 3.6-3.6z"/><path class="d" d="M7.4 12.4h9.2M7.4 12.4v3.2M16.6 12.4v3.2"/>',
+ loisirs:'<path d="M12 2.8l2.7 5.6 6.1.8-4.4 4.3 1.1 6.1L12 16.7l-5.5 2.9 1.1-6.1-4.4-4.3 6.1-.8z"/>',
+ travaux:'<path d="M3.4 8.4 9.2 2.6c.5-.5 1.3-.5 1.8 0l1 1-1.2 1.2 4.2 4.2-2.8 2.8-4.2-4.2-1.2 1.2-1.2-1.2-1 1z"/><path d="M12.4 11.8l2.8-2.8 6.2 6.2a2 2 0 0 1-2.8 2.8z"/>',
+ _:'<path d="M3 4.6C3 3.7 3.7 3 4.6 3h6.2c.5 0 .9.2 1.2.5l8.6 8.6c.7.7.7 1.7 0 2.4l-6.2 6.2c-.7.7-1.7.7-2.4 0L3.5 12c-.3-.3-.5-.7-.5-1.2z"/><circle class="w" cx="7.8" cy="7.8" r="1.8"/>'};
+function tkSf(k,sz){ const i=el("span",{class:"tkz-sf","aria-hidden":"true"}); i.innerHTML='<svg viewBox="0 0 24 24" width="'+(sz||26)+'" height="'+(sz||26)+'" fill="currentColor">'+(TK_SF[k]||TK_SF._)+'</svg>'; return i; }
+/* (15 déc., Angel) toucher une catégorie = une feuille avec ses tâches, rangées par date */
+function openTkCat(k){ const c=CAT[k]||CAT.maison, U=upSheet("tkCatPage",c.nom,()=>{ S.tkCatDraw=null; }); U.sheet.classList.add("ev-sheet","ap-sheet","tkc-sheet"); const inn=el("div",{class:"pp-in ap-in tk3 tkc-in",style:"--c:"+c.c+";--sc:"+c.c+";--sc2:"+ringG2(c.c)}); U.sheet.append(inn);
+  const draw=()=>{ if(!document.body.contains(inn)) return; const y=U.sheet.scrollTop; inn.innerHTML=""; const me=meId(), t0=iso(today()), w0=tkWeek0().getTime(), wEnd=iso(new Date(w0+6*864e5));
+    const H=apHead(c.nom,()=>U.close(),{}); H.ok.style.visibility="hidden"; H.ok.setAttribute("aria-hidden","true"); H.ok.tabIndex=-1; inn.append(H.hd);
+    const pool=S.foyer.concat(S.perso||[]).filter(t=>(tkCatOf(t)||"maison")===k&&(!S.whoF||t.pour===S.whoF||(t.prive&&S.whoF===me)));
+    const open=pool.filter(t=>tkShown(t)&&!t.fait), done=pool.filter(t=>t.fait&&(t.faitLe||0)>=w0).length, tot=open.length+done;
+    inn.append(el("div",{class:"tkz-b tkc-hero"},wgdRing(tot?done/tot:0,84,9,[tkSf(k,38)]),el("div",{class:"tkc-hx"},el("b",{text:open.length?open.length+" à faire":"Tout est fait"}),el("small",{text:done+" sur "+tot+" cette semaine"}))));
+    const grp=t=>!t.echeance?"Sans date":t.echeance<t0?"En retard":t.echeance===t0?"Aujourd'hui":t.echeance<=wEnd?"Cette semaine":"Plus tard";
+    const ts=open.slice().sort((a,b)=>(a.echeance||"9999")<(b.echeance||"9999")?-1:(a.echeance||"9999")>(b.echeance||"9999")?1:sortOpen(a,b));
+    let last=null, card=null;
+    for(const t of ts){ const g=grp(t); if(g!==last){ last=g; card=el("div",{class:"tk3-card"}); inn.append(el("div",{class:"tkz-b"},el("div",{class:"tkz-sub"+(g==="En retard"?" r":""),text:g}),card)); } card.append(tkLine(t,{plus:true,noDue:g==="Aujourd'hui"})); }
+    inn.append(el("button",{type:"button",class:"tkc-add",onclick:()=>{ U.close(); setTimeout(()=>openTaskSheet({cat:k}),320); }},"＋ Une tâche "+c.nom.toLowerCase()));
+    U.sheet.scrollTop=y; };
+  S.tkCatDraw=draw; draw(); }
 /* (15 déc., Angel) 2e couleur du dégradé d'un anneau, comme les widgets : la même teinte décalée (vert d'eau → bleu, rose → orange…) */
 function ringG2(c){ const m=/^#?([0-9a-f]{6})$/i.exec(c||""); if(!m) return "color-mix(in oklch,"+c+" 70%,#2A2470)";
   const n=parseInt(m[1],16), r=(n>>16)/255, g=(n>>8&255)/255, b=(n&255)/255, mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2, d=mx-mn;
