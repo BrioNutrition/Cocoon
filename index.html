@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="15/12 11:51";</script>
+<script>window.COCOON_BUILD="15/12 13:28";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -5644,6 +5644,41 @@ html[data-theme]:root body .view[data-view="budget"] #bEpW .bz-ti{--mi:url("data
 html[data-theme="light"] .ep-c{background:#F3F2EF}
 .ep-c .wgd-rg,.ep-sheet .wgd-rg{position:relative;flex:none}.ep-c .wgd-rg svg,.ep-sheet .wgd-rg svg{display:block}
 .ep-c .wgd-ri,.ep-sheet .wgd-ri{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+/* (15 déc., choix C d'Angel) Courses en tuiles : grandes bulles comme l'accueil et le Budget (icône jaune + titre), tuiles à anneau, filtre */
+#cHome .clz-b{--tr:color-mix(in srgb,var(--ink) 11%,transparent);--tl:color-mix(in srgb,var(--surface) 88%,var(--ink));background:var(--surface);border-radius:28px;padding:14px;margin:0 0 12px}
+html[data-theme="light"] #cHome .clz-b{--tr:#E6E5EA;--tl:#F3F2EF}
+#cHome .clz-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 12px;min-height:30px}
+#cHome .clz-ti{display:flex;align-items:center;font:600 15px/1.2 var(--f-body);color:var(--ink);letter-spacing:-.01em}
+#cHome .clz-ti:before{content:"";flex:none;width:21px;height:21px;margin-right:8px;background:var(--y);-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat}
+html[data-theme="light"] #cHome .clz-ti:before{background:var(--yd)}
+#cHome .clz-ls .clz-ti{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M3 4h2.5l2.2 10.5h10.6L20.5 8H7'/><circle cx='9.5' cy='19' r='1.4'/><circle cx='17' cy='19' r='1.4'/></svg>")}
+#cHome .clz-hb .clz-ti{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M13 3 5 13.5h6L10 21l8-10.5h-6z'/></svg>")}
+#cHome .clz-sv .clz-ti{--mi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M6.5 4h11v16l-5.5-4-5.5 4z'/></svg>")}
+#cHome .clz-f{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:62%;border:0;background:var(--tl);color:var(--ink);font:600 13.5px/1 var(--f-body);padding:8px 12px 8px 10px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#cHome .clz-f span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cHome .clz-f i{flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h16M7 12h10M10 17h4'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h16M7 12h10M10 17h4'/></svg>") center/contain no-repeat}
+#cHome .clz-f.on{background:var(--y);color:#1C1B2E}
+.clf-pop .clf-sec{margin:0;padding:8px 14px 4px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+#cHome .clz-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#cHome .clz-t{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:172px;padding:12px;border-radius:22px;background:var(--tl);color:var(--ink);border:0;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#cHome .clz-tt{display:flex;align-items:center;gap:6px;width:100%;min-width:0;margin-bottom:10px}
+#cHome .clz-tt small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cHome .clz-tt .clz-ic{flex:none;overflow:visible}
+#cHome .clz-dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
+#cHome .clz-t .wgd-rg{position:relative;flex:none}#cHome .clz-t .wgd-rg svg{display:block}
+#cHome .clz-t .wgd-ri{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#cHome .clz-t .wgd-ri b{font:700 20px/1 var(--f-body);font-variant-numeric:tabular-nums}
+#cHome .clz-t.fin .wgd-ri b{color:#34C759}
+#cHome .clz-n{margin-top:10px;max-width:100%;font:650 15px/1.2 var(--f-body);letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+#cHome .clz-s{max-width:100%;margin-top:2px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cHome .clz-new{align-items:center;justify-content:center;gap:4px;background:transparent;border:2px dashed var(--line);color:var(--muted)}
+#cHome .clz-pl{font-size:30px;line-height:1;color:var(--y)}html[data-theme="light"] #cHome .clz-pl{color:var(--yd)}
+#cHome .clz-new b{font:600 15px/1.2 var(--f-body)}
+#cHome .clz-none{grid-column:1/-1;margin:0 2px 2px;font-size:14px;color:var(--muted)}
+#cHome .clz-chs{display:flex;flex-wrap:wrap;gap:8px}
+#cHome .clz-ch{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--tl);color:var(--ink);font:550 14px/1.2 var(--f-body);padding:8px 12px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#cHome .clz-ch:disabled{opacity:.4}
+
 .ep-re{font-size:22px;line-height:1}.ep-re.big{font-size:42px}
 .ep-ct{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .ep-ct>b{font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -13709,23 +13744,58 @@ function clPanelFill(id){ if(!CL_PANEL) CL_PANEL=el("div",{class:"cl-panel"}); c
 /* à la fermeture (html.vt-close) : l'image de la liste ouverte se replie (rognée par le bloc qui rétrécit) puis la carte apparaît, l'inverse de l'ouverture */
 function clVT(fn,close){ const red=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(!document.startViewTransition||red||(S.tab!=="courses"&&S.tab!=="foyer")){ S.clClosing=null; fn(); return; }
-  if(!close) document.querySelectorAll(".cl-card[data-vt]").forEach(c=>{ if(c.style.viewTransitionName==="cl-x") c.style.viewTransitionName=c.dataset.vt; });
+  if(!close) document.querySelectorAll(".cl-card[data-vt],.clz-t[data-vt]").forEach(c=>{ if(c.style.viewTransitionName==="cl-x") c.style.viewTransitionName=c.dataset.vt; });
   const H=document.documentElement; H.classList.toggle("vt-close",!!close);
   try{ const t=document.startViewTransition(fn); t.ready.catch(()=>{}); t.finished.finally(()=>{ H.classList.remove("vt-close"); S.clClosing=null; }); }catch(_){ H.classList.remove("vt-close"); fn(); } }
 /* liste déroulée = un seul bloc (.cl-open : la carte + le contenu) : pas de traits entre les deux, et il glisse d'un seul tenant */
 let CL_GRID=null, CL_OPEN=null;
+/* (15 déc., choix C d'Angel) Courses en tuiles : bulle « Mes listes » (filtre à droite au lieu du nombre de listes), une tuile par liste
+   avec un anneau de sa couleur (articles à prendre), « Nouvelle liste » en pointillés ; puis « Souvent achetés » et « Listes enregistrées » */
+S.clF="";
+function clFOk(l,f){ if(!f) return true; const lim=iso(new Date(today().getTime()+6*864e5));
+  if(f==="sem") return !!l.date&&l.date<=lim; if(f==="tard") return !!l.date&&l.date>lim; if(f==="sans") return !l.date;
+  if(f==="moi") return !!l.qui&&l.qui===meId(); if(f.startsWith("m:")) return norm(l.lieu||"")===f.slice(2); return true; }
+function clFLab(f){ if(!f) return "Toutes"; if(f==="sem") return "Cette semaine"; if(f==="tard") return "Plus tard"; if(f==="sans") return "Sans date"; if(f==="moi") return "Où je vais";
+  if(f.startsWith("m:")) return (clAll().find(l=>norm(l.lieu||"")===f.slice(2))||{}).lieu||"Magasin"; return "Toutes"; }
+function clFMenu(btn,act){ const old=document.querySelector(".ev-pop"); if(old){ old._close(); if(old._btn===btn) return; }
+  const pop=el("div",{class:"ev-pop no-tip clf-pop",role:"menu","aria-label":"Filtrer les listes"}); pop._btn=btn; btn.setAttribute("aria-expanded","true");
+  const close=()=>{ if(pop._gone) return; pop._gone=true; btn.setAttribute("aria-expanded","false"); pop.classList.add("out"); document.removeEventListener("pointerdown",away,true); setTimeout(()=>pop.remove(),160); };
+  pop._close=close; const away=e=>{ if(!pop.contains(e.target)&&!btn.contains(e.target)) close(); };
+  const it=(f,t)=>{ if(f&&!act.some(l=>clFOk(l,f))) return; pop.append(popItem(S.clF===f?"✓":"",t,()=>{ close(); S.clF=f; haptic(5); renderCHome(); },S.clF===f?"on":"")); };
+  it("","Toutes les listes"); it("sem","Cette semaine"); it("tard","Plus tard"); it("sans","Sans date"); it("moi","Où je vais");
+  const mags=[...new Map(act.filter(l=>l.lieu).map(l=>[norm(l.lieu),l.lieu])).entries()].sort((a,b)=>a[1].localeCompare(b[1],"fr"));
+  if(mags.length) pop.append(el("p",{class:"clf-sec",text:"Magasin"}));
+  for(const [k,v] of mags) it("m:"+k,v);
+  const r=btn.getBoundingClientRect(); pop.style.position="fixed"; pop.style.zIndex="90"; pop.style.top=(r.bottom+8)+"px"; pop.style.right=Math.max(12,innerWidth-r.right)+"px"; pop.style.left="auto"; pop.style.transformOrigin="top right";
+  document.body.append(pop); requestAnimationFrame(()=>pop.classList.add("in")); setTimeout(()=>document.addEventListener("pointerdown",away,true),0); }
+function clTile(l){ const its=cItemsOf(l.id), n=its.length, todo=its.filter(i=>!i.fait).length, me=meId(), c=clCol(l);
+  const vt="clc-"+String(l.id).replace(/[^A-Za-z0-9_-]/g,"_"), tg=()=>{ haptic(5); openCList(l.id); };
+  const who=l.qui&&membre(l.qui)&&membre(l.qui).id?l.qui:null;
+  const sub=[l.lieu||"",who?(who===me?"Tu y vas":(membre(who).nom||"Quelqu'un")+" y va"):""].filter(Boolean).join(" · ")||(n?n+" article"+(n>1?"s":""):"Liste vide");
+  const rg=wgdRing(n?(n-todo)/n:0,64,7,[el("b",{text:!n?"0":!todo?"✓":String(todo)})]); rg.style.setProperty("--sc",c); rg.style.setProperty("--sc2",c);
+  return el("div",{class:"clz-t"+(n&&!todo?" fin":""),role:"button",tabindex:"0","data-vt":vt,style:"--c:"+c+";view-transition-name:"+(S.clClosing===l.id?"cl-x":vt),
+      "aria-label":(l.titre||"Liste")+", "+(l.date?clWhen(l.date):"sans date")+", "+(n?todo+" à prendre sur "+n:"liste vide"),
+      onclick:tg,onkeydown:e=>{ if(e.target===e.currentTarget&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); tg(); } }},
+    el("span",{class:"clz-tt"},el("i",{class:"clz-dot","aria-hidden":"true"}),el("small",{text:l.date?clWhen(l.date):"Sans date"}),l.prive?el("small",{class:"clz-ic",text:"🔒"}):null,l.recur?el("small",{class:"clz-ic",text:"🔁"}):null),
+    rg,el("b",{class:"clz-n",text:l.titre||"Liste de courses"}),el("small",{class:"clz-s",text:sub})); }
+async function clHabAdd(n,b){ if(!S.db||!needMe()) return; const id=await clPick("« "+n+" » dans quelle liste ?"); if(id===undefined) return; b.disabled=true;
+  try{ await addCourses([parseArticle(n)],Object.assign({pour:"tous"},clPickX(id))); haptic(8); toast("« "+esc(n)+" » ajouté à « "+esc((clGet(id||CL_DEF)||{}).titre||"Liste de courses")+" »."); }catch(e){ writeErr(e); b.disabled=false; } }
 function renderCHome(){ const H=$("cHome"); if(!H) return; if(!meId()){ clStash(); H.innerHTML=""; return; }
   const act=clActives();
   if(S.clOpenId&&!act.some(l=>l.id===S.clOpenId)&&clLOpen()) S.clLU.close();
-  const open=null;
-  const keep=false;
-  /* le bloc déroulé reste en place (le champ garde le clavier) : on remplace seulement ce qu'il y a autour */
   if(!clLOpen()&&!S.clLClosing) clStash(); H.innerHTML="";
-  if(!act.length){ H.append(el("p",{class:"cl-sec",text:"Mes listes"}),el("div",{class:"empty cl-empty"},el("strong",{text:"Aucune liste en cours"}),"Touche le + en haut à droite pour en créer une.")); }
-  else { const lim=iso(new Date(today().getTime()+6*864e5)), grp=[["Cette semaine",[]],["Plus tard",[]],["Sans date",[]]];
-    for(const l of act) grp[!l.date?2:l.date<=lim?0:1][1].push(l);
-    const used=grp.filter(g=>g[1].length);
-    for(const [t,L] of used){ H.append(el("p",{class:"cl-sec",text:used.length===1?"Mes listes":t}),el("div",{class:"cl-notes"},...L.map(clNoteRow))); } }
+  if(S.clF&&!act.some(l=>clFOk(l,S.clF))) S.clF="";
+  const L=act.filter(l=>clFOk(l,S.clF));
+  const fb=act.length>1?el("button",{type:"button",class:"clz-f"+(S.clF?" on":""),id:"clFilt","aria-haspopup":"menu","aria-expanded":"false","aria-label":"Filtrer les listes : "+clFLab(S.clF),onclick:e=>{ haptic(5); clFMenu(e.currentTarget,act); }},el("i",{"aria-hidden":"true"}),el("span",{text:clFLab(S.clF)})):null;
+  const g=el("div",{class:"clz-g"},!act.length?el("p",{class:"clz-none",text:"Aucune liste en cours."}):null,...L.map(clTile),
+    S.readOnly?null:el("button",{type:"button",class:"clz-t clz-new",id:"clNewT",onclick:()=>{ haptic(5); if(needMe()) openCListPick(); }},el("span",{class:"clz-pl","aria-hidden":"true",text:"＋"}),el("b",{text:"Nouvelle liste"})));
+  H.append(el("div",{class:"clz-b clz-ls"},el("div",{class:"clz-h"},el("span",{class:"clz-ti",text:"Mes listes"}),fb),g));
+  const hb=S.readOnly?[]:habList();
+  if(hb.length) H.append(el("div",{class:"clz-b clz-hb"},el("div",{class:"clz-h"},el("span",{class:"clz-ti",text:"Souvent achetés"})),
+    el("div",{class:"clz-chs"},...hb.map(n=>{ const b=el("button",{type:"button",class:"clz-ch","aria-label":"Ajouter "+n},foodEmo(n)?el("span",{"aria-hidden":"true",text:foodEmo(n)}):null,n); b.addEventListener("click",()=>clHabAdd(n,b)); return b; }))));
+  const M=S.readOnly?[]:clMods();
+  if(M.length) H.append(el("div",{class:"clz-b clz-sv"},el("div",{class:"clz-h"},el("span",{class:"clz-ti",text:"Listes enregistrées"})),
+    el("div",{class:"clz-chs"},...M.map(m=>el("button",{type:"button",class:"clz-ch","aria-label":"Recréer « "+(m.titre||"la liste")+" »",style:"--c:"+clCol(m),onclick:()=>{ haptic(5); clRecreer(m); }},el("i",{class:"clz-dot","aria-hidden":"true"}),m.titre||"Liste")))));
   const v=$("clVal"); if(v) v.disabled=!cItemsOf(S.cListe||CL_DEF).length; }
 /* créer / modifier une liste (feuille du bas comme « Nouveau rendez-vous ») */
 function openCListForm(l){ if(!needMe()) return; const me=meId(), edit=!!l;
@@ -13840,7 +13910,7 @@ async function clSave(l){ if(!l) return; const arts=cItemsOf(l.id).slice().sort(
 async function clRecreer(m){ try{ if(S.clSheet&&!S.clSheet._gone) S.clSheet.close(); const id=await clNew({titre:m.titre,couleur:m.couleur,lieu:m.lieu,prive:m.prive},m.articles||[],false);
   /* (15 nov., Angel) la liste recréée ne s'ouvre pas : elle se range à la suite des autres */
   if(S.tab!=="courses") setTab("courses"); renderCourses(); toast("« "+esc(m.titre||"Courses")+" » est prête.");
-  setTimeout(()=>{ const c=document.querySelector('.cl-card[data-vt="clc-'+id+'"]'); if(c) c.scrollIntoView({block:"nearest",behavior:"smooth"}); },380); }catch(e){ writeErr(e); } }
+  setTimeout(()=>{ const c=document.querySelector('[data-vt="clc-'+id+'"]'); if(c) c.scrollIntoView({block:"nearest",behavior:"smooth"}); },380); }catch(e){ writeErr(e); } }
 /* « + » : nouvelle liste, ou recréer une liste enregistrée */
 function openCListPick(){ const M=clMods(); if(!M.length){ openCListForm(null); return; }
   const U=clSheet(); clClear(U); const inn=el("div",{class:"pp-in ev-in cl-in"}); U.sheet.append(inn);
@@ -13890,7 +13960,7 @@ async function clDone(l,montant,quiet,payeur){ const me=meId(), its=cItemsOf(l.i
   const rec={titre:l.titre||"Liste de courses",couleur:clCol(l),lieu:l.lieu||null,qui:l.qui||null,prive:!!l.prive,date:l.date||null,fini:true,finiLe:now,montant:montant||null,articles:its.map(i=>({nom:i.nom,qte:i.qte||null,pris:!!i.fait}))};
   if(S.clSheet&&!S.clSheet._gone&&!quiet) S.clSheet.close(); haptic(12);
   if(!quiet&&clLOpen()) S.clLU.close();
-  const W=quiet?null:document.querySelector('.cl-card[data-vt="clc-'+String(l.id).replace(/[^A-Za-z0-9_-]/g,"_")+'"]'), red=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const W=quiet?null:document.querySelector('[data-vt="clc-'+String(l.id).replace(/[^A-Za-z0-9_-]/g,"_")+'"]'), red=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   const gone=fn=>{ if(!W||red){ S.clOpenId=null; S.cListe=null; fn(); return; } W.style.pointerEvents="none";
     W.animate([{opacity:1,transform:"none"},{opacity:0,transform:"scale(.96) translateY(6px)"}],{duration:200,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"});
     setTimeout(()=>clVT(()=>{ S.clOpenId=null; S.cListe=null; fn(); }),340); };
