@@ -5922,6 +5922,29 @@ html[data-theme="light"] .pz-j{color:var(--yd)}html[data-theme="light"] .pz-j.ho
 .pz-dot{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;background:#FF3B30}.pz-dot.o{background:#FF9F0A}
 .pz-rec .dg-grid{margin:0}
 
+/* (16 déc., Angel) Calendrier du téléphone : aperçu + interrupteurs */
+.cs-in{display:flex;flex-direction:column;align-items:stretch}
+.cs-ic{margin:4px auto 12px;width:62px;height:66px}
+.cs-ti{font:750 23px/1.15 var(--f-body)!important;letter-spacing:-.02em;text-align:center;margin:0 20px 16px!important}
+.cs-b{background:var(--surface);border-radius:24px;padding:6px 16px;margin-bottom:12px}
+html[data-theme="light"] .cs-b{background:#fff}
+.cs-ev{display:flex;align-items:center;gap:11px;padding:9px 0;position:relative}
+.cs-ev+.cs-ev{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.cs-ev>i{width:4px;align-self:stretch;border-radius:4px;flex:none}
+.cs-et{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.cs-et b{font:600 15px/1.25 var(--f-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cs-et small{font-size:12.5px;color:var(--muted)}
+.cs-tm{flex:none;color:var(--y);font:600 13.5px var(--f-body);font-variant-numeric:tabular-nums}
+html[data-theme="light"] .cs-tm{color:var(--yd)}
+.cs-al{display:inline-flex;align-items:center;gap:6px;background:var(--sunk);border-radius:99px;padding:5px 11px;font:600 12.5px var(--f-body);color:var(--ink);margin:4px 0 10px}
+.cs-none{color:var(--muted);font-size:14px;margin:10px 0 4px}
+.cs-sec{margin:4px 4px 6px!important}
+.cs-tg{padding:2px 14px}
+.cs-r{display:flex;align-items:center;gap:12px;padding:9px 0;position:relative}
+.cs-r+.cs-r:before{content:"";position:absolute;left:44px;right:0;top:0;height:1px;background:color-mix(in srgb,var(--line) 70%,transparent)}
+.cs-r>b{flex:1;font:500 16px var(--f-body)}
+.cs-si{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none}.cs-si svg{width:18px;height:18px;fill:#fff}
+.cs-foot{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.cs-cta{width:100%;border:0;border-radius:99px!important;background:var(--y)!important;color:#1C1B2E!important;padding:15px!important;font:700 16.5px var(--f-body)!important;box-shadow:none!important}
+.cs-later{border:0;background:none;color:var(--muted);font:600 15px var(--f-body);padding:12px;cursor:pointer}
 /* (16 déc., Angel) avatars à la couleur du thème, retour façon Apple dans les menus du profil */
 .av.av-th:not(:has(img)):not(.av-pet){color:#1C1B2E!important}
 .av.av-th.av-pet{background:color-mix(in srgb,var(--y) 28%,var(--surface))!important}
@@ -13748,16 +13771,35 @@ function evEdit(inn,V){ const ev=evById(V.id); if(!ev){ evGo({v:"list"}); return
 function agSheetSeen(){ try{ if(localStorage.getItem("cocoon.agSheet")) return true; }catch(_){} const p=S.prefs||{}; return !!(p.agSheetVu||p.calAbonne); }
 function maybeAgSheet(){ if(window.__noTour||S.tourOn||S.tourPending||S.cguOpen||!meId()||agSheetSeen()) return; if(document.querySelector(".prem-page:not([hidden])")) return;
   setTimeout(()=>{ if(S.tab==="agenda"&&!agSheetSeen()&&!S.tourOn) openCalSheet(); },420); }
+/* (16 déc., Angel) « Ton calendrier dans ton téléphone » : aperçu des prochains jours + ce qui apparaît, au choix (interrupteurs) */
+const CAL_T=[["ev","Événements","#5B9BFF",'<path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zM5 9v10h14V9z"/>',["r-"]],
+ ["pap","Papiers à renouveler","#FF6FA8",'<path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V8h4.5z"/>',["d-"]],
+ ["bin","Poubelles","#34C759",'<path d="M9 2h6l1 2h4v2H4V4h4zM5 8h14l-1 13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/>',["bin-"]],
+ ["anniv","Anniversaires","#FF9C80",'<path d="M12 2c1 1.5 1.5 2.5 0 4-1.5-1.5-1-2.5 0-4zM11 7h2v3h5a2 2 0 0 1 2 2v3c-1.5 0-2 1-4 1s-2.5-1-4-1-2 1-4 1-2.5-1-4-1v-3a2 2 0 0 1 2-2h5zM4 17c1.5 0 2 1 4 1s2.5-1 4-1 2 1 4 1 2.5-1 4-1v4H4z"/>',["bd-"]],
+ ["pm","Prélèvements","#8B7CFF",'<path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2H2zm0 4h20v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm3 5v2h6v-2z"/>',["ab-"]]];
+function calOff(){ const o=(S.prefs||{}).calOff; return Array.isArray(o)?o:[]; }
+function calTypeOf(e){ const u=(e&&e.uid)||""; return CAL_T.find(t=>t[4].some(p=>u.startsWith(p)))||null; }
+function calKeep(e){ const t=calTypeOf(e); return !t||!calOff().includes(t[0]); }
 function openCalSheet(){ try{ localStorage.setItem("cocoon.agSheet","1"); }catch(_){} if(!(S.prefs||{}).agSheetVu){ S.prefs=Object.assign({},S.prefs||{},{agSheetVu:true}); if(S.db&&S.uid) S.db.doc("data/users/"+S.uid+"/prefs").set(S.prefs).catch(()=>{}); }
-  const U=upSheet("calPage","Ton calendrier dans ton téléphone"), sheet=U.sheet, close=U.close; sheet.classList.add("ag-sheet");
-  const host=!!(window.cocoonHost&&cocoonHost.calUrl), d=new Date();
-  const ic=el("div",{class:"agc-ic","aria-hidden":"true"},el("div",{class:"agc-m",text:new Intl.DateTimeFormat("fr-FR",{month:"short"}).format(d).replace(".","")}),el("div",{class:"agc-d",text:String(d.getDate())}));
-  const hero=el("div",{class:"pp-hero"},ic,el("div",{},el("h2",{text:"Ton calendrier dans ton téléphone"}),el("p",{text:"Tout ce que le foyer prévoit apparaît dans le calendrier de ton téléphone, avec une alerte la veille."})));
-  const feats=el("div",{class:"pp-feats ag-feats"});
-  for(const [e,bg,t,x] of [["📅","#E4EEFF","Événements","dentiste, école, sorties"],["📄","#FFE3EC","Papiers","passeport, assurance à renouveler"],["🗑️","#E3F6EA","Poubelles","le soir où il faut les sortir"],["🎂","#FFF1C9","Anniversaires","plus jamais d'oubli"],["💶","#ECE7FF","Prélèvements","abonnements, crédits"],["🔔","#FFE9DC","Alerte la veille","pour ne rien rater"]]){ const i=el("i",{text:e}); i.style.background=bg; feats.append(el("div",{class:"pp-f"},i,el("span",{},el("b",{text:t}),el("small",{text:x})))); }
-  const cta=el("button",{type:"button",class:"btn pp-cta",text:"Ajouter à mon calendrier",onclick:()=>{ close(); setTimeout(()=>exportCal(),200); }});
-  const later=el("button",{type:"button",class:"btn ghost ag-later",text:"Plus tard",onclick:close});
-  sheet.append(el("div",{class:"pp-in"},hero,feats,el("div",{class:"pp-foot"},cta,later,el("small",{text:host?"Un seul appui : ton téléphone propose « S'abonner », et tout se met à jour tout seul.":"Tu pourras aussi le faire plus tard depuis le calendrier."}))));
+  const U=upSheet("calPage","Ton calendrier dans ton téléphone"), sheet=U.sheet, close=U.close; sheet.classList.add("ag-sheet","cs-sheet");
+  const d=new Date();
+  const ic=el("div",{class:"agc-ic cs-ic","aria-hidden":"true"},el("div",{class:"agc-m",text:new Intl.DateTimeFormat("fr-FR",{month:"short"}).format(d).replace(".","")}),el("div",{class:"agc-d",text:String(d.getDate())}));
+  const prev=el("div",{class:"cs-b cs-prev"});
+  const drawPrev=()=>{ prev.innerHTML=""; const t0=iso(today()), lim=iso(new Date(today().getTime()+7*864e5));
+    const L=calEvents().filter(e=>e.date>=t0&&e.date<=lim&&calTypeOf(e)).slice(0,4);
+    if(!L.length){ prev.append(el("p",{class:"cs-none",text:"Rien de prévu ces 7 prochains jours."})); }
+    for(const e of L){ const T=calTypeOf(e); let ti=e.titre||"", tm="Journée"; const m=ti.match(/^(\d{1,2}h\d{0,2}) · /); if(m){ const q=m[1].split("h"); tm=q[0].padStart(2,"0")+":"+(q[1]||"00").padEnd(2,"0"); ti=ti.slice(m[0].length); } else if(e.timed&&/^\d{6}$/.test(e.time||"")) tm=e.time.slice(0,2)+":"+e.time.slice(2,4);
+      const dd=daysTo(e.date), dl=dd===0?"Aujourd'hui":dd===1?"Demain":new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric"}).format(new Date(e.date+"T12:00:00"));
+      prev.append(el("div",{class:"cs-ev"},el("i",{style:"background:"+T[2]}),el("span",{class:"cs-et"},el("b",{text:ti}),el("small",{text:dl.charAt(0).toUpperCase()+dl.slice(1)})),el("span",{class:"cs-tm",text:tm}))); }
+    prev.append(el("span",{class:"cs-al"},"🔔 Alerte la veille")); };
+  drawPrev();
+  const tg=el("div",{class:"cs-b cs-tg"});
+  for(const [k,n,c,ico] of CAL_T){ const sq=el("span",{class:"cs-si",style:"background:"+c}); sq.innerHTML='<svg viewBox="0 0 24 24">'+ico+'</svg>';
+    tg.append(el("div",{class:"cs-r"},sq,el("b",{text:n}),apSw(!calOff().includes(k),v=>{ const off=calOff().filter(x=>x!==k); if(!v) off.push(k);
+      S.prefs=Object.assign({},S.prefs||{},{calOff:off}); if(S.db&&S.uid) S.db.doc("data/users/"+S.uid+"/prefs").set(S.prefs).catch(()=>{}); drawPrev(); try{ calSync(true); }catch(_){} },n,"csSw-"+k))); }
+  const cta=el("button",{type:"button",class:"btn pp-cta cs-cta",id:"csGo",text:"Ajouter à mon calendrier",onclick:()=>{ close(); setTimeout(()=>exportCal(),200); }});
+  const later=el("button",{type:"button",class:"cs-later",text:"Plus tard",onclick:close});
+  sheet.append(el("div",{class:"pp-in cs-in"},ic,el("h2",{class:"cs-ti",text:"Ton calendrier dans ton téléphone"}),prev,el("p",{class:"ap-sec cs-sec",text:"Ce qui apparaît"}),tg,el("div",{class:"cs-foot"},cta,later)));
   }
 function renderPremium(){
   const w=$("mPremium"); if(!w) return; w.innerHTML=""; if(!meId()){ w.hidden=true; return; } w.hidden=false;
@@ -14857,7 +14899,7 @@ function calEvents(){
   for(const m of membres()){ const nb=nextBirthday(m); if(nb) ev.push({uid:"bd-"+m.id,titre:"Anniversaire "+de(m.nom),date:nb.date,rrule:"FREQ=YEARLY",alarm:true}); }
   for(const b of (S.bins||[])){ const w=binWho(b); if(w.ids.length&&!w.tour&&!w.ids.includes(me)) continue; const nx=binNext(b); if(!nx) continue;
     ev.push({uid:"bin-"+b.id,titre:"Sortir la poubelle : "+b.nom+(w.tour?" (chacun son tour)":""),date:iso(nx.sortie),time:b.veille?"193000":"073000",timed:true,rrule:"FREQ=WEEKLY;INTERVAL="+(b.freq||1)+";BYDAY="+(b.jours||[]).map(j=>BY[b.veille?(j+6)%7:j]).join(","),alarm:true}); }
-  return ev.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  return ev.filter(calKeep).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
 }
 /* Version hébergée : abonnement au calendrier (webcal) qui se met à jour tout seul.
    Le foyer partage une liste d'événements communs (avec « pour qui ») + chacun sa liste perso. */
@@ -14877,7 +14919,8 @@ function calEventsAll(){
   for(const b of (S.bins||[])){ const w=binWho(b), nx=binNext(b); if(!nx) continue;
     const e={uid:"bin-"+b.id,titre:"Sortir la poubelle : "+b.nom+(w.tour?" (chacun son tour)":""),date:iso(nx.sortie),time:b.veille?"193000":"073000",timed:true,rrule:"FREQ=WEEKLY;INTERVAL="+(b.freq||1)+";BYDAY="+(b.jours||[]).map(j=>BY[b.veille?(j+6)%7:j]).join(","),alarm:true};
     if(w.ids.length&&!w.tour) e.pour=w.ids.slice(); if(w.tour&&w.ids[0]) e.tourDe=w.ids[0]; shared.push(e); }
-  return {shared,perso,moi:meId()};
+  /* ce que je ne veux pas voir : filtré ici pour le perso, par la fonction cocoon-agenda pour le partagé (« __opts ») */
+  const off=calOff(); return {shared,perso:perso.filter(calKeep).concat(off.length?[{uid:"__opts",off}]:[]),moi:meId()};
 }
 function calSync(now){ if(!(window.cocoonHost&&cocoonHost.saveCal)||!meId()||!S.loaded.t||!S.membresLoaded) return; clearTimeout(S.calT);
   S.calT=setTimeout(()=>{ try{ cocoonHost.saveCal(calEventsAll()); }catch(_){} },now?0:2500); }

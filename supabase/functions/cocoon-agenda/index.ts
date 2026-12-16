@@ -46,8 +46,13 @@ Deno.serve(async (req) => {
   const shared = rows?.find((r) => r.owner === "foyer");
   const mine = rows?.find((r) => r.owner === tok.user_id);
   const moi = mine?.moi || null;
+  // ce que la personne a décoché dans l'app (« Ce qui apparaît ») : { uid: "__opts", off: ["ev","pap","bin","anniv","pm"] }
+  const opts = ((mine?.events || []) as any[]).find((e) => e && e.uid === "__opts");
+  const PRE: Record<string, string[]> = { ev: ["r-"], pap: ["d-"], bin: ["bin-"], anniv: ["bd-"], pm: ["ab-"] };
+  const offP = ((opts?.off || []) as string[]).flatMap((k) => PRE[k] || []);
+  const keep = (e: Ev) => !offP.some((p) => String(e.uid || "").startsWith(p));
   const evs: Ev[] = [];
-  for (const e of (shared?.events || []) as Ev[]) if (!e.pour || !e.pour.length || !moi || e.pour.includes(moi)) evs.push(e);
+  for (const e of (shared?.events || []) as Ev[]) if (keep(e) && (!e.pour || !e.pour.length || !moi || e.pour.includes(moi))) evs.push(e);
   for (const e of (mine?.events || []) as Ev[]) evs.push(e);
   evs.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   return new Response(ics(evs), {
