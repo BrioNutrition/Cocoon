@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="16/12 13:03";</script>
+<script>window.COCOON_BUILD="16/12 13:11";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -5281,6 +5281,11 @@ html[data-theme]:root body .wrap.on-home #accBudget[data-pg="0"] .wg-sec>span{--
 .nu-d.on{background:none}.nu-d.today small{color:var(--ink)}
 .nu-d.on .nu-rg{background:color-mix(in srgb,var(--nu-k) 16%,transparent);border-radius:50%}.nu-d.on small{color:var(--nu-k)}
 .nu-ch .c i{transform-origin:50% 100%}
+/* (16 déc.) accueil : caché jusqu'à son arrivée animée (accIntro) */
+html.acc-pre body .wrap.on-home #homeL2{visibility:hidden}
+html.acc-pre body .wrap.on-home #famB,html.acc-pre body .wrap.on-home>.topbar .head-right>*,html.acc-pre body .wrap.on-home #homeL2,html.acc-pre body .wrap.on-home #homeHello,html.acc-pre body .wrap.on-home #dayCard,html.acc-pre body .wrap.on-home #accBudget{opacity:0}
+.hz-t .hz-fi,.wgd .wgd-ri{will-change:auto}
+
 .nu-d.fut{opacity:.5}.nu-d.fut.on{opacity:1}
 .nu-rg{position:relative;width:40px;height:40px;display:grid;place-items:center}
 .nu-rg svg{position:absolute;inset:0;transform:rotate(-90deg)}
@@ -10076,7 +10081,7 @@ function openMur(){ const U=upSheet("murPage","Le mur du foyer"), sheet=U.sheet;
   const H=apHead("Le mur du foyer",()=>U.close(),{onOk:()=>U.close(),label:"Fermer"}), list=el("div",{class:"mur-l"});
   const draw=()=>{ const L=murSorted(); list.replaceChildren(...(L.length?L.map(murNote):[el("div",{class:"mur-empty"},el("b",{text:"Aucun petit mot."}))])); }; draw(); S.murDraw=draw; inn.append(H.hd,list); murSee(); }
 
-function renderWidgets(){ try{ famBar(); }catch(_){} const box=$("accBudget"); if(!box) return; /* (13 nov., choix A d'Angel) les tuiles du Foyer à la place des raccourcis, sous le titre « Le foyer » (maison) */
+function renderWidgets(){ try{ famBar(); }catch(_){} try{ accIntroArm(); }catch(_){} const box=$("accBudget"); if(!box) return; /* (13 nov., choix A d'Angel) les tuiles du Foyer à la place des raccourcis, sous le titre « Le foyer » (maison) */
   { if(!meId()){ box.innerHTML=""; box._hsig=null; return; } if(box._drag) return; const D=hubData(), cap=x=>x?String(x).charAt(0).toUpperCase()+String(x).slice(1):"";
     const sig=JSON.stringify(D.map(d=>[d.v,d.sub,d.o.badge||0,d.o.red?1:0]))+"|"+wgSig()+"|"+(S.updReady?1:0)+"|"+JSON.stringify((S.mur||[]).map(n=>[n.id,n.txt,n.epingle?1:0,n.reac||{}]))+"|"+murNew(); if(box._hsig===sig&&box.querySelector(".hz-grid")){ hzPos(box); return; } box._hsig=sig; box._sig=null; const fa=document.activeElement, keep=fa&&fa.id==="murIn"?[fa.selectionStart,fa.selectionEnd]:null; box.innerHTML=""; box.className="wg-zone hz";
     /* (13 nov., Angel) trois pages qu'on fait glisser : infos de l'app · applications (au milieu, à l'arrivée) · raccourcis ; trois points au-dessus */
@@ -10093,7 +10098,7 @@ function renderWidgets(){ try{ famBar(); }catch(_){} const box=$("accBudget"); i
       if(d.o.badge) b.append(el("em",{class:"hz-dot"+(d.o.red?" late":""),"aria-hidden":"true"})); /* (15 déc., Angel) juste une pastille rouge, sans le chiffre */
       b.append(el("b",{text:d.title})); g.append(b); }); /* (13 nov., choix B d'Angel) juste l'icône et le nom, centrés, 3 par ligne */
     pager.append(el("div",{class:"hz-track"},el("div",{class:"hz-pg hz-mur"},...murPage()),el("div",{class:"hz-pg"},g),el("div",{class:"hz-pg hz-wg"},wgGrid())));
-    const upd=i=>{ if(i===0&&murNew()){ murSee(); setTimeout(()=>{ const d0=dots.children[0]; if(d0) d0.classList.remove("new"); },900); } if(box._pg===i) return; box._pg=i; S.hzPg=i; box.dataset.pg=i; hzH(box,i); ttl.textContent=TT[i]; mod.hidden=i!==2; [...dots.children].forEach((d,k)=>d.setAttribute("aria-selected",String(k===i))); };
+    const upd=i=>{ if(i===0&&murNew()){ murSee(); setTimeout(()=>{ const d0=dots.children[0]; if(d0) d0.classList.remove("new"); },900); } if(box._pg===i) return; box._pg=i; S.hzPg=i; box.dataset.pg=i; hzH(box,i); if(S.accIntroDone&&box._pos&&!(S.hzSeen||(S.hzSeen={}))[i]){ S.hzSeen[i]=1; const pgI=pager.querySelectorAll(".hz-pg")[i]; if(pgI&&!FX_RM()) accPageIntro(pgI,140); } if(!S.accIntroDone) (S.hzSeen||(S.hzSeen={}))[i]=1; ttl.textContent=TT[i]; mod.hidden=i!==2; [...dots.children].forEach((d,k)=>d.setAttribute("aria-selected",String(k===i))); };
     /* le glissé : la bande suit le doigt (même immobile) ; vertical = la page défile normalement (touch-action:pan-y) */
     { let pid=null, sx=0, sy=0, dx=0, mode=0, lx=0, lt=0, vx=0, moved=false; const N=3;
       pager.addEventListener("pointerdown",e=>{ if(e.pointerType==="mouse"&&e.button!==0) return; pid=e.pointerId; sx=lx=e.clientX; sy=e.clientY; lt=e.timeStamp; dx=0; vx=0; mode=0; moved=false; });
@@ -10125,6 +10130,99 @@ function renderWidgets(){ try{ famBar(); }catch(_){} const box=$("accBudget"); i
   const ed=el("button",{type:"button",class:"wg-edit",onclick:openWidgetSheet},el("span",{"aria-hidden":"true",text:"✎"}),wgList().length?"Modifier l'accueil":"Ajouter des raccourcis");
   g.append(el("button",{type:"button",class:"wg-add",onclick:openWidgetSheet},el("b",{"aria-hidden":"true",text:"+"}),"Ajouter un raccourci"));
   box.append(el("div",{class:"wg-sec"},el("span",{text:"Mes raccourcis"}),el("button",{type:"button",class:"wg-mod",onclick:openWidgetSheet,text:"Modifier"})),g); ed.hidden=true; box.append(ed); wgMarquee(g); }
+/* ===== (16 déc., Angel : « une animation hyper travaillée pour les widgets de l'accueil ») =====
+   une fois à chaque ouverture de l'app, quand l'accueil est vraiment visible (logo posé, récap refermé) :
+   l'en-tête se pose, « Aujourd'hui » monte et sa journée se construit, les applications jaillissent en diagonale avec un vrai ressort,
+   puis les raccourcis (à leur première apparition) tracent leurs anneaux, leur courbe, et leurs chiffres montent.
+   Web Animations (jamais coupées par html.no-anim) ; rien si les animations sont réduites. */
+const FX_RM=()=>!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+/* vrai ressort amorti, échantillonné en linear() (repli : courbe à dépassement) */
+function fxSpring(z,k){ try{ if(!(window.CSS&&CSS.supports&&CSS.supports("transition-timing-function","linear(0, 1)"))) return z<.7?"cubic-bezier(.34,1.56,.64,1)":"cubic-bezier(.2,.9,.3,1.1)";
+  const kd=k*Math.sqrt(1-z*z), q=z/Math.sqrt(1-z*z), p=[]; for(let i=0;i<=56;i++){ const u=i/56; p.push(i===56?1:+(1-Math.exp(-z*k*u)*(Math.cos(kd*u)+q*Math.sin(kd*u))).toFixed(4)); } return "linear("+p.join(",")+")"; }catch(_){ return "cubic-bezier(.34,1.56,.64,1)"; } }
+const FX={}; const fxE=()=>FX.e||(FX.e={pop:fxSpring(.48,11.5),soft:fxSpring(.72,10),out:"cubic-bezier(.2,.8,.2,1)",io:"cubic-bezier(.65,0,.35,1)"});
+function fxA(e,kf,o){ if(!e||!e.animate) return null; try{ return e.animate(kf,Object.assign({fill:"backwards"},o)); }catch(_){ return null; } }
+/* un anneau (cercle à stroke-dasharray « a c ») qui se trace */
+function fxDraw(c,d,dur,ease){ const da=c&&c.getAttribute("stroke-dasharray"); if(!da) return; const [L,C]=da.split(/\s+/); if(!C||+L>=+C*.999&&+L<4) return;
+  fxA(c,[{strokeDasharray:"0 "+C,opacity:0},{opacity:1,offset:.06},{strokeDasharray:L+" "+C,opacity:1}],{duration:dur||1000,delay:d,easing:ease||fxE().out}); }
+/* un chiffre qui monte (garde le texte autour : « J-23 », « 62 € », « 1 240 ») */
+function fxCount(b,d,dur){ if(!b) return; const fin=b.textContent, m=fin.match(/^(\D*?)(\d[\d   ]*)(\D*)$/); if(!m||/[,.]\d/.test(fin)) return; const v=+m[2].replace(/\D/g,""); if(!v||v>999999) return;
+  const sep=/\d[   ]\d/.test(m[2]), f=x=>m[1]+(sep?Math.round(x).toLocaleString("fr-FR"):String(Math.round(x)))+m[3], t0=performance.now()+d; b.textContent=f(0);
+  const st=t=>{ if(!b.isConnected) return; const u=Math.min(1,Math.max(0,(t-t0)/dur)), e=1-Math.pow(1-u,4); b.textContent=u>=1?fin:f(v*e); if(u<1) requestAnimationFrame(st); }; requestAnimationFrame(st); }
+function accCalm(){ const d=document, h=d.documentElement, g=d.getElementById("cxGate"), w=d.getElementById("wizard"), bx=$("accBudget");
+  if(d.visibilityState!=="visible"||d.getElementById("boot")||h.classList.contains("boot-lock")||d.getElementById("cxIntro")||(g&&!g.hidden)||(w&&!w.hidden)||d.querySelector(".wb")) return 0;
+  if(S.tab!=="accueil") return -1;
+  if(!meId()||!bx||!bx.querySelector(".hz-grid")) return 0;
+  if(h.classList.contains("prem-open")&&!d.querySelector(".prem-page.out")) return 0;
+  return 1; }
+function accIntroArm(){ if(S.accIntroArm) return; S.accIntroArm=1; const h=document.documentElement;
+  if(FX_RM()){ S.accIntroDone=1; return; } h.classList.add("acc-pre"); const t0=Date.now(); let calm0=0;
+  const done=()=>{ h.classList.remove("acc-pre"); S.accIntroDone=1; };
+  const tick=()=>{ const c=accCalm(); if(c<0||Date.now()-t0>120000){ done(); return; }
+    if(c>0){ if(!calm0) calm0=Date.now(); if((S.loaded&&S.loaded.t)||Date.now()-calm0>5000){ if(Date.now()-calm0>=90){ try{ accIntro(); }catch(e){ console.error(e); } done(); return; } } }
+    else calm0=0; setTimeout(tick,45); };
+  tick(); }
+function accIntro(){ const E=fxE(), W=document.querySelector(".wrap.on-home"); if(!W) return;
+  /* 1. l'en-tête : la bulle du foyer glisse depuis le logo, les boutons tombent à leur place */
+  fxA($("famB"),[{opacity:0,transform:"translateX(-18px) scale(.86)",filter:"blur(4px)"},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:760,delay:40,easing:E.pop});
+  [...document.querySelectorAll(".wrap>.topbar .head-right>*")].filter(x=>x.offsetParent).forEach((x,i)=>fxA(x,[{opacity:0,transform:"translateY(-14px) scale(.7)"},{opacity:1,transform:"none"}],{duration:720,delay:90+i*70,easing:E.pop}));
+  /* 2. la date s'ouvre en lettres espacées, le bonjour sort du flou, le prénom arrive en dernier */
+  fxA($("homeL2"),[{filter:"opacity(0) blur(3px)",clipPath:"inset(0 100% 0 0)",transform:"translateX(-8px)"},{filter:"opacity(1) blur(0)",clipPath:"inset(0 0 0 0)",transform:"none"}],{duration:900,delay:80,easing:E.out}); /* son opacité est en !important */
+  const hh=$("homeHello"); if(hh){ const g=hh.querySelector(".hello-g"), nm=hh.querySelector(".hello-nm");
+    fxA(g||hh,[{opacity:0,transform:"translateY(16px)",filter:"blur(10px)"},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:820,delay:140,easing:E.out});
+    if(nm){ nm.style.display="inline-block"; fxA(nm,[{opacity:0,transform:"translateY(18px) scale(.8) rotate(-4deg)",filter:"blur(8px)"},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:980,delay:330,easing:E.pop}); } }
+  /* 3. « Aujourd'hui » : la bulle monte, puis la journée se construit */
+  const dc=$("dayCard"); if(dc&&!dc.hidden){ fxA(dc,[{opacity:0,transform:"translateY(34px) scale(.94)"},{opacity:1,transform:"none"}],{duration:900,delay:200,easing:E.soft});
+    fxA(dc.querySelector(".ad-sh"),[{opacity:0,transform:"translateX(-10px)"},{opacity:1,transform:"none"}],{duration:600,delay:360,easing:E.out});
+    const sh=dc.querySelector(".ad-shn"); if(sh) fxA(sh,[{opacity:0,transform:"scale(.6)"},{opacity:1,transform:"none"}],{duration:700,delay:520,easing:E.pop});
+    let t=430; dc.querySelectorAll(".adc-pill").forEach((x,i)=>fxA(x,[{opacity:0,transform:"translateY(10px) scale(.85)"},{opacity:1,transform:"none"}],{duration:700,delay:t+i*60,easing:E.pop}));
+    const fo=dc.querySelector(".adt-fold"); if(fo) fxA(fo,[{opacity:0},{opacity:1}],{duration:400,delay:t+80});
+    const F=dc.querySelector(".adt"); if(F){ t+=120;
+      F.querySelectorAll(".adt-h").forEach((x,i)=>{ fxA(x,[{opacity:0,clipPath:"inset(0 100% 0 0)"},{opacity:1,clipPath:"inset(0 0 0 0)"}],{duration:620,delay:t+i*45,easing:E.out}); });
+      [...F.querySelectorAll(".adt-b")].sort((a,b)=>parseFloat(a.style.top)-parseFloat(b.style.top)).forEach((x,i)=>{ x.style.transformOrigin="0 50%";
+        fxA(x,[{opacity:0,transform:"scaleX(.2)"},{opacity:1,transform:"none"}],{duration:760,delay:t+160+i*90,easing:E.pop});
+        const kids=[...x.children]; kids.forEach((k,j)=>fxA(k,[{opacity:0,transform:"translateX(-6px)"},{opacity:1,transform:"none"}],{duration:420,delay:t+300+i*90+j*40,easing:E.out})); });
+      const nw=F.querySelector(".adt-now"); if(nw){ const li=nw.querySelector("i"), sp=nw.querySelector("span"), d0=t+420;
+        if(li){ li.style.transformOrigin="0 50%"; fxA(li,[{transform:"scaleX(0)",opacity:0},{opacity:1,offset:.1},{transform:"none",opacity:1}],{duration:700,delay:d0,easing:E.io});
+          fxA(li,[{boxShadow:"0 0 0 0 rgba(255,69,58,.55)"},{boxShadow:"0 0 0 7px rgba(255,69,58,0)"}],{duration:900,delay:d0+700,iterations:2,easing:"ease-out",fill:"none"}); }
+        if(sp) fxA(sp,[{opacity:0,transform:"scale(.5)"},{opacity:1,transform:"none"}],{duration:640,delay:d0+140,easing:E.pop}); }
+      t+=260; }
+    fxA(dc.querySelector(".adt-lab"),[{opacity:0},{opacity:1}],{duration:400,delay:t+260});
+    dc.querySelectorAll(".adt-c").forEach((x,i)=>{ fxA(x,[{opacity:0,transform:"translateY(12px) scale(.8)"},{opacity:1,transform:"none"}],{duration:720,delay:t+320+i*55,easing:E.pop});
+      const ck=x.querySelector(".ad-ck"); if(ck) fxA(ck,[{transform:"scale(0)"},{transform:"none"}],{duration:620,delay:t+440+i*55,easing:E.pop}); });
+    dc.querySelectorAll(".ad-row").forEach((x,i)=>fxA(x,[{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:620,delay:t+i*55,easing:E.out}));
+    const fr=dc.querySelector(".ad-free"); if(fr){ const cat=fr.querySelector(".adf-cat");
+      if(cat){ cat.style.transformOrigin="50% 8%"; fxA(cat,[{opacity:0,transform:"translateY(-26px) rotate(-16deg)"},{opacity:1,transform:"rotate(9deg)",offset:.3},{transform:"rotate(-5deg)",offset:.55},{transform:"rotate(2.5deg)",offset:.78},{transform:"none"}],{duration:1900,delay:380,easing:"cubic-bezier(.37,0,.63,1)"}); }
+      [...fr.children].filter(x=>x!==cat).forEach((x,i)=>fxA(x,[{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:720,delay:560+i*90,easing:E.soft})); } }
+  /* 4. « Applications » : la bulle, les trois points, puis les tuiles jaillissent en diagonale */
+  const bx=$("accBudget"); if(bx){ fxA(bx,[{opacity:0,transform:"translateY(40px) scale(.94)"},{opacity:1,transform:"none"}],{duration:960,delay:330,easing:E.soft});
+    fxA(bx.querySelector(".wg-sec"),[{opacity:0,transform:"translateX(-10px)"},{opacity:1,transform:"none"}],{duration:600,delay:480,easing:E.out});
+    bx.querySelectorAll(".hz-dots button").forEach((x,i)=>fxA(x,[{opacity:0,transform:"scale(0)"},{opacity:1,transform:"none"}],{duration:640,delay:540+i*70,easing:E.pop}));
+    const pg=bx.querySelectorAll(".hz-pg")[bx._pg==null?1:bx._pg]; if(pg) accPageIntro(pg,560); } }
+/* l'intérieur d'une page du menu glissant (applications, raccourcis ou le mur) */
+function accPageIntro(pg,d0){ const E=fxE(); d0=d0||0;
+  if(pg.querySelector(".hz-grid")){ const T=[...pg.querySelectorAll(".hz-t")];
+    T.forEach((x,i)=>{ const r=Math.floor(i/3), c=i%3, d=d0+(r+c)*62;
+      fxA(x,[{opacity:0,transform:"translateY(26px) scale(.55)",filter:"blur(6px)"},{opacity:1,filter:"blur(0)",offset:.35},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:980,delay:d,easing:E.pop});
+      fxA(x.querySelector(".hz-fi"),[{transform:"scale(.3) rotate(-28deg)",opacity:0},{transform:"none",opacity:1}],{duration:1000,delay:d+90,easing:E.pop});
+      fxA(x.querySelector("b"),[{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:520,delay:d+180,easing:E.out});
+      const dot=x.querySelector(".hz-dot"); if(dot){ fxA(dot,[{transform:"scale(0)"},{transform:"none"}],{duration:700,delay:d+620,easing:E.pop});
+        fxA(dot,[{boxShadow:"0 0 0 0 rgba(255,59,48,.6)"},{boxShadow:"0 0 0 8px rgba(255,59,48,0)"}],{duration:900,delay:d+1150,easing:"ease-out",fill:"none"}); } }); return; }
+  if(pg.querySelector(".wg-grid")){ S.wgIntro=1; wgIntro(pg,d0); return; }
+  [...pg.querySelectorAll(".mur-n,.mur-in,.mur-ask,.mur-all")].forEach((x,i)=>fxA(x,[{opacity:0,transform:"translateY(14px) scale(.96)"},{opacity:1,transform:"none"}],{duration:760,delay:d0+i*80,easing:E.soft})); }
+/* les raccourcis : chaque carte arrive, puis son dessin se trace et son chiffre monte */
+function wgIntro(pg,d0){ const E=fxE(); d0=d0||0;
+  [...pg.querySelectorAll(".wg-grid>*")].forEach((x,i)=>{ const d=d0+i*85;
+    fxA(x,[{opacity:0,transform:"translateY(30px) scale(.86)"},{opacity:1,transform:"none"}],{duration:900,delay:d,easing:E.pop});
+    fxA(x.querySelector(".wgd-h"),[{opacity:0,transform:"translateX(-8px)"},{opacity:1,transform:"none"}],{duration:520,delay:d+120,easing:E.out});
+    x.querySelectorAll(".wgd-rg").forEach((rg,j)=>{ const dj=d+160+j*55; fxDraw(rg.querySelector("circle[stroke-dasharray]"),dj,1150,E.io);
+      fxA(rg.querySelector(".wgd-ri"),[{opacity:0,transform:"scale(.4)"},{opacity:1,transform:"none"}],{duration:820,delay:dj+180,easing:E.pop}); });
+    x.querySelectorAll(".wgd-gr").forEach(b=>fxCount(b,d+260,1100));
+    const cv=x.querySelector(".wgd-crv"); if(cv){ fxA(cv,[{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)"}],{duration:1300,delay:d+200,easing:E.io});
+      const pts=cv.querySelectorAll("circle"), last=pts[pts.length-1]; if(last){ last.style.transformBox="fill-box"; last.style.transformOrigin="center"; fxA(last,[{transform:"scale(0)"},{transform:"none"}],{duration:700,delay:d+1380,easing:E.pop});
+        fxA(last,[{opacity:1},{opacity:.35},{opacity:1}],{duration:900,delay:d+2100,iterations:2,easing:"ease-in-out",fill:"none"}); } }
+    x.querySelectorAll(".wgd-pl").forEach((p,j)=>fxA(p,[{opacity:0,transform:"translateY(10px) scale(.4)"},{opacity:1,transform:"none"}],{duration:720,delay:d+180+j*55,easing:E.pop}));
+    x.querySelectorAll(".wgd-dlt,.wgd-fire,.wgd-key,.wgd-it,.wgd-side small,.wgd-one small,small").forEach((s2,j)=>{ if(s2.closest(".wgd-ri")) return; fxA(s2,[{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:520,delay:d+420+Math.min(j,6)*45,easing:E.out}); });
+    const emo=x.querySelector(".wgd-emo"); if(emo) fxA(emo,[{transform:"scale(.2) rotate(-30deg)"},{transform:"scale(1.18) rotate(6deg)",offset:.6},{transform:"none"}],{duration:900,delay:d+380,easing:E.out}); }); }
 function openWidgetSheet(){ const U=upSheet("wgPage","Mes raccourcis"), sheet=U.sheet; sheet.classList.add("wg-sheet"); const inn=el("div",{class:"pp-in"}); sheet.append(inn);
   const draw=()=>{ inn.innerHTML=""; const list=wgList().map(x=>({k:x.k,l:x.l?1:0}));
     inn.append(el("div",{class:"wgs-h"},el("b",{text:"Mes raccourcis"}),el("span",{text:"Ajoute ou retire des raccourcis, et choisis carré ou long. Pour changer l'ordre, glisse ⠿ ici, ou maintiens un raccourci sur l'accueil."})));
