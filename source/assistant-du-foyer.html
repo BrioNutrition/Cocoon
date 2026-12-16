@@ -5181,7 +5181,9 @@ html[data-theme]:root body .wrap.on-home #accBudget[data-pg="0"] .wg-sec>span{--
 .nu-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
 .nu-d{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;border-radius:16px;padding:6px 0;color:var(--muted);font:inherit;cursor:pointer}
 .nu-d small{font-size:11.5px;font-weight:700;letter-spacing:.02em}
-.nu-d.on{background:var(--surface)}.nu-d.today small{color:var(--ink)}
+.nu-d.on{background:none}.nu-d.today small{color:var(--ink)}
+.nu-d.on .nu-rg{background:color-mix(in srgb,var(--nu-k) 16%,transparent);border-radius:50%}.nu-d.on small{color:var(--nu-k)}
+.nu-ch .c i{transform-origin:50% 100%}
 .nu-d.fut{opacity:.5}.nu-d.fut.on{opacity:1}
 .nu-rg{position:relative;width:40px;height:40px;display:grid;place-items:center}
 .nu-rg svg{position:absolute;inset:0;transform:rotate(-90deg)}
@@ -9784,13 +9786,13 @@ function renderNutrition(){ const V=$("nuView"); if(!V) return; if(!S.uid){ V.in
   const used=NU_M.filter(([mk])=>mt(mk));
   V.append(el("div",{class:"nu-day nu-plate"},
     nuH("div",{class:"nu-pls",role:"img","aria-label":nuFmt(tot)+" kilocalories sur "+nuFmt(G.kcal)},'<svg viewBox="0 0 230 230" aria-hidden="true"><circle cx="115" cy="115" r="113" class="nu-pl1"/><circle cx="115" cy="115" r="90" class="nu-pl2"/><circle cx="115" cy="115" r="'+R+'" fill="none" class="nu-pl3" stroke-width="16"/>'+segs+'</svg>'),
-    el("div",{class:"nu-plc"},el("b",{class:over?"over":"",text:nuFmt(tot)}),el("span",{text:"sur "+nuFmt(G.kcal)+" kcal"})),
+    el("div",{class:"nu-plc"},el("b",{class:over?"over":"",text:nuFmt(tot),"data-v":String(tot)}),el("span",{text:"sur "+nuFmt(G.kcal)+" kcal"})),
     used.length?el("div",{class:"nu-plg"},...used.map(([mk,lab])=>el("span",{style:"--mc:"+NU_PC[mk]},el("i",{"aria-hidden":"true"}),lab+" "+nuFmt(mt(mk))))):null));
   /* protéines, glucides, lipides, eau */
   const ml=nuEau(day), per=250;
-  const mac=el("div",{class:"nu-macs"},...NU_MAC.map(([k,lab,c])=>el("div",{class:"nu-mac","aria-label":lab+" "+nuG(s[k])+" grammes sur "+nuFmt(G[k])},nuH("span",{class:"nu-mr2"},nuRing(s[k],G[k],c,48,6)),el("b",{text:nuG(s[k])+" g"}),el("small",{text:lab}))));
+  const mac=el("div",{class:"nu-macs"},...NU_MAC.map(([k,lab,c])=>el("div",{class:"nu-mac","aria-label":lab+" "+nuG(s[k])+" grammes sur "+nuFmt(G[k])},nuH("span",{class:"nu-mr2"},nuRing(s[k],G[k],c,48,6)),el("b",{text:nuG(s[k])+" g","data-v":String(s[k]||0)}),el("small",{text:lab}))));
   const eb=el("button",{type:"button",class:"nu-mac nu-eh",id:"nuEauP","aria-label":"Eau "+nuL(ml)+" sur "+nuL(G.eau)+". Toucher pour ajouter un verre de 25 cl, rester appuyé pour en retirer un"},
-    nuH("span",{class:"nu-mr2"},nuRing(ml,G.eau,"#3FB6F0",48,6)),el("b",{class:"nu-ew",text:nuL(ml)}),el("small",{text:"Eau"}));
+    nuH("span",{class:"nu-mr2"},nuRing(ml,G.eau,"#3FB6F0",48,6)),el("b",{class:"nu-ew",text:nuL(ml),"data-v":String(ml||0)}),el("small",{text:"Eau"}));
   let ht=null, held=false; eb.addEventListener("pointerdown",()=>{ held=false; clearTimeout(ht); ht=setTimeout(()=>{ held=true; if(ml>0){ nuSetEau(day,ml-per); toast("Un verre en moins"); } },480); });
   ["pointerup","pointerleave","pointercancel"].forEach(ev=>eb.addEventListener(ev,()=>clearTimeout(ht)));
   eb.addEventListener("click",e=>{ if(held){ held=false; e.preventDefault(); return; } nuSetEau(day,ml+per); });
@@ -9806,7 +9808,7 @@ function renderNutrition(){ const V=$("nuView"); if(!V) return; if(!S.uid){ V.in
       el("div",{class:"nu-mth"},nuIc(mk),nuH("button",{type:"button",class:"nu-add","aria-label":"Ajouter au "+ml2.toLowerCase(),onclick:add},plus)),
       el("b",{class:"nu-mtn",text:ml2}),
       el("div",{class:"nu-mtl"},...L.map(x=>el("button",{type:"button",class:"nu-it","data-nid":x.id,onclick:()=>openNuSheet(x)},el("span",{text:x.nom||"Sans nom"})))),
-      el("div",{class:"nu-mtk"},el("strong",{text:nuFmt(mt(mk))}),el("small",{text:" kcal"})))); }
+      el("div",{class:"nu-mtk"},el("strong",{text:nuFmt(mt(mk)),"data-v":String(mt(mk))}),el("small",{text:" kcal"})))); }
   V.append(mg);
   /* le bilan de la semaine */
   V.append(apSec(off===0?"Bilan de la semaine":"Bilan · "+wl.toLowerCase()));
@@ -9828,7 +9830,36 @@ function renderNutrition(){ const V=$("nuView"); if(!V) return; if(!S.uid){ V.in
     el("div",{},el("b",{text:nuL(eauTot)}),el("small",{text:"d'eau · "+(eauOk===1?"1 jour":eauOk+" jours")+" à "+nuL(G.eau)}))));
   V.append(W);
   /* objectifs */
-  V.append(apSec("Réglages"),apCard(apGo("gauge","Mes objectifs",nuFmt(G.kcal)+" kcal · "+nuL(G.eau),()=>openNuGoals(),null,"nuGoals"))); }
+  V.append(apSec("Réglages"),apCard(apGo("gauge","Mes objectifs",nuFmt(G.kcal)+" kcal · "+nuL(G.eau),()=>openNuGoals(),null,"nuGoals")));
+  /* (16 déc., Angel) arrivée animée, une fois à chaque ouverture de l'app */
+  if(!S.nuIntro&&S.tab==="nutrition"&&Array.isArray(S.nutri)){ S.nuIntro=1; requestAnimationFrame(()=>nuIntro(V)); } }
+/* les widgets de Nutrition entrent en scène : semaine en cascade, assiette qui se remplit repas par repas,
+   chiffres qui montent, anneaux qui se tracent, tuiles qui arrivent l'une après l'autre (Web Animations : pas coupé par no-anim) */
+function nuIntro(V){ if(!V||!V.isConnected||!V.animate) return; if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const E="cubic-bezier(.2,.8,.2,1)", SP="cubic-bezier(.34,1.4,.5,1)";
+  const up=(e,d,y,sc)=>{ try{ e.animate([{opacity:0,transform:"translateY("+(y||14)+"px) scale("+(sc||1)+")"},{opacity:1,transform:"none"}],{duration:560,delay:d,easing:SP,fill:"backwards"}); }catch(_){} };
+  const draw=(c,d,dur)=>{ const da=c.getAttribute("stroke-dasharray"); if(!da) return; const [L,C]=da.split(/\s+/); try{ c.animate([{strokeDasharray:"0 "+C,opacity:0},{opacity:1,offset:.08},{strokeDasharray:L+" "+C,opacity:1}],{duration:dur||900,delay:d,easing:E,fill:"backwards"}); }catch(_){} };
+  const rings=(box,d,dur)=>box.querySelectorAll("svg circle[stroke-dasharray]").forEach(c=>{ if(c.getAttribute("stroke-dasharray").startsWith("3 ")) return; draw(c,d,dur); });
+  const count=(b,d,dur,fmt)=>{ if(!b) return; const fin=b.textContent, v=+(b.dataset.v||0); if(!v) return; const t0=performance.now()+d; b.textContent=fmt(0);
+    const st=t=>{ if(!b.isConnected) return; const k=Math.min(1,Math.max(0,(t-t0)/dur)), e=1-Math.pow(1-k,3); b.textContent=k>=1?fin:fmt(v*e); if(k<1) requestAnimationFrame(st); }; requestAnimationFrame(st); };
+  /* la semaine */
+  V.querySelectorAll(".nu-wk .nu-d").forEach((d,i)=>{ up(d,i*35,10); rings(d,120+i*35,700); });
+  /* l'assiette */
+  const pl=V.querySelector(".nu-plate"); if(pl){ up(pl,140,18,.96);
+    const sv=pl.querySelector(".nu-pls svg"); if(sv){ try{ sv.animate([{transform:"scale(.86) rotate(-40deg)",opacity:0},{transform:"none",opacity:1}],{duration:820,delay:180,easing:SP,fill:"backwards"}); }catch(_){} }
+    const seg=[...pl.querySelectorAll(".nu-pls circle[stroke-dasharray]")], tot=seg.reduce((a,c)=>a+parseFloat(c.getAttribute("stroke-dasharray")),0)||1; let acc=0;
+    seg.forEach(c=>{ const L=parseFloat(c.getAttribute("stroke-dasharray")), dur=Math.max(260,900*L/tot); draw(c,380+acc,dur); acc+=dur*.92; });
+    count(pl.querySelector(".nu-plc b"),380,Math.max(900,acc),x=>nuFmt(Math.round(x)));
+    pl.querySelectorAll(".nu-plg span").forEach((x,i)=>up(x,520+i*80,8)); }
+  /* protéines, glucides, lipides, eau */
+  V.querySelectorAll(".nu-macs .nu-mac").forEach((m,i)=>{ const d=320+i*70; up(m,d,16,.94); rings(m,d+120,850);
+    const b=m.querySelector("b"); if(b&&b.dataset.v) count(b,d+120,850,m.classList.contains("nu-eh")?x=>nuL(Math.round(x/10)*10):x=>nuG(x)+" g"); });
+  /* les repas */
+  V.querySelectorAll(".nu-mg .nu-mt").forEach((m,i)=>{ up(m,520+i*80,20,.97); const k=m.querySelector(".nu-mtk strong"); if(k&&k.dataset.v) count(k,620+i*80,700,x=>nuFmt(Math.round(x))); });
+  /* le bilan : les barres poussent quand on arrive dessus */
+  const bars=[...V.querySelectorAll(".nu-ch .c i")]; if(bars.length&&window.IntersectionObserver){ bars.forEach(x=>x.style.transform="scaleY(0)");
+    const io=new IntersectionObserver(es=>{ if(!es.some(e=>e.isIntersecting)) return; io.disconnect(); bars.forEach((x,i)=>{ x.style.transform=""; try{ x.animate([{transform:"scaleY(0)"},{transform:"none"}],{duration:620,delay:i*55,easing:SP,fill:"backwards"}); }catch(_){} }); },{threshold:.4});
+    io.observe(bars[0].closest(".nu-ch")); setTimeout(()=>{ if(bars[0].style.transform){ io.disconnect(); bars.forEach(x=>x.style.transform=""); } },20000); } }
 function openNuSheet(o){ if(!S.uid) return; o=o||{}; const x0=o.id?o:null, ed=!!x0;
   const F=Object.assign({nom:"",moment:o.moment||nuMomNow(),date:o.date||S.nuDay||iso(today()),kcal:null,p:null,g:null,l:null,qte:1,por:""},x0?JSON.parse(JSON.stringify(x0)):{});
   const dl=F.date===iso(today())?"":" · "+parse(F.date).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
