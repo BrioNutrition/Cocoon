@@ -61,7 +61,7 @@ async def main():
     await pg.click('section:not([hidden]) .hub-back'); await pg.evaluate("scrollTo(0,0)"); await pg.evaluate("document.getElementById('bellBtn').click()"); await pg.wait_for_timeout(500)
     mb=pg.locator('#bxView .merci-b').first; print('bouton merci:', await mb.inner_text())
     await mb.click(); await pg.wait_for_timeout(600); print('merci en base:', await pg.evaluate("JSON.stringify(__mock.T.cocoon_docs.filter(r=>r.path==='mercis').map(r=>r.id+':'+r.data.de+'->'+r.data.a))"))
-    await pg.locator('#bxView .act-row:has-text("Faire les courses")').first.screenshot(path='/tmp/dk/mc1.png')
+    await pg.locator('#bxView .bxs:has-text("Faire les courses")').first.screenshot(path='/tmp/dk/mc1.png')
     await pg.click('section:not([hidden]) .hub-back'); await pg.wait_for_timeout(300)
     await pg.evaluate("scrollTo(0,0)"); await pg.evaluate("document.getElementById('bellBtn').click()"); await pg.wait_for_timeout(400); await pg.screenshot(path='/tmp/dk/mc2.png',clip={'x':0,'y':0,'width':400,'height':520})
     await pg.click('section:not([hidden]) .hub-back')
