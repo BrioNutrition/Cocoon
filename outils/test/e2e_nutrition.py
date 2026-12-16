@@ -77,18 +77,18 @@ async def main():
     print('tuile:', (await pg.inner_text('.hz-t[data-go="nutrition"]')).replace('\n',' '))
     # (24 nov.) récap du lundi en story : membre inscrit avant cette semaine → récap visible sur l'accueil
     await pg.evaluate("""(()=>{ for(const r of __mock.T.cocoon_docs.filter(x=>x.path==='membres'&&x.data.inscritLe)){ const n=JSON.parse(JSON.stringify(r)); n.data.inscritLe=Date.now()-20*864e5; n.updated_by='x'; __mock.remote(n);} for(const r of __mock.T.cocoon_docs.filter(x=>x.path==='profils')){ const n=JSON.parse(JSON.stringify(r)); n.data.inscritLe=Date.now()-20*864e5; n.updated_by='x'; __mock.remote(n);} })()""")
-    await pg.wait_for_timeout(400); vis=await pg.is_visible('#recapPage .rcs'); print('récap visible:', vis)
+    await pg.wait_for_timeout(400); vis=await pg.is_visible('#recapPage .rcx'); print('récap visible:', vis)
     if vis:
       await pg.wait_for_timeout(400); await pg.screenshot(path='/tmp/dk/rcs1.png')
       for k in range(2,8):
         if (await pg.inner_text('#rcsGo'))=="C'est noté": break
         await pg.click('#rcsGo'); await pg.wait_for_timeout(200); await pg.screenshot(path=f'/tmp/dk/rcs{k}.png')
-      print('pages récap:', k, (await pg.inner_text('#recapPage .rcs')).replace('\n',' | ')[:120])
-      await pg.click('#rcsGo'); await pg.wait_for_timeout(300); await pg.wait_for_timeout(300); print('récap fermé:', not await pg.is_visible('#recapPage .rcs'))
+      print('pages récap:', k, (await pg.inner_text('#recapPage .rcx')).replace('\n',' | ')[:120])
+      await pg.click('#rcsGo'); await pg.wait_for_timeout(300); await pg.wait_for_timeout(300); print('récap fermé:', not await pg.is_visible('#recapPage .rcx'))
     # relance : le récap doit s'ouvrir pile quand le logo se pose (fin de l'écran de lancement)
     n=await pg.evaluate("(()=>{ let k=0; for(const t of Object.values(__mock.T)) for(const r of t) if(r&&r.data&&r.data.recapVu){ delete r.data.recapVu; k++; } localStorage.setItem('mockT',JSON.stringify(__mock.T)); return k; })()"); print('recapVu effacés:', n)
     await pg.reload()
-    t=await pg.evaluate('''new Promise(r=>{ let tb=0; const t0=performance.now(); const f=()=>{ const n=performance.now(); if(!tb&&!document.getElementById('boot')&&!document.documentElement.classList.contains('boot-lock')) tb=n; const v=document.querySelector('#recapPage .rcs'); if(v){ r([Math.round(tb?tb-t0:-1),Math.round(n-t0)]); return; } if(n-t0>15000){ r([tb,-1]); return; } requestAnimationFrame(f); }; f(); })''')
+    t=await pg.evaluate('''new Promise(r=>{ let tb=0; const t0=performance.now(); const f=()=>{ const n=performance.now(); if(!tb&&!document.getElementById('boot')&&!document.documentElement.classList.contains('boot-lock')) tb=n; const v=document.querySelector('#recapPage .rcx'); if(v){ r([Math.round(tb?tb-t0:-1),Math.round(n-t0)]); return; } if(n-t0>15000){ r([tb,-1]); return; } requestAnimationFrame(f); }; f(); })''')
     print('logo posé / récap ouvert (ms):', t)
     print('ERREURS:', errs)
     await b.close()

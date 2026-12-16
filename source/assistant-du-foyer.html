@@ -799,6 +799,36 @@ html:root .rcs-sheet .recap.rcs{background:transparent;border-radius:0;padding:8
 .rcs-sheet .rcs-k{font-size:14px}.rcs-sheet .rcs-big{margin:34px 0 30px}.rcs-sheet .rcs-big b{font-size:88px}.rcs-sheet .rcs-big small{font-size:25px}
 .rcs-sheet .rcs-r{padding:15px 16px;gap:14px;font-size:17px}.rcs-sheet .rcs-r+.rcs-r:before{left:66px}.rcs-sheet .rcs-rows{border-radius:22px}.rcs-sheet .rcs-go{height:56px;font-size:17px}.rcs-sheet .rcs-t b{font-size:17.5px}.rcs-sheet .rcs-t small{font-size:14px}.rcs-sheet .rcs-r em{font-size:17px}
 .rcs-sheet .rcs-hd{min-height:22px}
+/* (16 déc., choix A « Nuit » d'Angel) récap en story plein écran */
+.prem-page.rcx-page{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+.prem-page.rcx-page .pp-sheet{max-width:none;height:100%;max-height:none;border-radius:0;box-shadow:none;background:var(--bg)}
+.prem-page.rcx-page .pp-grab{display:none}
+html:root .rcx-sheet .rcx{flex:1;display:flex;flex-direction:column;min-height:100%;padding:calc(env(safe-area-inset-top,0px) + 14px) 22px calc(env(safe-area-inset-bottom,0px) + 18px);color:var(--ink);-webkit-tap-highlight-color:transparent;cursor:pointer;user-select:none;-webkit-user-select:none;--tr:color-mix(in srgb,var(--ink) 12%,transparent)}
+.rcx-prog{display:flex;gap:4px}.rcx-prog i{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:background .25s}.rcx-prog i.on{background:var(--ink)}
+.rcx-top{display:flex;align-items:center;gap:10px;margin-top:12px;font:600 14px var(--f-body);color:var(--ink)}.rcx-top>span{flex:1;min-width:0}
+.rcx-x{flex:none;width:36px;height:36px;margin-right:-8px;border:0;background:none;color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}.rcx-x span,.rcx-x svg{display:block;width:22px;height:22px}
+.rcx-k{margin-top:clamp(18px,5vh,44px);font:650 17px var(--f-body);color:var(--muted)}
+.rcx-gt{background:linear-gradient(120deg,var(--sc),var(--sc2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.rcx-big{margin-top:6px;line-height:1}.rcx-big b{display:inline-block;font:850 clamp(96px,32vw,128px)/1.02 var(--f-body);letter-spacing:-.01em;font-variant-numeric:tabular-nums;padding-right:.04em}
+.rcx-big.s1 b{font-size:clamp(76px,25vw,104px)}.rcx-big.s2 b{font-size:clamp(60px,19vw,84px)}
+.rcx-sub{margin-top:6px;font:650 22px/1.25 var(--f-body)}.rcx-sub span{color:var(--muted)}
+.rcx-pill{align-self:flex-start;margin-top:12px;font:700 14px var(--f-body);color:#34C759;background:color-mix(in srgb,#34C759 14%,transparent);padding:6px 11px;border-radius:12px}.rcx-pill.up{color:#FF9F43;background:color-mix(in srgb,#FF9F43 14%,transparent)}
+.rcx-vis{margin-top:auto;padding-top:20px}
+.rcx-card{background:var(--surface);border-radius:26px;padding:8px 16px}
+.rcx-p{display:flex;align-items:center;gap:12px;padding:8px 0;font:650 16px var(--f-body)}.rcx-p strong{font:800 20px var(--f-body)}
+.rcx .wgd-rg{position:relative;flex:none}.rcx .wgd-rg svg{display:block}.rcx .wgd-ri{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.rcx-lt{flex:1;min-width:0}.rcx-lt b{display:block;font:600 15.5px var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rcx-lt small{display:block;font:500 13px var(--f-body);color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcx-l{display:flex;align-items:center;gap:12px;padding:12px 0;position:relative}.rcx-l+.rcx-l,.rcx-wk+.rcx-l,.rcx-cv+.rcx-l{border-top:1px solid var(--line)}
+.rcx-l em{font-style:normal;font:700 15px var(--f-body);white-space:nowrap}
+.rcx-e{flex:none;width:36px;height:36px;border-radius:11px;background:var(--sunk);display:grid;place-items:center;font-style:normal;font-size:19px}
+.rcx-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--dc);margin:0 2px}
+.rcx-wk{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;padding:8px 0 10px}.rcx-wk small{display:block;font:600 12px var(--f-body);color:var(--muted);margin-bottom:6px}
+.rcx-wk .wgd-rg{margin:0 auto}.rcx-wk .wgd-ri b{font:800 13px var(--f-body)}.rcx-wk i{display:block;font:700 14px var(--f-body);font-style:normal;margin-top:6px}.rcx-wk .on i{color:var(--y)}:root[data-theme="light"] .rcx-wk .on i{color:var(--yd)}
+.rcx-bins{display:flex;gap:12px}.rcx-bc{flex:1;min-width:0;text-align:center;padding:16px 10px 14px}.rcx-bin svg{display:block;margin:0 auto 10px}.rcx-bc>b{display:block;font:750 17px var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rcx-bc>small{display:block;font:600 13.5px var(--f-body);color:var(--muted);margin-top:3px}
+.rcx-who{display:inline-flex;align-items:center;gap:6px;margin-top:10px;max-width:100%;font:650 13px var(--f-body);background:var(--sunk);padding:4px 10px 4px 4px;border-radius:14px}.rcx-who>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rcx-who:not(:has(.av)){padding-left:10px}
+.rcx-cv{padding:8px 0 4px}.rcx-cv svg{display:block;width:100%;height:auto}
+.rcx-go{margin-top:18px;height:54px;border:0;border-radius:27px;background:var(--y);color:#1C1B2E;font:750 17px var(--f-body);cursor:pointer}
+.rcx-tap{margin:14px auto 0;height:40px;border:0;background:none;color:var(--muted);font:600 14px var(--f-body);cursor:pointer}
 .cbar.has-goal .cv{color:var(--ink);font-weight:600}
 .cbar .fillb.ok{background:#3E9B5F}
 .cbar .fillb.near{background:#F2A93B}
@@ -15023,42 +15053,69 @@ function rcWhenCalm(){ const t0=Date.now();
 }
 function openRecapSheet(){ S.rcPg=0;
   const U=upSheet("recapPage","Le récap de la semaine",()=>{ S.rcSheet=false; S.rcBox=null; S.rcPg=0; dismissRecap(); });
-  U.sheet.classList.add("rcs-sheet"); const box=el("div",{class:"recap rcs"}); U.sheet.append(box); S.rcBox=box; S.rcClose=U.close; rcFill(); }
+  U.sheet.classList.add("rcs-sheet","rcx-sheet"); U.P.classList.add("rcx-page"); const box=el("div",{class:"rcx"}); U.sheet.append(box); S.rcBox=box; S.rcClose=U.close; rcFill(); }
+/* (16 déc., choix A « Nuit » d'Angel) récap en story plein écran : fond du thème, un chiffre géant et un dessin en dégradé de la couleur du sujet */
+const RCX_G={last:["#FFB25B","#FF5E7E"],week:["#FFD25B","#FF8A3D"],bin:["#5EE3A6","#14B8A6"],pm:["#B8A1FF","#7C5CF6"],nb:["#FF9EC4","#E052B8"],bud:["#A78BFA","#6366F1"]};
+function rcxBin(c){ const d=el("i",{class:"rcx-bin","aria-hidden":"true"}); d.innerHTML='<svg viewBox="0 0 74 86" width="58" height="67"><rect x="8" y="16" width="58" height="66" rx="9" fill="'+c+'"/><rect x="3" y="7" width="68" height="13" rx="5" fill="'+c+'"/><rect x="3" y="7" width="68" height="13" rx="5" fill="#000" fill-opacity=".14"/><rect x="28" y="1" width="18" height="8" rx="3" fill="'+c+'"/><rect x="28" y="1" width="18" height="8" rx="3" fill="#000" fill-opacity=".14"/><path d="M24 32v36M37 32v36M50 32v36" stroke="#000" stroke-opacity=".16" stroke-width="5" stroke-linecap="round"/></svg>'; return d; }
 function rcFill(){ const c=S.rcBox; if(!c) return;
-  const me=meId(), ws=weekStartOf(today()), we=ws+7*864e5, lws=ws-7*864e5;
-  const P=[], day=d=>{ const s=WDAYS[parse(d).getDay()]; return s.slice(0,3)+"."; };
+  const me=meId(), ws=weekStartOf(today()), we=ws+7*864e5, lws=ws-7*864e5, t0=iso(today());
+  const P=[], Cap=x=>x.charAt(0).toUpperCase()+x.slice(1), day=d=>Cap(WDAYS[parse(d).getDay()]), dayS=d=>day(d).slice(0,3)+".";
+  const line=(L,t,sm,R,cls)=>el("div",{class:"rcx-l"+(cls?" "+cls:"")},L||null,el("span",{class:"rcx-lt"},el("b",{text:t}),sm?el("small",{text:sm}):null),R!=null?el("em",{text:R}):null);
+  const emo=e=>el("i",{class:"rcx-e","aria-hidden":"true",text:e});
   // la semaine dernière
-  const doneLast=allTasks().filter(t=>t.fait&&t.faitLe>=lws&&t.faitLe<ws), sc={};
+  const doneIn=(x,y)=>allTasks().filter(t=>t.fait&&t.faitLe>=x&&t.faitLe<y);
+  const doneLast=doneIn(lws,ws), donePrev=doneIn(lws-7*864e5,lws).length, sc={};
   for(const t of doneLast){ const w=t.prive?me:t.faitPar; if(w) sc[w]=(sc[w]||0)+1; }
-  P.push({k:"La semaine dernière",big:String(doneLast.length),unit:doneLast.length>1?"tâches":"tâche",
-    rows:humains().map(h=>({av:h.id,t:h.id===me?"Toi":h.nom,v:String(sc[h.id]||0),n:sc[h.id]||0})).sort((a,b)=>b.n-a.n).slice(0,4).map((r,j)=>Object.assign(r,{hi:j===0&&r.n>0}))});
+  { const n=doneLast.length, df=n-donePrev, H=humains();
+    const rows=H.map(h=>({id:h.id,nm:h.id===me?"Toi":h.nom,n:sc[h.id]||0})).sort((x,y)=>y.n-x.n).slice(0,4), mx=Math.max(1,...rows.map(r=>r.n));
+    P.push({g:"last",k:"La semaine dernière",big:String(n),sub:n>1?(H.length>1?"tâches faites ensemble.":"tâches faites."):n===1?"tâche faite.":"tâche faite. On repart de zéro !",
+      sub2:donePrev?(df>0?df+" de plus qu'avant.":df<0?(-df)+" de moins qu'avant.":"Autant qu'avant."):"",
+      vis:n&&H.length>1?el("div",{class:"rcx-card"},...rows.map((r,j)=>el("div",{class:"rcx-p"},wgdRing(r.n/mx,52,6,[avatar(r.id,34)]),el("span",{class:"rcx-lt"},el("b",{text:r.nm+(j===0&&r.n?" 👑":"")})),el("strong",{class:"rcx-gt",text:String(r.n)})))):null}); }
   // cette semaine
-  const due=allTasks().filter(t=>!t.fait&&t.echeance&&parse(t.echeance).getTime()<we).sort(sortOpen);
-  P.push({k:"Cette semaine",big:String(due.length),unit:"à faire",rows:due.slice(0,4).map(t=>({ic:"ok",t:t.titre,v:daysTo(t.echeance)<0?"en retard":day(t.echeance),late:daysTo(t.echeance)<0,hi:daysTo(t.echeance)>=0}))});
+  { const due=allTasks().filter(t=>!t.fait&&t.echeance&&parse(t.echeance).getTime()<we).sort(sortOpen);
+    const late=due.filter(t=>t.echeance<t0).length, cnt=[0,0,0,0,0,0,0];
+    for(const t of due){ const k=Math.max(0,Math.round((parse(t.echeance<t0?t0:t.echeance).getTime()-ws)/864e5)); if(k<7) cnt[k]++; }
+    const mx=Math.max(...cnt), hv=cnt.indexOf(mx), hvD=new Date(ws+hv*864e5), ti=Math.round((today().getTime()-ws)/864e5);
+    const sub2=late?(late>1?"Dont "+late+" en retard.":"Dont 1 en retard."):mx>=2&&cnt.filter(x=>x===mx).length===1&&hv>=ti?(hv===ti?"Aujourd'hui sera chargé.":Cap(WDAYS[hvD.getDay()])+" sera chargé."):"";
+    const who=t=>t.pour&&t.pour!=="tous"?(t.pour===me?"Toi":membre(t.pour).nom):"Le foyer";
+    const wk=el("div",{class:"rcx-wk"},...cnt.map((n,k)=>{ const d=new Date(ws+k*864e5); return el("div",{class:k===ti?"on":""},el("small",{text:"LMMJVSD"[k]}),wgdRing(mx?n/mx:0,40,5,[n?el("b",{text:String(n)}):null]),el("i",{text:String(d.getDate())})); }));
+    P.push({g:"week",k:"Cette semaine",big:String(due.length),sub:due.length>1?"choses à faire.":due.length===1?"chose à faire.":"chose à faire. Semaine tranquille !",sub2,
+      vis:due.length?el("div",{class:"rcx-card"},wk,...due.slice(0,2).map(t=>line(null,t.titre,who(t)+" · "+(t.echeance<t0?"en retard":t.echeance===t0?"aujourd'hui":day(t.echeance).toLowerCase())))):null}); }
   // poubelles
-  const bins=(S.bins||[]).map(b=>({b,nx:binNext(b),w:binWho(b)})).filter(x=>x.nx&&x.nx.sortie.getTime()<we);
-  if(bins.length) P.push({k:"Poubelles",big:String(bins.length),unit:bins.length>1?"sorties":"sortie",rows:bins.slice(0,4).map(x=>({ic:"bin",t:x.b.nom,s:x.w.label,v:binWhen(x.b,x.nx.sortie),hi:true}))});
+  { const bins=(S.bins||[]).map(b=>({b,nx:binNext(b),w:binWho(b)})).filter(x=>x.nx&&x.nx.sortie.getTime()<we).sort((x,y)=>x.nx.sortie-y.nx.sortie);
+    if(bins.length) P.push({g:"bin",k:"Les poubelles à sortir",big:String(bins.length),sub:bins.length>1?"sorties cette semaine.":"sortie cette semaine.",sub2:(bins.length>1?"La première, ":"C'est ")+binWhen(bins[0].b,bins[0].nx.sortie)+".",
+      vis:el("div",{class:"rcx-bins"},...bins.slice(0,3).map(x=>el("div",{class:"rcx-card rcx-bc"},rcxBin(binCol(x.b)),el("b",{text:x.b.nom}),el("small",{text:Cap(binWhen(x.b,x.nx.sortie))}),el("span",{class:"rcx-who"},x.w.ids.length===1?avatar(x.w.ids[0],22):null,el("span",{text:Cap(x.w.label)})))))}); }
   // prélèvements
-  const subs=S.abos.filter(a=>a.actif!==false).map(a=>({a,n:subNext(a)})).filter(x=>x.n&&parse(x.n).getTime()<we);
-  if(subs.length) P.push({k:"Prélèvements",big:moneyR(subs.reduce((t,x)=>t+x.a.montant,0)),rows:subs.slice(0,4).map(x=>({ic:"card",t:x.a.nom,s:day(x.n),v:moneyR(x.a.montant)}))});
+  { const subs=S.abos.filter(a=>a.actif!==false).map(a=>({a,n:subNext(a)})).filter(x=>x.n&&parse(x.n).getTime()<we).sort((x,y)=>x.n<y.n?-1:1);
+    if(subs.length) P.push({g:"pm",k:"Cette semaine, il partira",big:moneyR(subs.reduce((t,x)=>t+x.a.montant,0)),sub:"en prélèvements.",
+      vis:el("div",{class:"rcx-card"},...subs.slice(0,4).map(x=>line(emo("💳"),x.a.nom,day(x.n)+" "+parse(x.n).getDate(),moneyR(x.a.montant)))).valueOf()}); }
   // à ne pas oublier
-  const extra=[]; for(const mm of membres()){ const nb=nextBirthday(mm); if(nb&&parse(nb.date).getTime()<we) extra.push({ic:"gift",t:"Anniversaire "+de(mm.nom),v:day(nb.date),hi:true}); }
-  for(const d of S.docs) if(d.expire&&daysTo(d.expire)>=0&&daysTo(d.expire)<=30) extra.push({ic:"cal",t:d.titre,s:"expire",v:fmtDue(d.expire),hi:true});
-  if(extra.length) P.push({k:"À ne pas oublier",big:String(extra.length),unit:extra.length>1?"choses":"chose",rows:extra.slice(0,4)});
-  // budget
-  const st=monthStats(0);
-  P.push({k:"Budget de "+String(st.mois).replace(/\s\d{4}$/,""),big:moneyR(st.tot),rows:st.top.map(([k,v])=>({dot:(BCAT[k]||BCAT.autre).c,t:(BCAT[k]||BCAT.autre).nom,v:moneyR(v)}))});
+  { const ex=[]; for(const mm of membres()){ const nb=nextBirthday(mm); if(nb&&parse(nb.date).getTime()<we) ex.push({e:"🎂",t:mm.id===me?"Ton anniversaire":"Anniversaire "+de(mm.nom),s:day(nb.date),r:daysTo(nb.date)?"J-"+daysTo(nb.date):"Aujourd'hui",d:daysTo(nb.date)}); }
+    for(const d of S.docs) if(d.expire&&daysTo(d.expire)>=0&&daysTo(d.expire)<=30) ex.push({e:"📄",t:d.titre,s:"expire "+fmtDue(d.expire),r:"J-"+daysTo(d.expire),d:daysTo(d.expire)});
+    ex.sort((x,y)=>x.d-y.d);
+    if(ex.length) P.push({g:"nb",k:"À ne pas oublier",big:String(ex.length),sub:ex.length>1?"choses importantes.":"chose importante.",
+      vis:el("div",{class:"rcx-card"},...ex.slice(0,4).map(x=>line(emo(x.e),x.t,x.s,x.r)))}); }
+  // budget du mois
+  { const st=monthStats(0), M0=new Date(today().getFullYear(),today().getMonth(),1), C=budCurve(M0,x=>x.montant,today().getDate());
+    const pm=MOIS.format(new Date(M0.getFullYear(),M0.getMonth()-1,1)).replace(/\s\d{4}$/,""), mo=String(st.mois).replace(/\s\d{4}$/,"");
+    const pc=C.prevAt>1000?Math.round((C.cur-C.prevAt)/C.prevAt*100):null;
+    const card=el("div",{class:"rcx-card"}); if(st.tot>0&&(C.cur0.length>1||C.prev.length)){ const cv=wgdCurveSvg(C,monthEst(),310,96,false); cv.classList.add("rcx-cv"); card.append(cv); }
+    st.top.forEach(([k,v])=>card.append(line(el("i",{class:"rcx-dot",style:"--dc:"+(BCAT[k]||BCAT.autre).c,"aria-hidden":"true"}),(BCAT[k]||BCAT.autre).nom,null,moneyR(v))));
+    P.push({g:"bud",k:"Dépensé en "+mo,big:moneyR(st.tot),pill:pc==null?null:{t:(pc<=0?"▼ ":"▲ ")+Math.abs(pc)+" % vs "+pm,up:pc>0},vis:card.childNodes.length?card:null}); }
   if(S.rcPg==null||S.rcPg>=P.length) S.rcPg=0;
-  const i=S.rcPg, p=P[i], last=i===P.length-1, go=d=>{ const n=Math.max(0,Math.min(P.length-1,i+d)); if(n===i) return; S.rcPg=n; haptic(4); rcFill(); };
-  c.className="recap rcs"; c.innerHTML="";
-  const rows=p.rows&&p.rows.length?el("div",{class:"rcs-rows"},...p.rows.map(r=>el("div",{class:"rcs-r"},
-    r.av?avatar(r.av,34):r.dot?el("i",{class:"rcs-dot",style:"--dc:"+r.dot,"aria-hidden":"true"}):rcIc(r.ic),
-    el("span",{class:"rcs-t"},el("b",{text:r.t}),r.s?el("small",{text:r.s}):null),el("em",{class:(r.late?"late":r.hi?"hi":""),text:r.v})))):null;
-  c.append(el("div",{class:"rcs-prog","aria-hidden":"true"},...P.map((_,j)=>el("i",{class:j<i?"done":j===i?"on":""}))),
-    el("div",{class:"rcs-hd"},el("span",{class:"rcs-k",text:p.k})),
-    el("div",{class:"rcs-big"},el("b",{text:p.big}),p.unit?el("small",{text:p.unit}):null),
-    rows||el("div",{class:"rcs-sp"}),
-    el("button",{type:"button",class:"rcs-go",id:"rcsGo",text:last?"C'est noté":"Suivant",onclick:e=>{ e.stopPropagation(); if(last){ S.rcClose&&S.rcClose(); } else go(1); }}));
+  const i=S.rcPg, p=P[i], last=i===P.length-1, G=RCX_G[p.g], go=d=>{ const n=Math.max(0,Math.min(P.length-1,i+d)); if(n===i) return; S.rcPg=n; haptic(4); rcFill(); };
+  const bl=String(p.big).replace(/[\s\u00a0\u202f]+€/,"€").length;
+  c.className="rcx"; c.style.cssText="--sc:"+G[0]+";--sc2:"+G[1]; c.innerHTML="";
+  c.append(...[el("div",{class:"rcx-prog","aria-hidden":"true"},...P.map((_,j)=>el("i",{class:j<=i?"on":""}))),
+    el("div",{class:"rcx-top"},el("span",{text:"Ta semaine · "+new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"short"}).format(new Date(ws))}),
+      el("button",{type:"button",class:"rcx-x","aria-label":"Fermer",onclick:e=>{ e.stopPropagation(); S.rcClose&&S.rcClose(); }},nuH("span",{"aria-hidden":"true"},'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'))),
+    el("div",{class:"rcx-k",text:p.k}),
+    el("div",{class:"rcx-big"+(bl>6?" s2":bl>3?" s1":"")},el("b",{class:"rcx-gt",text:String(p.big).replace(/[\s\u00a0\u202f]+€/,"€")})),
+    p.sub?el("div",{class:"rcx-sub"},p.sub,p.sub2?el("span",{text:" "+p.sub2}):null):null,
+    p.pill?el("span",{class:"rcx-pill"+(p.pill.up?" up":""),text:p.pill.t}):null,
+    el("div",{class:"rcx-vis"},p.vis||null),
+    last?el("button",{type:"button",class:"rcx-go",id:"rcsGo",text:"C'est noté",onclick:e=>{ e.stopPropagation(); S.rcClose&&S.rcClose(); }})
+        :el("button",{type:"button",class:"rcx-tap",id:"rcsGo",text:"Touche pour la suite",onclick:e=>{ e.stopPropagation(); go(1); }})].filter(Boolean));
   c.onclick=e=>{ if(e.target.closest("button")) return; const r=c.getBoundingClientRect(); go(e.clientX-r.left<r.width/3?-1:1); };
 }
 
