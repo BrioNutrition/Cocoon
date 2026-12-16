@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="16/12 13:11";</script>
+<script>window.COCOON_BUILD="16/12 13:27";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -5285,6 +5285,7 @@ html[data-theme]:root body .wrap.on-home #accBudget[data-pg="0"] .wg-sec>span{--
 html.acc-pre body .wrap.on-home #homeL2{visibility:hidden}
 html.acc-pre body .wrap.on-home #famB,html.acc-pre body .wrap.on-home>.topbar .head-right>*,html.acc-pre body .wrap.on-home #homeL2,html.acc-pre body .wrap.on-home #homeHello,html.acc-pre body .wrap.on-home #dayCard,html.acc-pre body .wrap.on-home #accBudget{opacity:0}
 .hz-t .hz-fi,.wgd .wgd-ri{will-change:auto}
+.hz-pg.hz-un>*{opacity:0}
 
 .nu-d.fut{opacity:.5}.nu-d.fut.on{opacity:1}
 .nu-rg{position:relative;width:40px;height:40px;display:grid;place-items:center}
@@ -10098,7 +10099,9 @@ function renderWidgets(){ try{ famBar(); }catch(_){} try{ accIntroArm(); }catch(
       if(d.o.badge) b.append(el("em",{class:"hz-dot"+(d.o.red?" late":""),"aria-hidden":"true"})); /* (15 déc., Angel) juste une pastille rouge, sans le chiffre */
       b.append(el("b",{text:d.title})); g.append(b); }); /* (13 nov., choix B d'Angel) juste l'icône et le nom, centrés, 3 par ligne */
     pager.append(el("div",{class:"hz-track"},el("div",{class:"hz-pg hz-mur"},...murPage()),el("div",{class:"hz-pg"},g),el("div",{class:"hz-pg hz-wg"},wgGrid())));
-    const upd=i=>{ if(i===0&&murNew()){ murSee(); setTimeout(()=>{ const d0=dots.children[0]; if(d0) d0.classList.remove("new"); },900); } if(box._pg===i) return; box._pg=i; S.hzPg=i; box.dataset.pg=i; hzH(box,i); if(S.accIntroDone&&box._pos&&!(S.hzSeen||(S.hzSeen={}))[i]){ S.hzSeen[i]=1; const pgI=pager.querySelectorAll(".hz-pg")[i]; if(pgI&&!FX_RM()) accPageIntro(pgI,140); } if(!S.accIntroDone) (S.hzSeen||(S.hzSeen={}))[i]=1; ttl.textContent=TT[i]; mod.hidden=i!==2; [...dots.children].forEach((d,k)=>d.setAttribute("aria-selected",String(k===i))); };
+    /* (16 déc., Angel) une page pas encore vue pendant ce lancement reste vide pendant le glissé : son contenu n'arrive qu'avec son animation */
+    if(!FX_RM()){ const cur=S.hzPg==null?1:S.hzPg; [...pager.querySelectorAll(".hz-pg")].forEach((p,i)=>{ if(i!==cur&&!(S.hzSeen||{})[i]) p.classList.add("hz-un"); }); }
+    const upd=i=>{ if(i===0&&murNew()){ murSee(); setTimeout(()=>{ const d0=dots.children[0]; if(d0) d0.classList.remove("new"); },900); } if(box._pg===i) return; box._pg=i; S.hzPg=i; box.dataset.pg=i; hzH(box,i); if(S.accIntroDone&&box._pos&&!(S.hzSeen||(S.hzSeen={}))[i]){ S.hzSeen[i]=1; const pgI=pager.querySelectorAll(".hz-pg")[i]; if(pgI){ pgI.classList.remove("hz-un"); if(!FX_RM()) accPageIntro(pgI,60); } } if(!S.accIntroDone){ (S.hzSeen||(S.hzSeen={}))[i]=1; const pgJ=pager.querySelectorAll(".hz-pg")[i]; if(pgJ) pgJ.classList.remove("hz-un"); } ttl.textContent=TT[i]; mod.hidden=i!==2; [...dots.children].forEach((d,k)=>d.setAttribute("aria-selected",String(k===i))); };
     /* le glissé : la bande suit le doigt (même immobile) ; vertical = la page défile normalement (touch-action:pan-y) */
     { let pid=null, sx=0, sy=0, dx=0, mode=0, lx=0, lt=0, vx=0, moved=false; const N=3;
       pager.addEventListener("pointerdown",e=>{ if(e.pointerType==="mouse"&&e.button!==0) return; pid=e.pointerId; sx=lx=e.clientX; sy=e.clientY; lt=e.timeStamp; dx=0; vx=0; mode=0; moved=false; });
