@@ -5924,7 +5924,7 @@ html[data-theme="light"] .pz-j{color:var(--yd)}html[data-theme="light"] .pz-j.ho
 
 /* (16 déc., Angel) Calendrier du téléphone : aperçu + interrupteurs */
 .cs-in{display:flex;flex-direction:column;align-items:stretch}
-.cs-ic{margin:4px auto 12px;width:62px;height:66px}
+.cs-ic{margin:26px auto 14px;width:62px;height:66px}
 .cs-ti{font:750 23px/1.15 var(--f-body)!important;letter-spacing:-.02em;text-align:center;margin:0 20px 16px!important}
 .cs-b{background:var(--surface);border-radius:24px;padding:6px 16px;margin-bottom:12px}
 html[data-theme="light"] .cs-b{background:#fff}
@@ -13786,8 +13786,13 @@ function openCalSheet(){ try{ localStorage.setItem("cocoon.agSheet","1"); }catch
   const ic=el("div",{class:"agc-ic cs-ic","aria-hidden":"true"},el("div",{class:"agc-m",text:new Intl.DateTimeFormat("fr-FR",{month:"short"}).format(d).replace(".","")}),el("div",{class:"agc-d",text:String(d.getDate())}));
   const prev=el("div",{class:"cs-b cs-prev"});
   const drawPrev=()=>{ prev.innerHTML=""; const t0=iso(today()), lim=iso(new Date(today().getTime()+7*864e5));
-    const L=calEvents().filter(e=>e.date>=t0&&e.date<=lim&&calTypeOf(e)).slice(0,4);
-    if(!L.length){ prev.append(el("p",{class:"cs-none",text:"Rien de prévu ces 7 prochains jours."})); }
+    const L=calEvents().filter(e=>e.date>=t0&&e.date<=lim&&calTypeOf(e)).slice(0,5);
+    /* (16 déc., Angel) des exemples pour chaque type qui manque, même sans rien de prévu */
+    const dI=n=>iso(new Date(today().getTime()+n*864e5)), off=calOff(), has=new Set(L.map(e=>calTypeOf(e)[0]));
+    const EX={ev:{uid:"r-x",titre:"14h · Dentiste",date:dI(1)},bin:{uid:"bin-x",titre:"Sortir la poubelle jaune",date:dI(1),timed:true,time:"193000"},anniv:{uid:"bd-x",titre:"Anniversaire de Léa",date:dI(3)},pm:{uid:"ab-x",titre:"Prélèvement Netflix · 13,49 €",date:dI(4)},pap:{uid:"d-x",titre:"Passeport expire",date:dI(6)}};
+    for(const k of ["ev","bin","anniv","pm","pap"]) if(L.length<5&&!has.has(k)&&!off.includes(k)) L.push(EX[k]);
+    L.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+    if(!L.length){ prev.append(el("p",{class:"cs-none",text:"Rien n'apparaîtra dans ton téléphone."})); }
     for(const e of L){ const T=calTypeOf(e); let ti=e.titre||"", tm="Journée"; const m=ti.match(/^(\d{1,2}h\d{0,2}) · /); if(m){ const q=m[1].split("h"); tm=q[0].padStart(2,"0")+":"+(q[1]||"00").padEnd(2,"0"); ti=ti.slice(m[0].length); } else if(e.timed&&/^\d{6}$/.test(e.time||"")) tm=e.time.slice(0,2)+":"+e.time.slice(2,4);
       const dd=daysTo(e.date), dl=dd===0?"Aujourd'hui":dd===1?"Demain":new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric"}).format(new Date(e.date+"T12:00:00"));
       prev.append(el("div",{class:"cs-ev"},el("i",{style:"background:"+T[2]}),el("span",{class:"cs-et"},el("b",{text:ti}),el("small",{text:dl.charAt(0).toUpperCase()+dl.slice(1)})),el("span",{class:"cs-tm",text:tm}))); }
