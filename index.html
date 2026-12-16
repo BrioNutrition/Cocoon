@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="16/12 15:03";</script>
+<script>window.COCOON_BUILD="16/12 15:07";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -7945,7 +7945,7 @@ function bxStacks(f,G){ const me=meId(), seen=S.bxSeen!=null?S.bxSeen:actSeen(),
   const dayOf=at=>{ const n=daysTo(iso(new Date(at))); return n===0?"Aujourd'hui":n===-1?"Hier":new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long"}).format(new Date(at)).replace(/^./,x=>x.toUpperCase()); };
   const when=at=>{ const m=Math.floor((now-at)/60000); return m<1?"À l'instant":m<60?"il y a "+m+" min":new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit"}).format(new Date(at)); };
   const txtOf=e=>{ const qs=[...new Set(e.q.filter(Boolean))], qt=qs.length>4?qs.slice(0,4).join(", ")+" et "+(qs.length-4)+" autre"+(qs.length>5?"s":""):qs.join(", "), mine=e.who===me;
-    return el("p",{class:"bxn-p"},el("b",{text:mine?"Toi":(membre(e.who).nom||"Quelqu'un")})," "+(mine?e.txt.replace(/^a /,"as "):e.txt)+(qs.length>1?" : ":" "),el("q",{text:qt})); };
+    return el("p",{class:"bxn-p"},el("b",{text:mine?"Tu":(membre(e.who).nom||"Quelqu'un")})," "+(mine?e.txt.replace(/^a /,"as "):e.txt)+(qs.length>1?" : ":" "),el("q",{text:qt})); };
   const line=e=>{ const nw=e.who!==me&&e.at>seen; return el("div",{class:"bxn-b"},avatar(e.who,30),el("div",{class:"bxn-tx"},txtOf(e),bxMerci(e,me)),nw?el("i",{class:"bxn-dot","aria-label":"nouveau"}):null); };
   /* jours, puis une pile par rubrique (rangées par dernière action) */
   const days=[]; for(const e of G.slice(0,80)){ const d=dayOf(e.at); let D=days[days.length-1]; if(!D||D.d!==d) days.push(D={d,st:new Map()}); const rb=BX_RB[e.ic]||"autre"; if(!D.st.has(rb)) D.st.set(rb,[]); D.st.get(rb).push(e); }
