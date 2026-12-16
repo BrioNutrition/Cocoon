@@ -5922,6 +5922,12 @@ html[data-theme="light"] .pz-j{color:var(--yd)}html[data-theme="light"] .pz-j.ho
 .pz-dot{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;background:#FF3B30}.pz-dot.o{background:#FF9F0A}
 .pz-rec .dg-grid{margin:0}
 
+/* (16 déc., Angel) avatars à la couleur du thème, retour façon Apple dans les menus du profil */
+.av.av-th:not(:has(img)):not(.av-pet){color:#1C1B2E!important}
+.av.av-th.av-pet{background:color-mix(in srgb,var(--y) 28%,var(--surface))!important}
+.ms-back{background:none!important;box-shadow:none!important;border:0!important;padding:6px 8px 6px 0!important;gap:2px!important;font:400 17px/1 var(--f-body)!important;color:var(--y)!important;letter-spacing:-.01em;margin-left:-6px;-webkit-tap-highlight-color:transparent}
+html[data-theme="light"] .ms-back{color:var(--yd)!important}
+.ms-back svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* (16 déc., choix A d'Angel) Moi façon identifiant Apple */
 .view[data-view="moi"] #spaceHead{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 .mo-pf{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0 16px;text-align:center}
@@ -6080,7 +6086,7 @@ html[data-theme="light"] .mzb-avs i{box-shadow:0 0 0 2px #fff}
 
   <!-- MON ESPACE -->
   <section class="view" data-view="moi" hidden>
-    <button type="button" class="ms-back" id="moiBack"><span aria-hidden="true">‹</span>Moi</button>
+    <button type="button" class="ms-back" id="moiBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5L7.5 12l7.5 7.5"/></svg>Moi</button>
     <div class="space-head" id="spaceHead"></div>
     <div id="moiPrem"></div>
     <div id="moiTiles"></div>
@@ -6546,7 +6552,7 @@ let THUMB_SAVE=0; const saveThumbs=()=>{ clearTimeout(THUMB_SAVE); THUMB_SAVE=se
 async function makeThumb(ref,url){ if(!ref||THUMBS[ref]||THUMB_Q.has(ref)||/^data:/.test(ref)) return; THUMB_Q.add(ref);
   try{ const r=await fetch(url); if(!r.ok) throw 0; const bm=await createImageBitmap(await r.blob()); const N=192, k=Math.max(N/bm.width,N/bm.height), w=bm.width*k, h=bm.height*k;
     const c=document.createElement("canvas"); c.width=c.height=N; c.getContext("2d").drawImage(bm,(N-w)/2,(N-h)/2,w,h); THUMBS[ref]=c.toDataURL("image/jpeg",.82); saveThumbs(); }catch(_){} THUMB_Q.delete(ref); }
-function avatarFor(m,size,cls){ const a=el("span",{class:"av"+(cls?" "+cls:""),style:"background:"+(m.c||"#888")+(size?";width:"+size+"px;height:"+size+"px;font-size:"+Math.round(size*.45)+"px":""),"aria-hidden":"true"});
+function avatarFor(m,size,cls){ const a=el("span",{class:"av av-th"+(cls?" "+cls:""),style:"background:var(--y)"+(size?";width:"+size+"px;height:"+size+"px;font-size:"+Math.round(size*.45)+"px":""),"aria-hidden":"true"});
   const th=m.photo&&THUMBS[m.photo], u=th||imgUrl(m.photo); if(u&&!th&&m.photo) makeThumb(m.photo,u); if(u) a.append(el("img",{src:u,alt:"",decoding:"sync"})); else if(typeOf(m)==="animal"){ a.classList.add("av-pet"); a.textContent=petEmo(m); if(size) a.style.fontSize=Math.round(size*.56)+"px"; } else a.textContent=(m.nom||"?").slice(0,1).toUpperCase(); return a; }
 function avatar(id,size){ return avatarFor(membre(id),size); }
 /* animal sans photo : l'emoji du téléphone (Apple, Android…) qui correspond à son espèce */
@@ -7387,7 +7393,7 @@ function buildEditor(){
   const nais=el("input",{type:"date",id:"fiNaissance","aria-label":"Date de naissance"}); nais.value=d.naissance||"";
   const naisP=apPick(d.naissance?apDate(d.naissance):needBirth?"À indiquer":"Facultatif",nais);
   nais.addEventListener("input",()=>{ d.naissance=nais.value||null; naisP.firstChild.textContent=d.naissance?apDate(d.naissance):needBirth?"À indiquer":"Facultatif"; refreshPreview(); });
-  const main=el("div",{class:"ap-main fi-main",style:"--apc:"+(d.c||"#A9B4C2")},el("div",{class:"fi-top"},av,nom),
+  const main=el("div",{class:"ap-main fi-main",style:"--apc:var(--y)"},el("div",{class:"fi-top"},av,nom),
     apIn("<g/>","Surnom",sur),apRow("cal",t==="animal"?"Naissance ou adoption":"Naissance"+(needBirth?" *":""),naisP));
   if(t==="animal"){ main.append(apRow("<g/>","Espèce",apSel(ESPECES.map(e=>[e,e]),d.espece||"Chat",v=>{ d.espece=v; refreshPreview(); buildEditor(); },"Espèce","fiEspece")));
     const race=bind(el("input",{type:"text",id:"fiRace",maxlength:"40",placeholder:"Européen, golden…"}),"race"); race.value=d.race||""; main.append(apIn("<g/>","Race",race)); }
@@ -7396,7 +7402,7 @@ function buildEditor(){
   // Couleur
   const cols=el("div",{class:"cl-cols ap-cols",role:"radiogroup","aria-label":"Couleur"});
   for(const c of COLORS) cols.append(el("button",{type:"button",role:"radio","aria-checked":String(d.c===c),"aria-label":"Couleur "+c,style:"--c:"+c,onclick:()=>{ haptic(5); d.c=c; refreshPreview(); buildEditor(); }}));
-  f.append(apSec("Couleur"),el("div",{class:"ap-opt"},el("div",{class:"ap-r ap-colr"},cols)));
+  /* (16 déc., Angel) plus de couleur par profil : tout suit le thème */
   // Bio
   const bio=bind(el("textarea",{id:"fiBio",maxlength:"240",rows:"2","aria-label":"Quelques mots",placeholder:t==="animal"?"Adore les boîtes en carton, déteste l'aspirateur…":t==="enfant"?"Fan de dinosaures, foot le mercredi…":"Quelques mots sur toi…"}),"bio"); bio.value=d.bio||"";
   f.append(apSec("Quelques mots"),el("div",{class:"ap-f ap-notes"},apIc("note"),bio));
