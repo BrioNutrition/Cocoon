@@ -5925,6 +5925,7 @@ html[data-theme="light"] .pz-j{color:var(--yd)}html[data-theme="light"] .pz-j.ho
 /* (16 déc., Angel) Calendrier du téléphone : aperçu + interrupteurs */
 .cs-in{display:flex;flex-direction:column;align-items:stretch}
 .cs-ic{margin:26px auto 14px;width:62px;height:66px}
+.cs-emo{margin:22px auto 10px;width:max-content;font:72px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;letter-spacing:0;text-align:center;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
 .cs-ti{font:750 23px/1.15 var(--f-body)!important;letter-spacing:-.02em;text-align:center;margin:0 20px 16px!important}
 .cs-b{background:var(--surface);border-radius:24px;padding:6px 16px;margin-bottom:12px}
 html[data-theme="light"] .cs-b{background:#fff}
@@ -13783,7 +13784,7 @@ function calKeep(e){ const t=calTypeOf(e); return !t||!calOff().includes(t[0]); 
 function openCalSheet(){ try{ localStorage.setItem("cocoon.agSheet","1"); }catch(_){} if(!(S.prefs||{}).agSheetVu){ S.prefs=Object.assign({},S.prefs||{},{agSheetVu:true}); if(S.db&&S.uid) S.db.doc("data/users/"+S.uid+"/prefs").set(S.prefs).catch(()=>{}); }
   const U=upSheet("calPage","Ton calendrier dans ton téléphone"), sheet=U.sheet, close=U.close; sheet.classList.add("ag-sheet","cs-sheet");
   const d=new Date();
-  const ic=el("div",{class:"agc-ic cs-ic","aria-hidden":"true"},el("div",{class:"agc-m",text:new Intl.DateTimeFormat("fr-FR",{month:"short"}).format(d).replace(".","")}),el("div",{class:"agc-d",text:String(d.getDate())}));
+  const ic=el("div",{class:"cs-emo","aria-hidden":"true",text:"\u{1F4C5}"}); /* (16 déc., Angel) emoji officiel d'Apple (📅) au lieu du calendrier dessiné */
   const prev=el("div",{class:"cs-b cs-prev"});
   const drawPrev=()=>{ prev.innerHTML=""; const t0=iso(today()), lim=iso(new Date(today().getTime()+7*864e5));
     const L=calEvents().filter(e=>e.date>=t0&&e.date<=lim&&calTypeOf(e)).slice(0,5);
