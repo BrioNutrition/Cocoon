@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="17/12 11:44";</script>
+<script>window.COCOON_BUILD="17/12 11:55";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -1948,48 +1948,103 @@ body:has(.wrap.finishing){background:var(--au-bg)!important}
 /* (17 déc., choix B d'Angel, inversé) « enfin serein » : titre en haut, trois vraies cartes de l'app en éventail en dessous, bouton en bas */
 .splash .sp-cards.spf{display:block;flex:1 1 auto;min-height:230px;position:relative;margin:4px -6px 6px;pointer-events:none}
 .spf-in{position:absolute;left:50%;top:50%;width:350px;height:440px;transform:translate(-50%,-50%) scale(var(--k,1))}
-.spf-c{position:absolute;background:var(--surface);border-radius:22px;padding:14px 15px;box-shadow:0 18px 40px rgba(0,0,0,.35);rotate:var(--r);color:var(--ink);text-align:left}
-:root[data-theme="light"] .spf-c{box-shadow:none;background:#fff}
-.spf-c h4{font-size:13px;font-weight:700;margin:0 0 10px;letter-spacing:-.01em}
-.spf-1{left:0;top:0;width:236px}.spf-2{right:0;top:146px;width:200px}.spf-3{left:8px;top:292px;width:222px}
-.spf-tl{display:grid;grid-template-columns:38px 1fr;gap:6px 8px;align-items:start;font-size:12px;color:var(--muted)}
-.spf-tl>span{padding-top:6px;font-variant-numeric:tabular-nums}
-.spf-b{border-radius:9px;padding:6px 8px;font-weight:600;font-size:12.5px;color:var(--ink);border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 24%,var(--surface))}
-.spf-b small{display:block;color:var(--muted);font-weight:500;font-size:11px}
-.spf-it{display:flex;gap:8px;align-items:center;font-size:13px;padding:5px 0}
-.spf-it i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none;box-sizing:border-box}
-.spf-it.ok i{background:#3CC37A;border-color:#3CC37A}
-.spf-it.ok span{text-decoration:line-through;color:var(--muted)}
-.spf-big{font-size:28px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(100deg,#9C5CE6,#5E60E8);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.spf-3 svg{display:block;color:var(--muted)}
-.splash:not(.sp-wait) .spf-c{animation:spFan .75s cubic-bezier(.2,.8,.2,1) calc(.12s + var(--i)*.1s) both}
-@keyframes spFan{from{opacity:0;rotate:0deg;translate:0 34px}to{opacity:1;rotate:var(--r);translate:0 0}}
-@media (prefers-reduced-motion:reduce){.splash .spf-c{animation:none!important}}
-.splash .sp-cards.spf li::before{content:none}
+/* (17 déc., Angel) « enfin serein » : une seule bulle au milieu qui raconte le parcours en boucle (motion design) :
+   1 Dis-le à Cocoony (on tape, la bulle part, Cocoony répond) · 2 Tout se range tout seul (courses + calendrier tombent en place)
+   3 Le foyer s'en occupe (Emma coche, notification, on touche « Merci ») · 4 Les comptes suivent (montant qui monte, courbe, qui doit quoi) */
+.spj{position:absolute;inset:14px 5px;border-radius:30px;background:var(--surface);overflow:hidden;color:var(--ink);text-align:left;--pk:color-mix(in srgb,var(--surface) 86%,var(--ink));--ez:cubic-bezier(.2,.8,.2,1);--sp:cubic-bezier(.34,1.42,.64,1)}
+:root[data-theme="light"] .spj{background:#fff;--pk:#F3F2EF}
+.spj-top{position:absolute;left:20px;right:20px;top:18px}
+.spj-prog{display:flex;gap:5px}
+.spj-prog i{flex:1;height:3px;border-radius:3px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden}
+.spj-prog b{display:block;height:100%;width:0;border-radius:3px;background:var(--y)}
+.spj-lab{position:relative;height:28px;margin-top:15px}
+.spj-lab span{position:absolute;left:0;top:0;white-space:nowrap;font-size:20px;font-weight:750;letter-spacing:-.025em;opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .3s,transform .5s var(--ez),filter .3s}
+.spj-lab span.on{opacity:1;transform:none;filter:none;transition-delay:.12s}
+.spj-lab em{font-style:normal;color:var(--muted);font-weight:600;font-size:13px;margin-right:8px;letter-spacing:0;vertical-align:2px}
+.spj-sc{position:absolute;left:18px;right:18px;top:88px;bottom:18px;opacity:0;transform:translateY(18px) scale(.97);filter:blur(6px);transition:opacity .4s ease,transform .6s var(--ez),filter .4s ease}
+.spj-sc.on{opacity:1;transform:none;filter:none}
+.spj-sc.out{opacity:0;transform:translateY(-16px) scale(.98);filter:blur(6px)}
+.spj-e{width:24px;height:24px;border-radius:50%;background:var(--y);color:#1C1B2E;font-size:11.5px;font-weight:800;display:inline-grid;place-items:center;flex:none}
+.spj-cd{background:var(--pk);border-radius:20px;padding:12px 14px}
+.spj-cd h5{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px;min-height:24px}
+.spj-it{display:flex;align-items:center;gap:10px;font-size:15.5px;font-weight:600;padding:7px 0}
+.spj-it i{position:relative;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box;flex:none;transition:background .25s,border-color .25s,transform .35s var(--sp)}
+.spj-it i::after{content:"";position:absolute;left:6px;top:2.5px;width:5px;height:10px;border:solid #fff;border-width:0 2.2px 2.2px 0;rotate:45deg;opacity:0;scale:.3;transition:opacity .2s,scale .35s var(--sp)}
+.spj-it span{position:relative;transition:color .3s}
+.spj-it span::after{content:"";position:absolute;left:24px;right:0;top:52%;height:1.6px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ez) .1s}
+.spj-it.ok i{background:#3CC37A;border-color:#3CC37A}.spj-it.ok i::after{opacity:1;scale:1}
+.spj-it.ok span{color:var(--muted)}.spj-it.ok span::after{transform:scaleX(1)}
+/* 1 · Cocoony */
+.spj-s0{display:flex;flex-direction:column}
+.spj-th{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding-bottom:14px}
+.spj-me{align-self:flex-end;max-width:84%;padding:11px 15px;border-radius:21px 21px 6px 21px;background:linear-gradient(135deg,#FFB547,#FF7A59);color:#1C1B2E;font-size:15px;font-weight:600;line-height:1.3;opacity:0;transform:translateY(46px) scale(.86);transform-origin:100% 100%;transition:opacity .25s,transform .6s var(--sp)}
+.spj-s0.sent .spj-me{opacity:1;transform:none}
+.spj-co{display:flex;gap:8px;align-items:flex-end;opacity:0;transform:translateY(12px) scale(.9);transform-origin:0 100%;transition:opacity .25s,transform .55s var(--sp)}
+.spj-s0.rep .spj-co{opacity:1;transform:none}
+.spj-av{width:30px;height:30px;border-radius:9px;flex:none;background:var(--y)}
+.spj-co>div{padding:11px 15px;border-radius:21px 21px 21px 6px;background:var(--pk);font-size:15px;font-weight:650;line-height:1.3}
+.spj-co small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:3px}
+.spj-dots{position:absolute;left:38px;bottom:14px;display:flex;gap:4px;padding:13px 14px;border-radius:19px 19px 19px 6px;background:var(--pk);opacity:0;transform:scale(.5);transform-origin:0 100%;transition:opacity .2s,transform .35s var(--sp)}
+.spj-s0.typing .spj-dots{opacity:1;transform:none}
+.spj-dots i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:spjDot 1s ease-in-out infinite}
+.spj-dots i:nth-child(2){animation-delay:.15s}.spj-dots i:nth-child(3){animation-delay:.3s}
+@keyframes spjDot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.spj-in{height:48px;border-radius:999px;background:var(--pk);display:flex;align-items:center;padding:0 6px 0 17px;font-size:15px;font-weight:500}
+.spj-tx{white-space:nowrap;overflow:hidden}
+.spj-tx:empty::before{content:"Demande à Cocoony…";color:var(--muted)}
+.spj-car{width:2px;height:19px;border-radius:2px;background:var(--y);margin-left:1px;animation:spjCar 1s steps(1) infinite}
+.spj-s0:not(.ty) .spj-car,.spj-s0.sent .spj-car{visibility:hidden}
+@keyframes spjCar{50%{opacity:0}}
+.spj-go{margin-left:auto;width:36px;height:36px;border-radius:50%;background:var(--y);color:#1C1B2E;display:grid;place-items:center;flex:none}
+.spj-go svg{width:17px;height:17px}
+.spj-s0.sent .spj-go{animation:spjPress .4s var(--ez)}
+@keyframes spjPress{40%{transform:scale(.8)}}
+/* 2 · tout se range */
+.spj-s1{display:flex;flex-direction:column;gap:12px}
+.spj-s1 .spj-cd,.spj-s1 .spj-it,.spj-s1 .spj-ev{opacity:0;transform:translateY(-26px) scale(.95);transition:opacity .3s,transform .65s var(--sp)}
+.spj-s1 .spj-ev{transform:translateX(-24px)}
+.spj-s1.k1 .spj-cd,.spj-s1.k1 .spj-it,.spj-s1.k1 .spj-ev{opacity:1;transform:none}
+.spj-s1.k1 .spj-it.i1{transition-delay:.28s}.spj-s1.k1 .spj-it.i2{transition-delay:.42s}
+.spj-s1.k1 .spj-ca{transition-delay:.75s}.spj-s1.k1 .spj-ev{transition-delay:1s}
+.spj-ca{display:flex;gap:12px;align-items:center}
+.spj-cal{width:54px;height:58px;border-radius:13px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+:root[data-theme="light"] .spj-cal{background:#fff}
+.spj-cal small{font-size:10.5px;font-weight:800;color:#FF3B30;letter-spacing:.04em}
+.spj-cal b{font-size:25px;font-weight:700;line-height:1}
+.spj-ev{flex:1;border-left:3px solid #3E7BEA;background:color-mix(in srgb,#3E7BEA 22%,transparent);border-radius:10px;padding:8px 11px}
+.spj-ev b{display:block;font-size:15px}.spj-ev small{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+/* 3 · le foyer s'en occupe */
+.spj-s2 .spj-cd{position:absolute;left:0;right:0;top:78px}
+.spj-who{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:650;opacity:0;transform:scale(.6);transition:opacity .25s,transform .45s var(--sp)}
+.spj-s2.k1 .spj-who{opacity:1;transform:none}
+.spj-nt{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:19px;background:var(--pk);opacity:0;transform:translateY(-34px) scale(.94);transition:opacity .25s,transform .6s var(--sp)}
+:root:not([data-theme="light"]) .spj-nt{background:color-mix(in srgb,var(--surface) 72%,var(--ink));box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.spj-s2.k4 .spj-nt{opacity:1;transform:none}
+.spj-nt b{display:block;font-size:14px}.spj-nt small{color:var(--muted);font-size:12px}
+.spj-mc{margin-left:auto;display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;background:var(--y);color:#1C1B2E;font-weight:700;font-size:13px;transition:background .3s,color .3s}
+.spj-mc::before{content:"✓";display:inline-block;max-width:0;overflow:hidden;transition:max-width .3s var(--ez),margin .3s var(--ez)}
+.spj-s2.k6 .spj-mc{background:#3CC37A;color:#fff}.spj-s2.k6 .spj-mc::before{max-width:14px;margin-right:4px}
+.spj-tap{position:absolute;left:150px;top:250px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.26);border:2px solid rgba(255,255,255,.7);box-sizing:border-box;opacity:0;pointer-events:none;transition:left .75s cubic-bezier(.45,0,.2,1),top .75s cubic-bezier(.45,0,.2,1),opacity .3s,transform .18s}
+:root[data-theme="light"] .spj-tap{background:rgba(28,27,46,.12);border-color:rgba(28,27,46,.35)}
+.spj-s2.k5 .spj-tap{opacity:1;left:236px;top:9px}
+.spj-s2.k6 .spj-tap{transform:scale(.78)}
+.spj-s2.k7 .spj-tap{opacity:0;transform:scale(1.5);transition:opacity .35s,transform .35s}
+/* 4 · les comptes suivent */
+.spj-k{font-size:13px;font-weight:700;color:var(--muted)}
+.spj-amt{font-size:46px;font-weight:800;letter-spacing:-.035em;line-height:1.05;margin-top:2px;font-variant-numeric:tabular-nums;background:linear-gradient(100deg,#9C5CE6,#5E60E8);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.spj-dl{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,#9C5CE6 18%,transparent);font-size:13px;font-weight:650;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .5s var(--sp)}
+.spj-s3.k1 .spj-dl{opacity:1;transform:none;transition-delay:.15s}
+.spj-cv{display:block;width:100%;height:96px;margin-top:10px;overflow:visible}
+.spj-nw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s var(--ez)}
+.spj-s3.k1 .spj-nw{stroke-dashoffset:0;transition-delay:.35s}
+.spj-pt{transform-box:fill-box;transform-origin:center;scale:0;transition:scale .5s var(--sp)}
+.spj-s3.k1 .spj-pt{scale:1;transition-delay:1.05s}
+.spj-qd{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 12px;border-radius:18px;background:var(--pk);font-size:14.5px;font-weight:600;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .55s var(--sp)}
+.spj-qd b{color:var(--y)}:root[data-theme="light"] .spj-qd b{color:var(--yd)}
+.spj-s3.k1 .spj-qd{opacity:1;transform:none;transition-delay:1.35s}
+@media (prefers-reduced-motion:reduce){.spj *{transition:none!important;animation:none!important}}
 /* (17 déc., Angel) « enfin serein » du même dégradé orange qui défile que le « Plus » de Cocoon Plus ; cartes animées en boucle */
 .splash .sp-grad.sp-plus{background:linear-gradient(90deg,#FFB547,#FF7A1A 25%,#FF4D2E 50%,#FF7A1A 75%,#FFB547);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:paPlus 3.2s linear infinite;padding-right:2px}
-@property --on{syntax:"<number>";inherits:true;initial-value:0}
-.spf-tl{position:relative}
-.spf-now{position:absolute;left:30px;right:-4px;top:4%;height:2px;border-radius:2px;background:#FF3B30;opacity:0;pointer-events:none}
-.spf.loop .spf-now{animation:spfNow 6s ease-in-out 1s infinite}
-.spf-now::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#FF3B30}
-@keyframes spfNow{0%{top:4%;opacity:0}8%{opacity:1}80%{top:96%;opacity:1}90%,100%{top:96%;opacity:0}}
-.spf-it{--on:0}
-.spf-it i{position:relative;background:color-mix(in srgb,#3CC37A calc(var(--on)*100%),transparent);border-color:color-mix(in srgb,#3CC37A calc(var(--on)*100%),var(--line))}
-.spf-it i::after{content:"";position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;rotate:45deg;opacity:var(--on);scale:calc(.4 + var(--on)*.6)}
-.spf-it span{position:relative;color:color-mix(in srgb,var(--muted) calc(var(--on)*100%),var(--ink))}
-.spf-it span::after{content:"";position:absolute;left:0;right:0;top:52%;height:1.5px;background:currentColor;transform-origin:left;transform:scaleX(var(--on))}
-.spf.loop .spf-k1{animation:spfK1 6s ease 1s infinite}.spf.loop .spf-k2{animation:spfK2 6s ease 1s infinite}.spf.loop .spf-k3{animation:spfK3 6s ease 1s infinite}
-@keyframes spfK1{0%,10%{--on:0}16%,82%{--on:1}90%,100%{--on:0}}
-@keyframes spfK2{0%,30%{--on:0}36%,82%{--on:1}90%,100%{--on:0}}
-@keyframes spfK3{0%,50%{--on:0}56%,82%{--on:1}90%,100%{--on:0}}
-.spf-cv{stroke-dasharray:1;stroke-dashoffset:1}
-.spf.loop .spf-cv{animation:spfDraw 6s ease-in-out 1s infinite}
-@keyframes spfDraw{0%{stroke-dashoffset:1;opacity:1}42%{stroke-dashoffset:0}84%{stroke-dashoffset:0;opacity:1}94%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
-.spf-dt{transform-box:fill-box;transform-origin:center;scale:0}
-.spf.loop .spf-dt{animation:spfDot 6s ease 1s infinite}
-@keyframes spfDot{0%,38%{scale:0}46%{scale:1.45}53%{scale:1}62%{scale:1.3}70%,84%{scale:1;opacity:1}94%,100%{scale:1;opacity:0}}
-@media (prefers-reduced-motion:reduce){.splash .sp-grad.sp-plus,.spf-now,.spf-it,.spf-cv,.spf-dt{animation:none!important}.spf-cv{stroke-dashoffset:0}.spf-dt{scale:1}.spf-k1,.spf-k2{--on:1}}
 .splash .sp-go.sp-go{background:var(--y)!important;color:#1C1B2E!important;box-shadow:none!important;border:0!important;border-radius:999px!important;min-height:54px;font-weight:700!important}
 
 .ag-d{position:relative}.ag-d .ag-cake{position:absolute;top:1px;right:2px;font-size:10px;line-height:1;font-style:normal;pointer-events:none}
@@ -6364,11 +6419,13 @@ html[data-theme="light"] .mzb-avs i{box-shadow:0 0 0 2px #fff}
       <li style="--bg:#FFD9CC;--pin:#E8765A;--r:2.5deg"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5H16a1.5 1.5 0 0 1 1.5 1.5v1.5h-11a1.5 1.5 0 0 1 0-3z" fill="currentColor" fill-opacity=".55"/><path d="M2.5 9A2.5 2.5 0 0 1 5 6.5h13.5a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H5.5a3 3 0 0 1-3-3z" fill="currentColor"/><rect x="15" y="11.5" width="6.5" height="4" rx="2" fill="#fff" fill-opacity=".9"/><circle cx="17.2" cy="13.5" r="1" fill="currentColor"/></svg></span><b>Budget partagé</b><span>Dépenses, abonnements et qui doit quoi</span></li>
       <li style="--bg:#D8E6FF;--pin:#5B8DEF;--r:-3deg"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3c.8 4.3 2.7 6.2 7 7-4.3.8-6.2 2.7-7 7-.8-4.3-2.7-6.2-7-7 4.3-.8 6.2-2.7 7-7z" fill="currentColor"/><path d="M18.5 14c.4 2 1.3 2.9 3.3 3.3-2 .4-2.9 1.3-3.3 3.3-.4-2-1.3-2.9-3.3-3.3 2-.4 2.9-1.3 3.3-3.3z" fill="currentColor"/></svg></span><b>Cocoony</b><span>Ton secrétaire qui connaît ta maison</span></li>
     </ul>
-    <div class="sp-cards spf" role="img" aria-label="Aperçu de Cocoon : la journée, les courses et le budget du foyer"><div class="spf-in" aria-hidden="true">
-      <div class="spf-c spf-1" style="--r:-6deg;--i:0"><h4>☀️ Aujourd'hui</h4><div class="spf-tl"><span>08:00</span><div class="spf-b" style="--c:#F2683C">🥐 Petit-déj<small>Crêpes</small></div><span>14:00</span><div class="spf-b" style="--c:#3E7BEA">📅 Dentiste<small>Cabinet du centre</small></div><span>19:30</span><div class="spf-b" style="--c:#1FAFE0">🗑️ Poubelle jaune</div><i class="spf-now"></i></div></div>
-      <div class="spf-c spf-2" style="--r:5deg;--i:1"><h4>🛒 Courses · Samedi</h4><div class="spf-it spf-k1"><i></i><span>🥛 Lait × 2</span></div><div class="spf-it spf-k2"><i></i><span>🍞 Pain</span></div><div class="spf-it spf-k3"><i></i><span>🍝 Pâtes</span></div></div>
-      <div class="spf-c spf-3" style="--r:-2deg;--i:2"><h4>💶 Budget · Décembre</h4><div class="spf-big">1&nbsp;248€</div><svg viewBox="0 0 200 50" width="206" height="52"><defs><linearGradient id="spfG" x1="0" x2="1"><stop offset="0" stop-color="#9C5CE6"/><stop offset="1" stop-color="#5E60E8"/></linearGradient></defs><path d="M0 48 L40 44 L80 36 L120 30 L160 24 L200 18" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="3 4"/><path class="spf-cv" pathLength="1" d="M0 48 L30 40 L60 37 L90 26 L120 22 L150 12" fill="none" stroke="url(#spfG)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle class="spf-dt" cx="150" cy="12" r="4.5" fill="#5E60E8"/></svg></div>
-    </div></div>
+    <div class="sp-cards spf" role="img" aria-label="Comment marche Cocoon : tu le dis à Cocoony, tout se range tout seul, le foyer s'en occupe, les comptes suivent"><div class="spf-in" aria-hidden="true"><div class="spj">
+      <div class="spj-top"><div class="spj-prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="spj-lab"><span><em>1</em>Dis-le à Cocoony</span><span><em>2</em>Tout se range tout seul</span><span><em>3</em>Le foyer s'en occupe</span><span><em>4</em>Les comptes suivent</span></div></div>
+      <div class="spj-sc spj-s0"><div class="spj-th"><div class="spj-me">Pain, lait et dentiste jeudi 15h</div><div class="spj-co"><img class="spj-av" alt=""><div>C'est noté !<small>🛒 2 articles · 📅 jeudi 15:00</small></div></div><div class="spj-dots"><i></i><i></i><i></i></div></div><div class="spj-in"><span class="spj-tx"></span><i class="spj-car"></i><b class="spj-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></b></div></div>
+      <div class="spj-sc spj-s1"><div class="spj-cd"><h5>🛒 Courses · Samedi</h5><div class="spj-it i1"><i></i><span>🥖 Pain</span></div><div class="spj-it i2"><i></i><span>🥛 Lait</span></div></div><div class="spj-cd spj-ca"><div class="spj-cal"><small>JEU.</small><b>14</b></div><div class="spj-ev"><b>🦷 Dentiste</b><small>15:00 – 16:00</small></div></div></div>
+      <div class="spj-sc spj-s2"><div class="spj-nt"><span class="spj-e">E</span><div><b>Emma a fait les courses</b><small>à l'instant</small></div><span class="spj-mc">Merci</span></div><div class="spj-cd"><h5>🛒 Courses · Samedi<span class="spj-who"><span class="spj-e">E</span>Emma y va</span></h5><div class="spj-it i1"><i></i><span>🥖 Pain</span></div><div class="spj-it i2"><i></i><span>🥛 Lait</span></div></div><i class="spj-tap"></i></div>
+      <div class="spj-sc spj-s3"><div class="spj-k">Budget · Décembre</div><div class="spj-amt">1 206€</div><div class="spj-dl">🛒 +42€ · Courses · payé par Emma</div><svg class="spj-cv" viewBox="0 0 300 96" preserveAspectRatio="none"><defs><linearGradient id="spjG" x1="0" x2="1"><stop offset="0" stop-color="#9C5CE6"/><stop offset="1" stop-color="#5E60E8"/></linearGradient></defs><path d="M0 90 L60 80 L120 70 L180 62 L240 52 L300 44" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.6" stroke-dasharray="3 5"/><path d="M0 92 L40 84 L80 78 L120 66 L160 60 L200 50" fill="none" stroke="url(#spjG)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path class="spj-nw" pathLength="1" d="M200 50 L246 22" fill="none" stroke="#5E60E8" stroke-width="3.2" stroke-linecap="round"/><circle class="spj-pt" cx="246" cy="22" r="6" fill="#5E60E8"/></svg><div class="spj-qd"><span class="spj-e">E</span><span>Tu dois <b>21€</b> à Emma</span></div></div>
+    </div></div></div>
     <button class="btn big sp-go" type="button" id="spGo">Créer mon cocon</button>
     <button class="sp-back" type="button" id="spBack" hidden></button>
   </div>
@@ -7017,7 +7074,37 @@ async function spBackCheck(){ const b=$("spBack"), H=window.cocoonHost; if(!b||!
 /* lueurs des cartes des atouts : les annulations d'animations du lancement les arrêtaient, on les relance */
 function spfFit(){ const st=document.querySelector(".sp-cards.spf"); if(!st) return; const h=st.clientHeight, w=st.clientWidth; if(!h||!w) return; st.style.setProperty("--k",Math.min(1,h/440,w/350).toFixed(3)); }
 try{ const st=document.querySelector(".sp-cards.spf"); if(st&&window.ResizeObserver) new ResizeObserver(spfFit).observe(st); }catch(_){}
-function spMarqRestart(sp){ (sp||document).querySelectorAll(".sp-cards").forEach(t=>{ t.classList.remove("glow","loop"); void t.offsetWidth; t.classList.add("glow","loop"); }); }
+/* (17 déc., Angel) parcours en 4 scènes dans la bulle de « enfin serein », en boucle tant que l'écran est affiché */
+const SPJ={t:[],on:false}, SPJ_D=[4300,3100,3900,3500], SPJ_K=["on","out","ty","sent","typing","rep","k1","k2","k3","k4","k5","k6","k7"];
+function spjAt(ms,fn){ SPJ.t.push(setTimeout(fn,ms)); }
+function spjStop(){ SPJ.t.forEach(clearTimeout); SPJ.t=[]; SPJ.on=false; }
+function spjCount(el,a,b,ms){ const t0=performance.now(), f=v=>(Math.round(v)+"").replace(/\B(?=(\d{3})+$)/g,"\u202f")+"€"; const st=()=>{ const k=Math.min(1,(performance.now()-t0)/ms), e=1-Math.pow(1-k,3); el.textContent=f(a+(b-a)*e); if(k<1&&SPJ.on) requestAnimationFrame(st); }; st(); }
+function spjGo(s){
+  const R=document.querySelector(".spj"), sp=$("splash");
+  if(!R||!sp||sp.hidden||!R.isConnected){ spjStop(); return; }
+  const sc=R.querySelectorAll(".spj-sc"), lab=R.querySelectorAll(".spj-lab span"), seg=R.querySelectorAll(".spj-prog b"), S=sc[s];
+  const prev=R.querySelector(".spj-sc.on");
+  if(prev&&prev!==S){ prev.classList.remove("on"); prev.classList.add("out"); setTimeout(()=>prev.classList.remove(...SPJ_K),520); }
+  S.classList.remove(...SPJ_K); void S.offsetWidth; S.classList.add("on");
+  lab.forEach((l,j)=>l.classList.toggle("on",j===s));
+  seg.forEach((b,j)=>{ b.style.transition="none"; b.style.width=j<s?"100%":"0%"; }); void R.offsetWidth;
+  seg[s].style.transition="width "+SPJ_D[s]+"ms linear"; seg[s].style.width="100%";
+  const k=c=>()=>S.classList.add(c);
+  if(s===0){ const tx=S.querySelector(".spj-tx"), msg="Pain, lait et dentiste jeudi 15h"; tx.textContent="";
+    spjAt(300,k("ty")); for(let j=1;j<=msg.length;j++) spjAt(300+j*38,()=>{ tx.textContent=msg.slice(0,j); });
+    const te=300+msg.length*38; spjAt(te+260,()=>{ S.classList.add("sent"); tx.textContent=""; }); spjAt(te+650,k("typing")); spjAt(te+1350,()=>{ S.classList.remove("typing"); S.classList.add("rep"); }); }
+  if(s===1) spjAt(40,k("k1"));
+  if(s===2){ spjAt(250,k("k1")); spjAt(700,()=>S.querySelector(".spj-it.i1").classList.add("ok")); spjAt(1050,()=>S.querySelector(".spj-it.i2").classList.add("ok"));
+    spjAt(1500,k("k4")); spjAt(2150,k("k5")); spjAt(2950,k("k6")); spjAt(3150,k("k7")); spjAt(SPJ_D[2]+520,()=>S.querySelectorAll(".spj-it").forEach(x=>x.classList.remove("ok"))); }
+  if(s===3){ const am=S.querySelector(".spj-amt"); am.textContent="1\u202f206€"; spjAt(120,k("k1")); spjAt(450,()=>spjCount(am,1206,1248,900)); }
+  spjAt(SPJ_D[s],()=>spjGo((s+1)%4));
+}
+function spjStart(){ const R=document.querySelector(".spj"); if(!R) return; spjStop();
+  const av=R.querySelector(".spj-av"), lg=$("spLogo")||document.querySelector(".brand-logo"); if(av&&lg&&lg.src) av.src=lg.src;
+  R.querySelectorAll(".spj-sc").forEach(x=>x.classList.remove(...SPJ_K)); R.querySelectorAll(".spj-it").forEach(x=>x.classList.remove("ok"));
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){ const S=R.querySelectorAll(".spj-sc")[1]; S.classList.add("on","k1"); R.querySelectorAll(".spj-lab span")[1].classList.add("on"); R.querySelectorAll(".spj-prog b").forEach((b,j)=>b.style.width=j<2?"100%":"0%"); return; }
+  SPJ.on=true; spjGo(0); }
+function spMarqRestart(sp){ (sp||document).querySelectorAll(".sp-cards").forEach(t=>{ t.classList.remove("glow"); void t.offsetWidth; t.classList.add("glow"); }); try{ spjStart(); }catch(_){} }
 function splashIntro(){ try{ spBackCheck(); }catch(_){}
   const sp=$("splash"); if(!sp||sp.hidden) return;
   if(document.getElementById("boot")) return; /* l'écran de lancement s'en charge (flySplash) */
