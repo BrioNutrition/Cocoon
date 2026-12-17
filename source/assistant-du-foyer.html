@@ -9672,8 +9672,10 @@ function edgeRedo(){ const tab=S.tab, y=window.scrollY, back=()=>{ try{ window.s
   const begin=()=>{ const H=document.documentElement; if(E.on||H.classList.contains("edge-nav")||RM()) return null; const t=edgeBackBtn(); if(!t) return null;
     let w=null; try{ w=shot(t.v); }catch(_){} if(!w) return null; H.classList.add("edge-nav"); w.style.transform="translate3d(0,0,0)";
     return {t,go:()=>requestAnimationFrame(()=>{ const v2=document.querySelector(".view:not([hidden])"); if(v2){ v2.classList.remove("vin"); try{ v2.getAnimations({subtree:true}).forEach(x=>{ try{ x.finish(); }catch(_){} }); }catch(_){} }
-      const W=window.innerWidth, ms=460, fin=()=>{ w.remove(); H.classList.remove("edge-nav"); }; let a=null;
-      try{ a=w.animate([{transform:"translate3d(0,0,0)"},{transform:"translate3d("+W+"px,0,0)"}],{duration:ms,easing:"cubic-bezier(.22,.72,.18,1)",fill:"forwards"}); }catch(_){}
+      const W=window.innerWidth, ms=320, fin=()=>{ w.remove(); H.classList.remove("edge-nav"); }; let a=null;
+      /* (17 déc., Angel, vidéo d'iPhone) comme le retour d'iOS : ressort sans rebond, ~70 % du chemin en 0,1 s, fini en 0,32 s */
+      let ez="cubic-bezier(.15,.75,.25,1)"; try{ if(CSS.supports("transition-timing-function","linear(0, 1)")){ const q=[]; for(let i=0;i<=40;i++){ const u=i/40*7.7; q.push(i===40?1:+(1-(1+u)*Math.exp(-u)).toFixed(4)); } ez="linear("+q.join(",")+")"; } }catch(_){}
+      try{ a=w.animate([{transform:"translate3d(0,0,0)"},{transform:"translate3d("+W+"px,0,0)"}],{duration:ms,easing:ez,fill:"forwards"}); }catch(_){}
       if(a) a.onfinish=fin; setTimeout(fin,ms+120); })}; };
   window.edgeSlide=run=>{ const k=begin(); try{ run(); } finally{ if(k) k.go(); } };
   /* le clic suit son chemin habituel (même retour que sans animation) ; la copie est prise juste avant, l'animation part à l'image suivante */
