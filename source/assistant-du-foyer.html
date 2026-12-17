@@ -1945,6 +1945,25 @@ body:has(.wrap.finishing){background:var(--au-bg)!important}
 .spj-qd{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 12px;border-radius:18px;background:var(--pk);font-size:14.5px;font-weight:600;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .55s var(--sp)}
 .spj-qd b{color:var(--y)}:root[data-theme="light"] .spj-qd b{color:var(--yd)}
 .spj-s3.k1 .spj-qd{opacity:1;transform:none;transition-delay:1.35s}
+/* 5 · et tout le reste : les autres rubriques passent en « swoosh » une à une, puis toutes ensemble */
+.spj-s4{overflow:hidden;border-radius:20px}
+.spj-f{position:absolute;inset:0 0 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;opacity:0;transform:translateX(110px) scale(.92);filter:blur(10px);transition:opacity .2s,transform .5s cubic-bezier(.16,1,.3,1),filter .3s}
+.spj-f.in{opacity:1;transform:none;filter:none}
+.spj-f.gone{opacity:0;transform:translateX(-110px) scale(.92);filter:blur(10px);transition:opacity .25s,transform .4s cubic-bezier(.5,0,.75,0),filter .25s}
+.spj-fi{width:84px;height:84px;border-radius:24px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 78%,#fff),var(--c));display:grid;place-items:center;margin-bottom:6px}
+.spj-fi svg,.spj-gi svg{width:48px;height:48px;fill:#fff}
+.spj-fi svg .d,.spj-gi svg .d{fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.spj-fi svg .s,.spj-gi svg .s{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.spj-fi svg .f,.spj-gi svg .f{fill:var(--c)}
+.spj-f b{font-size:26px;font-weight:780;letter-spacing:-.03em}
+.spj-f small{font-size:15px;color:var(--muted);max-width:240px;line-height:1.35}
+.spj-g{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.spj-gg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px}
+.spj-gt{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--muted);opacity:0;transform:scale(.4) translateY(14px);transition:opacity .25s,transform .55s var(--sp);transition-delay:calc(var(--i)*45ms)}
+.spj-gi{width:50px;height:50px;border-radius:15px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 78%,#fff),var(--c));display:grid;place-items:center}
+.spj-gi svg{width:28px;height:28px}
+.spj-g p{margin:0;text-align:center;font-size:17px;font-weight:750;letter-spacing:-.02em;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .5s var(--sp) .45s}
+.spj-s4.fin .spj-gt{opacity:1;transform:none}.spj-s4.fin .spj-g p{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.spj *{transition:none!important;animation:none!important}}
 /* (17 déc., Angel) « enfin serein » du même dégradé orange qui défile que le « Plus » de Cocoon Plus ; cartes animées en boucle */
 .splash .sp-grad.sp-plus{background:linear-gradient(90deg,#FFB547,#FF7A1A 25%,#FF4D2E 50%,#FF7A1A 75%,#FFB547);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:paPlus 3.2s linear infinite;padding-right:2px}
@@ -6322,12 +6341,13 @@ html[data-theme="light"] .mzb-avs i{box-shadow:0 0 0 2px #fff}
       <li style="--bg:#FFD9CC;--pin:#E8765A;--r:2.5deg"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5H16a1.5 1.5 0 0 1 1.5 1.5v1.5h-11a1.5 1.5 0 0 1 0-3z" fill="currentColor" fill-opacity=".55"/><path d="M2.5 9A2.5 2.5 0 0 1 5 6.5h13.5a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H5.5a3 3 0 0 1-3-3z" fill="currentColor"/><rect x="15" y="11.5" width="6.5" height="4" rx="2" fill="#fff" fill-opacity=".9"/><circle cx="17.2" cy="13.5" r="1" fill="currentColor"/></svg></span><b>Budget partagé</b><span>Dépenses, abonnements et qui doit quoi</span></li>
       <li style="--bg:#D8E6FF;--pin:#5B8DEF;--r:-3deg"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3c.8 4.3 2.7 6.2 7 7-4.3.8-6.2 2.7-7 7-.8-4.3-2.7-6.2-7-7 4.3-.8 6.2-2.7 7-7z" fill="currentColor"/><path d="M18.5 14c.4 2 1.3 2.9 3.3 3.3-2 .4-2.9 1.3-3.3 3.3-.4-2-1.3-2.9-3.3-3.3 2-.4 2.9-1.3 3.3-3.3z" fill="currentColor"/></svg></span><b>Cocoony</b><span>Ton secrétaire qui connaît ta maison</span></li>
     </ul>
-    <div class="sp-cards spf" role="img" aria-label="Comment marche Cocoon : tu le dis à Cocoony, tout se range tout seul, le foyer s'en occupe, les comptes suivent"><div class="spf-in" aria-hidden="true"><div class="spj">
-      <div class="spj-top"><div class="spj-prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="spj-lab"><span><em>1</em>Dis-le à Cocoony</span><span><em>2</em>Tout se range tout seul</span><span><em>3</em>Le foyer s'en occupe</span><span><em>4</em>Les comptes suivent</span></div></div>
+    <div class="sp-cards spf" role="img" aria-label="Comment marche Cocoon : tu le dis à Cocoony, tout se range tout seul, le foyer s'en occupe, les comptes suivent, et tout le reste : repas, papiers, maison, activités, événements, nutrition"><div class="spf-in" aria-hidden="true"><div class="spj">
+      <div class="spj-top"><div class="spj-prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="spj-lab"><span><em>1</em>Dis-le à Cocoony</span><span><em>2</em>Tout se range tout seul</span><span><em>3</em>Le foyer s'en occupe</span><span><em>4</em>Les comptes suivent</span><span><em>5</em>Et tout le reste</span></div></div>
       <div class="spj-sc spj-s0"><div class="spj-th"><div class="spj-me">Pain, lait et dentiste jeudi 15h</div><div class="spj-co"><img class="spj-av" alt=""><div>C'est noté !<small>🛒 2 articles · 📅 jeudi 15:00</small></div></div><div class="spj-dots"><i></i><i></i><i></i></div></div><div class="spj-in"><span class="spj-tx"></span><i class="spj-car"></i><b class="spj-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></b></div></div>
       <div class="spj-sc spj-s1"><div class="spj-cd"><h5>🛒 Courses · Samedi</h5><div class="spj-it i1"><i></i><span>🥖 Pain</span></div><div class="spj-it i2"><i></i><span>🥛 Lait</span></div></div><div class="spj-cd spj-ca"><div class="spj-cal"><small>JEU.</small><b>14</b></div><div class="spj-ev"><b>🦷 Dentiste</b><small>15:00 – 16:00</small></div></div></div>
       <div class="spj-sc spj-s2"><div class="spj-nt"><span class="spj-e">E</span><div><b>Emma a fait les courses</b><small>à l'instant</small></div><span class="spj-mc">Merci</span></div><div class="spj-cd"><h5>🛒 Courses · Samedi<span class="spj-who"><span class="spj-e">E</span>Emma y va</span></h5><div class="spj-it i1"><i></i><span>🥖 Pain</span></div><div class="spj-it i2"><i></i><span>🥛 Lait</span></div></div><i class="spj-tap"></i></div>
       <div class="spj-sc spj-s3"><div class="spj-k">Budget · Décembre</div><div class="spj-amt">1 206€</div><div class="spj-dl">🛒 +42€ · Courses · payé par Emma</div><svg class="spj-cv" viewBox="0 0 300 96" preserveAspectRatio="none"><defs><linearGradient id="spjG" x1="0" x2="1"><stop offset="0" stop-color="#9C5CE6"/><stop offset="1" stop-color="#5E60E8"/></linearGradient></defs><path d="M0 90 L60 80 L120 70 L180 62 L240 52 L300 44" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.6" stroke-dasharray="3 5"/><path d="M0 92 L40 84 L80 78 L120 66 L160 60 L200 50" fill="none" stroke="url(#spjG)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path class="spj-nw" pathLength="1" d="M200 50 L246 22" fill="none" stroke="#5E60E8" stroke-width="3.2" stroke-linecap="round"/><circle class="spj-pt" cx="246" cy="22" r="6" fill="#5E60E8"/></svg><div class="spj-qd"><span class="spj-e">E</span><span>Tu dois <b>21€</b> à Emma</span></div></div>
+      <div class="spj-sc spj-s4"></div>
     </div></div></div>
     <button class="btn big sp-go" type="button" id="spGo">Créer mon cocon</button>
     <button class="sp-back" type="button" id="spBack" hidden></button>
@@ -6976,7 +6996,12 @@ async function spBackCheck(){ const b=$("spBack"), H=window.cocoonHost; if(!b||!
 function spfFit(){ const st=document.querySelector(".sp-cards.spf"); if(!st) return; const h=st.clientHeight, w=st.clientWidth; if(!h||!w) return; st.style.setProperty("--k",Math.min(1,h/440,w/350).toFixed(3)); }
 try{ const st=document.querySelector(".sp-cards.spf"); if(st&&window.ResizeObserver) new ResizeObserver(spfFit).observe(st); }catch(_){}
 /* (17 déc., Angel) parcours en 4 scènes dans la bulle de « enfin serein », en boucle tant que l'écran est affiché */
-const SPJ={t:[],on:false}, SPJ_D=[4300,3100,3900,3500], SPJ_K=["on","out","ty","sent","typing","rep","k1","k2","k3","k4","k5","k6","k7"];
+const SPJ={t:[],on:false}, SPJ_D=[4300,3100,3900,3500,5600], SPJ_K=["on","out","ty","sent","typing","rep","k1","k2","k3","k4","k5","k6","k7","fin"];
+const SPJ_F=[["repas","Repas","Le menu de la semaine, sans prise de tête"],["documents","Papiers","Rangés, et prévenu avant qu'ils expirent"],["maison","Maison","Poubelles, entretiens et compteurs"],["activites","Activités","Qui emmène qui, et à quelle heure"],["evenements","Événements","Anniversaires et fêtes bien préparés"],["nutrition","Nutrition","Ce que tu manges, rien que pour toi"]],
+  SPJ_G=[["foyer","Tâches"],["courses","Courses"],["repas","Repas"],["agenda","Calendrier"],["budget","Budget"],["documents","Papiers"],["maison","Maison"],["activites","Activités"],["evenements","Événements"],["nutrition","Nutrition"]];
+function spjS4(S){ if(S._built) return; S._built=1; const ic=k=>{ try{ return '<svg viewBox="0 0 24 24">'+HUB_FI[k]+'</svg>'; }catch(_){ return ""; } }, co=k=>{ try{ return HUB_SC[k]; }catch(_){ return "#888"; } };
+  S.innerHTML=SPJ_F.map(([k,n,d])=>'<div class="spj-f" style="--c:'+co(k)+'"><span class="spj-fi">'+ic(k)+'</span><b>'+n+'</b><small>'+d+'</small></div>').join("")
+    +'<div class="spj-g"><div class="spj-gg">'+SPJ_G.map(([k,n],j)=>'<div class="spj-gt" style="--c:'+co(k)+';--i:'+j+'"><span class="spj-gi">'+ic(k)+'</span>'+n+'</div>').join("")+'</div><p>Tout le foyer, au même endroit.</p></div>'; }
 function spjAt(ms,fn){ SPJ.t.push(setTimeout(fn,ms)); }
 function spjStop(){ SPJ.t.forEach(clearTimeout); SPJ.t=[]; SPJ.on=false; }
 function spjCount(el,a,b,ms){ const t0=performance.now(), f=v=>(Math.round(v)+"").replace(/\B(?=(\d{3})+$)/g,"\u202f")+"€"; const st=()=>{ const k=Math.min(1,(performance.now()-t0)/ms), e=1-Math.pow(1-k,3); el.textContent=f(a+(b-a)*e); if(k<1&&SPJ.on) requestAnimationFrame(st); }; st(); }
@@ -6998,7 +7023,10 @@ function spjGo(s){
   if(s===2){ spjAt(250,k("k1")); spjAt(700,()=>S.querySelector(".spj-it.i1").classList.add("ok")); spjAt(1050,()=>S.querySelector(".spj-it.i2").classList.add("ok"));
     spjAt(1500,k("k4")); spjAt(2150,k("k5")); spjAt(2950,k("k6")); spjAt(3150,k("k7")); spjAt(SPJ_D[2]+520,()=>S.querySelectorAll(".spj-it").forEach(x=>x.classList.remove("ok"))); }
   if(s===3){ const am=S.querySelector(".spj-amt"); am.textContent="1\u202f206€"; spjAt(120,k("k1")); spjAt(450,()=>spjCount(am,1206,1248,900)); }
-  spjAt(SPJ_D[s],()=>spjGo((s+1)%4));
+  if(s===4){ spjS4(S); const F=[...S.querySelectorAll(".spj-f")]; F.forEach(f=>f.classList.remove("in","gone"));
+    F.forEach((f,j)=>{ spjAt(80+j*620,()=>{ if(j) F[j-1].classList.replace("in","gone"); f.classList.add("in"); }); });
+    spjAt(80+F.length*620,()=>{ F[F.length-1].classList.replace("in","gone"); S.classList.add("fin"); }); }
+  spjAt(SPJ_D[s],()=>spjGo((s+1)%5));
 }
 function spjStart(){ const R=document.querySelector(".spj"); if(!R) return; spjStop();
   const av=R.querySelector(".spj-av"), lg=$("spLogo")||document.querySelector(".brand-logo"); if(av&&lg&&lg.src) av.src=lg.src;
