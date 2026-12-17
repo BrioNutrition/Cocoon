@@ -5724,13 +5724,14 @@ html[data-theme]:root body .wrap.on-home .adt-c.late .ad-ck{border-color:#FF453A
 .ad-free .adf-ill{display:block;height:118px;width:auto;margin-top:4px;object-fit:contain}
 html[data-theme="light"] .ad-free .adf-ill{color:var(--yd)}
 .ad-free .adf-t{font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-top:10px}
-.ad-free .adf-s{font-size:14px;color:var(--muted);margin-top:2px}
+.ad-free .adf-s{font-size:15px;color:var(--muted);margin-top:0}
 .ad-free .adf-pk{all:unset;box-sizing:border-box;align-self:stretch;display:flex;flex-direction:column;text-align:left;background:var(--pk);border-radius:18px;padding:10px 12px 6px;margin-top:16px;cursor:pointer}
 .ad-free .adf-k{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin:0 0 2px 2px}
 .ad-free .adf-r{display:flex;align-items:center;gap:12px;padding:8px 2px}.ad-free .adf-r+.adf-r{border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
 .ad-free .adf-r .ad-t{flex:1;min-width:0;display:flex;flex-direction:column}.ad-free .adf-r .ad-t b{font-weight:550;font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ad-free .adf-r .ad-t small{color:var(--muted);font-size:13px}
 .ad-free .adf-r .ad-tm{color:var(--y)}html[data-theme="light"] .ad-free .adf-r .ad-tm{color:var(--yd)}
-.ad-free .adf-s+.adf-qa{margin-top:20px}
+.ad-free .adf-s+.adf-qa{margin-top:16px}
+html[data-theme]:root body .wrap.on-home .ad-free{margin-top:-14px}
 .ad-free .adf-more{font-size:13px;font-weight:600;color:var(--muted);padding:6px 2px 4px}
 .ad-free .adf-qa{align-self:stretch;display:flex;gap:8px;margin-top:10px}.ad-free .adf-qa button{flex:1;border:0;font:600 14px var(--f-body);color:var(--ink);background:var(--pk);border-radius:14px;padding:12px 8px;cursor:pointer}
 /* (14 déc., Angel : « c'était mieux la A ») mon rond de profil tout à droite de la barre du haut de l'accueil, cerclé de jaune */
@@ -8150,7 +8151,7 @@ function adFree(me,mineT,hm,hl){ const t1=iso((T0=>new Date(T0.getFullYear(),T0.
   for(const e of evAll()) if(e.debut===t1){ const T=evT(e); it.push({m:-2,h:"",e:T.e,t:e.titre||T.n,s:"Commence demain"}); }
   it.sort((a,b)=>a.m-b.m);
   const nT=allTasks().filter(t=>!t.fait&&t.echeance===t1&&mineT(t)).length;
-  D.append(el("b",{class:"adf-t",text:"Journée libre"}),el("span",{class:"adf-s",text:"Rien de prévu pour toi aujourd'hui."}));
+  D.append(el("span",{class:"adf-s",text:"Rien de prévu pour toi aujourd'hui."}));
   if(it.length||nT){ const pk=el("button",{type:"button",class:"adf-pk","aria-label":"Voir demain dans le calendrier",onclick:()=>{ S.agDay=t1; setTab("agenda"); window.scrollTo({top:0}); }},el("span",{class:"adf-k",text:"DEMAIN"}));
     for(const x of it.slice(0,3)) pk.append(el("span",{class:"adf-r"},el("span",{class:"ad-em",text:x.e}),el("span",{class:"ad-t"},el("b",{text:x.t}),x.s?el("small",{text:x.s}):null),x.h?el("span",{class:"ad-tm",text:x.h}):null));
     const more=(it.length>3?it.length-3:0);
