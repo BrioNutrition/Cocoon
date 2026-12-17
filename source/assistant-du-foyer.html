@@ -3891,6 +3891,9 @@ html.native-tabs.prem-open .pa{padding-bottom:calc(env(safe-area-inset-bottom,0p
 .pa-top{text-align:center;margin-top:8px}
 .pa-top img{width:84px;height:84px;border-radius:21px;display:block;margin:0 auto 12px}
 .pa-top h2{margin:0;font:800 30px/1.05 var(--f-display);letter-spacing:-.03em;color:var(--ink)}
+.pa-plus{background:linear-gradient(90deg,#FFB547,#FF7A1A 25%,#FF4D2E 50%,#FF7A1A 75%,#FFB547);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:paPlus 3.2s linear infinite;padding-right:2px}
+@keyframes paPlus{from{background-position:200% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.pa-plus{animation:none}}
 .pa-top p{margin:6px 0 0;color:var(--muted);font-size:15.5px;line-height:1.35;font-weight:500}
 .pa-bub{background:var(--surface);border-radius:22px;padding:4px 0;margin-top:18px}
 .pa-r{display:flex;align-items:center;gap:12px;padding:10px 14px;position:relative}
@@ -13821,7 +13824,7 @@ function openPremium(){ const U=upSheet("premPage","Cocoon Plus"), sheet=U.sheet
     cta.textContent=done; toast("Les abonnements ouvrent très bientôt : tu seras prévenu·e en premier, avec ton mois offert."); try{ renderPremium(); }catch(_){} }});
   sync();
   sheet.append(el("div",{class:"pa"},
-    el("div",{class:"pa-top"},lg?el("img",{src:lg,alt:""}):"",el("h2",{text:"Cocoon Plus"}),el("p",{},"Tout le foyer, sans limite.",el("br"),"Un seul abonnement pour tout le monde.")),
+    el("div",{class:"pa-top"},lg?el("img",{src:lg,alt:""}):"",el("h2",{},"Cocoon ",el("span",{class:"pa-plus",text:"Plus"})),el("p",{},"Tout le foyer, sans limite.",el("br"),"Un seul abonnement pour tout le monde.")),
     bub,on?"":plans,
     el("div",{class:"pa-foot"},cta,fine,on?"":el("button",{type:"button",class:"pa-lk",text:"Rester sur Cocoon Essentiel",onclick:()=>U.close()}))));
   pmFit(sheet); }
