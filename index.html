@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="17/12 11:17";</script>
+<script>window.COCOON_BUILD="17/12 11:28";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -3470,6 +3470,25 @@ section[data-view="fiche"] > #fHead{order:1}section[data-view="fiche"] > #fPrevi
 #fHead .fi-head h3{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;font-family:var(--f-display)}
 #fHead .fi-head .muted{font-size:14.5px!important;line-height:1.4}
 #fHead:empty{display:none}
+/* (17 déc., Angel) étape 2 de l'inscription façon identifiant Apple */
+.wrap.finishing #fPreview{display:none!important}
+#fHead .fi-head.fi-reg{align-items:center;text-align:center;gap:6px;margin:8px 0 22px}
+#fHead .fi-reg .fi-st{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#fHead .fi-reg h3{font-size:30px;font-weight:800;letter-spacing:-.03em}
+#fHead .fi-reg .muted{font-size:15.5px!important;line-height:1.35;max-width:310px}
+.fi-pf{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 0 22px}
+.fi-pf .fi-av{line-height:0;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--y)}
+html[data-theme="light"] .fi-pf .fi-av{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--yd)}
+.fi-pf .fi-cam{width:30px;height:30px;right:-2px;bottom:-2px;background:var(--y);color:#1C1B2E;border:3px solid var(--bg)}
+.fi-pf .fi-cam svg{width:15px;height:15px}
+.fi-phl{display:flex;gap:16px;align-items:center}
+.fi-phl label,.fi-phl button{background:none;border:0;padding:4px 2px;font:600 15px var(--f-body,inherit);color:var(--y);cursor:pointer;-webkit-tap-highlight-color:transparent}
+html .wrap .fi-phl label,:root[data-theme="dark"] .wrap.finishing .fiche .fi-phl label{color:var(--y)!important}.fi-phl button{color:var(--muted)}
+html[data-theme="light"] .wrap .fi-phl label{color:var(--yd)!important}
+.fi-idc .fi-nm{font-weight:600}
+html .fi-fin .fiche-actions{border-top:0;padding-top:0;margin-top:28px}
+html .wrap .fi-fin .fiche-actions #fiSave{width:100%;height:54px;padding:0;border-radius:27px;background:var(--y)!important;color:#1C1B2E!important;border:0!important;box-shadow:none!important;filter:none!important;font:750 17px var(--f-body,inherit)}
+html .wrap .fi-fin .fiche-actions #fiSave:disabled{opacity:.6}
 .age-stop{display:grid;gap:4px;padding:12px 14px;border-radius:14px;background:#3D2226;color:#FFD5CC;border:1px solid rgba(255,140,120,.35);font-size:14px;line-height:1.4}
 .age-stop b{font-size:15px;color:#fff}
 :root[data-theme="light"] .age-stop{background:#FFE3DD;color:#8A2A16;border-color:#F5B5A6}:root[data-theme="light"] .age-stop b{color:#5C1B0E}
@@ -7635,8 +7654,9 @@ function buildEditor(){
   const bind=(input,key,after)=>{ input.addEventListener("input",()=>{ d[key]=input.value; refreshPreview(); if(after) after(); }); return input; };
   /* (9 nov., Angel) même style que le « + » du Calendrier : ✕ · titre · ✓ dans la feuille ; à l'inscription, le titre et « Terminer » restent */
   if(E.sheet) f.append(apHead(E.id&&E.id===me?"Mon profil":E.id?"Profil "+de(membre(E.id).nom||""):"Nouveau profil",closeEditor,{submit:true,id:"fiSave",label:E.id?"Enregistrer":"Créer le profil"}).hd);
-  if(E.finish) f.append(el("div",{class:"fgroup fi-head"},el("span",{class:"step-tag",style:"align-self:flex-start",text:E.self?"Étape 2 sur 2 · Ton profil":"Ton profil"}),
-    el("h3",{style:"font-size:26px;font-weight:800;letter-spacing:-.02em",text:E.self?"Crée ton profil":"Personnalise ton profil"}),el("span",{class:"muted",style:"font-size:14px",text:E.self?(membres().length?"Ton prénom, ta photo, ta couleur. Il est relié à ton compte : tu ne le feras qu'une fois.":"Tu seras l'admin de ton foyer. Prénom, photo, couleur : tout reste modifiable plus tard."):"Photo, couleur, infos pratiques. Tout reste modifiable plus tard."})));
+  /* (17 déc., Angel) inscription façon identifiant Apple, comme Moi : en-tête centré, grande photo, bulle, bouton jaune */
+  if(E.finish) f.append(el("div",{class:"fgroup fi-head fi-reg"},el("span",{class:"fi-st",text:E.self?"Étape 2 sur 2":"Ton profil"}),
+    el("h3",{text:E.self?"Crée ton profil":"Personnalise ton profil"}),el("span",{class:"muted",text:E.self?(membres().length?"Ton prénom et ta photo. Il est relié à ton compte : tu ne le feras qu'une fois.":"Tu seras l'admin de ton foyer. Tout reste modifiable plus tard."):"Photo, infos pratiques. Tout reste modifiable plus tard."})));
   if(E.self){
     const free=humains().filter(m=>!m.uid&&(m.invite||typeOf(m)==="adulte"));
     if(free.length){ f.append(apSec("Ton profil a été préparé ?"),apWho("user",free.map(m=>apChip([avatar(m.id,20),"Je suis "+m.nom],E.claimId===m.id,()=>{ if(E.claimId===m.id){ E.claimId=null; E.d={type:"adulte",c:COLORS[membres().length%COLORS.length],infos:[]}; } else { E.claimId=m.id; const c=JSON.parse(JSON.stringify(m)); delete c.id; c.infos=Array.isArray(c.infos)?c.infos:[]; E.d=c; } buildEditor(); },"claim"))),
@@ -7649,18 +7669,22 @@ function buildEditor(){
   // Identité : photo + prénom en haut, puis les lignes
   const phIn=el("input",{type:"file",id:"fiPhoto",accept:"image/png,image/jpeg,image/webp","aria-label":d.photo?"Changer la photo":"Choisir une photo"});
   phIn.addEventListener("change",async()=>{ const file0=phIn.files[0]; phIn.value=""; if(!file0) return; const cv=await cropImage(file0,{out:640,title:"Recadrer la photo"}); if(!cv) return; const bl=await canvasBlob(cv,.9); const file=bl?new File([bl],"photo.jpg",{type:"image/jpeg"}):file0; toast("Envoi de la photo…"); try{ d.photo=await uploadImg(file,640); refreshPreview(); buildEditor(); }catch(e){ imgErr(e); } });
-  const av=el("label",{class:"fi-av",title:"Photo"},avatarFor(Object.assign({},d),52),el("span",{class:"fi-cam","aria-hidden":"true"}),phIn); av.querySelector(".fi-cam").innerHTML='<svg viewBox="0 0 24 24">'+AP_IC.cam+'</svg>';
-  const nom=bind(el("input",{type:"text",id:"fiNom",class:"ap-ti",maxlength:"30",required:true,"aria-label":t==="animal"?"Nom":"Prénom",placeholder:t==="animal"?"Nom (Moka, Rex…)":t==="enfant"?"Prénom (Léo, Jade…)":"Prénom"}),"nom",()=>{ if(!d.photo) av.firstChild.replaceWith(avatarFor(Object.assign({},d),52)); }); nom.value=d.nom||"";
+  const avS=E.finish?96:52;
+  const av=el("label",{class:"fi-av",title:"Photo"},avatarFor(Object.assign({},d),avS),el("span",{class:"fi-cam","aria-hidden":"true"}),phIn); av.querySelector(".fi-cam").innerHTML='<svg viewBox="0 0 24 24">'+AP_IC.cam+'</svg>';
+  const nom=bind(el("input",{type:"text",id:"fiNom",class:E.finish?"fi-nm":"ap-ti",maxlength:"30",required:true,"aria-label":t==="animal"?"Nom":"Prénom",placeholder:t==="animal"?"Nom (Moka, Rex…)":t==="enfant"?"Prénom (Léo, Jade…)":E.finish?"Ton prénom":"Prénom"}),"nom",()=>{ if(!d.photo) av.firstChild.replaceWith(avatarFor(Object.assign({},d),avS)); }); nom.value=d.nom||"";
   const sur=bind(el("input",{type:"text",id:"fiSurnom",maxlength:"30",placeholder:"Facultatif"}),"surnom"); sur.value=d.surnom||"";
   const needBirth=!!(E.self||(E.id&&E.id===me))&&t!=="animal";
   const nais=el("input",{type:"date",id:"fiNaissance","aria-label":"Date de naissance"}); nais.value=d.naissance||"";
   const naisP=apPick(d.naissance?apDate(d.naissance):needBirth?"À indiquer":"Facultatif",nais);
   nais.addEventListener("input",()=>{ d.naissance=nais.value||null; naisP.firstChild.textContent=d.naissance?apDate(d.naissance):needBirth?"À indiquer":"Facultatif"; refreshPreview(); });
-  const main=el("div",{class:"ap-main fi-main",style:"--apc:var(--y)"},el("div",{class:"fi-top"},av,nom),
+  const main=E.finish?el("div",{class:"ap-opt fi-idc"},apIn("user",t==="animal"?"Nom":"Prénom",nom),apIn("tag","Surnom",sur),apRow("cal",t==="animal"?"Naissance ou adoption":"Naissance"+(needBirth?" *":""),naisP))
+    :el("div",{class:"ap-main fi-main",style:"--apc:var(--y)"},el("div",{class:"fi-top"},av,nom),
     apIn("<g/>","Surnom",sur),apRow("cal",t==="animal"?"Naissance ou adoption":"Naissance"+(needBirth?" *":""),naisP));
+  if(E.finish) f.append(el("div",{class:"fi-pf"},av,el("div",{class:"fi-phl"},el("label",{for:"fiPhoto",text:d.photo?"Changer la photo":"Ajouter une photo"}),
+    d.photo?el("button",{type:"button",text:"Retirer",onclick:()=>{ d.photo=null; refreshPreview(); buildEditor(); }}):null)));
   if(t==="animal"){ main.append(apRow("<g/>","Espèce",apSel(ESPECES.map(e=>[e,e]),d.espece||"Chat",v=>{ d.espece=v; refreshPreview(); buildEditor(); },"Espèce","fiEspece")));
     const race=bind(el("input",{type:"text",id:"fiRace",maxlength:"40",placeholder:"Européen, golden…"}),"race"); race.value=d.race||""; main.append(apIn("<g/>","Race",race)); }
-  if(d.photo) main.append(el("button",{type:"button",class:"ap-r ap-go fi-rmph",onclick:()=>{ d.photo=null; refreshPreview(); buildEditor(); }},apIc("cam"),el("b",{text:"Retirer la photo"})));
+  if(d.photo&&!E.finish) main.append(el("button",{type:"button",class:"ap-r ap-go fi-rmph",onclick:()=>{ d.photo=null; refreshPreview(); buildEditor(); }},apIc("cam"),el("b",{text:"Retirer la photo"})));
   f.append(main);
   // Couleur
   const cols=el("div",{class:"cl-cols ap-cols",role:"radiogroup","aria-label":"Couleur"});
