@@ -10638,6 +10638,32 @@ document.querySelectorAll(".hub-back").forEach(b=>b.addEventListener("click",()=
   if(S.tab==="documents"&&S.docCat){ S.docCat=null; renderDocs(); topNow(); return; }
   if(S.tab==="evenements"&&S.evOpen&&S.evOpen.v==="ev"){ evGo({v:"list"}); return; }
   accBack(); })); /* (13 nov., Angel) plus d'onglet Foyer : le retour ramène à l'accueil (tuiles « Applications ») */
+/* (16 déc., Angel) glisser depuis le bord gauche de l'écran = retour, comme sur iPhone (plus rapide à une main) :
+   la page suit le doigt, au-delà d'un tiers (ou d'un geste vif) elle part à droite et on remonte d'un niveau, sinon elle revient */
+function edgeBackBtn(){ const h=document.documentElement; if(h.classList.contains("prem-open")||h.classList.contains("nav-off")||S.tourPending||S.cguOpen||S.cDrag) return null;
+  if(document.querySelector(".clp-ov,.ev-pop,.wb")) return null;
+  const v=document.querySelector(".view:not([hidden])"); if(!v) return null;
+  const b=v.querySelector(".hub-bar .hub-back,.hub-bar .pg-back"); if(b&&b.getClientRects().length&&getComputedStyle(b).visibility!=="hidden") return {b,v};
+  if(S.tab==="moi"&&S.moiSec){ const m=$("moiBack"); if(m) return {b:m,v}; }
+  return null; }
+(()=>{ const E={on:0}, EDGE=20;
+  const reset=(v,anim)=>{ if(!v) return; if(anim){ v.style.transition="transform .26s cubic-bezier(.2,.8,.25,1),box-shadow .26s"; v.style.transform="translate3d(0,0,0)"; v.style.boxShadow=""; setTimeout(()=>{ v.style.transition=""; v.style.transform=""; v.style.willChange=""; v.style.background=""; v.style.minHeight=""; },280); } else { v.style.transition=""; v.style.transform=""; v.style.boxShadow=""; v.style.willChange=""; v.style.background=""; v.style.minHeight=""; } };
+  window.addEventListener("pointerdown",e=>{ if(e.pointerType==="mouse"||e.clientX>EDGE||E.on) return; const t=edgeBackBtn(); if(!t) return;
+    e.stopPropagation(); Object.assign(E,{on:1,lock:0,id:e.pointerId,x0:e.clientX,y0:e.clientY,t0:performance.now(),dx:0,vx:0,lt:performance.now(),lx:e.clientX,b:t.b,v:t.v}); },true);
+  window.addEventListener("pointermove",e=>{ if(!E.on||e.pointerId!==E.id) return; const dx=e.clientX-E.x0, dy=e.clientY-E.y0;
+    if(!E.lock){ if(Math.abs(dx)<8&&Math.abs(dy)<8) return; if(Math.abs(dy)>Math.abs(dx)||dx<0){ E.on=0; return; } E.lock=1; E.v.style.willChange="transform"; E.v.style.background="var(--bg)"; E.v.style.minHeight="100vh"; E.v.style.boxShadow="-14px 0 30px rgba(0,0,0,.28)"; }
+    e.stopPropagation(); const n=performance.now(); E.vx=(e.clientX-E.lx)/Math.max(1,n-E.lt); E.lx=e.clientX; E.lt=n; E.dx=Math.max(0,dx);
+    E.v.style.transform="translate3d("+E.dx+"px,0,0)"; },true);
+  window.addEventListener("touchmove",e=>{ if(E.on&&E.lock&&e.cancelable) e.preventDefault(); },{capture:true,passive:false});
+  const end=e=>{ if(!E.on||e.pointerId!==E.id) return; const was=E.lock, v=E.v, b=E.b, W=window.innerWidth; E.on=0; if(!was) return; e.stopPropagation();
+    const go=E.dx>W*.33||(E.vx>.45&&E.dx>40);
+    /* le clic qui suit un glissé ne doit rien toucher */
+    const eat=ev=>{ ev.stopPropagation(); ev.preventDefault(); }; window.addEventListener("click",eat,{capture:true,once:true}); setTimeout(()=>window.removeEventListener("click",eat,true),400);
+    if(!go||e.type==="pointercancel"){ reset(v,true); return; }
+    haptic(8); v.style.transition="transform .2s cubic-bezier(.3,.6,.4,1)"; v.style.transform="translate3d("+W+"px,0,0)";
+    setTimeout(()=>{ reset(v,false); window.removeEventListener("click",eat,true); b.click(); const nv=document.querySelector(".view:not([hidden])");
+      if(nv&&nv.animate&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)) nv.animate([{transform:"translate3d(-26%,0,0)",opacity:.55},{transform:"none",opacity:1}],{duration:300,easing:"cubic-bezier(.2,.8,.25,1)"}); },200); };
+  window.addEventListener("pointerup",end,true); window.addEventListener("pointercancel",end,true); })();
 /* (16 déc., Angel) retour à l'accueil = à la position où on était (défilement + page du menu glissant) */
 function accBack(){ const m=S.accMem; S.accMem=null; if(m&&m.pg!=null) S.hzPg=m.pg; setTab("accueil"); const y=m?m.y:0; const go=()=>{ try{ window.scrollTo({top:y,left:0,behavior:"instant"}); }catch(_){ window.scrollTo(0,y); } }; go(); requestAnimationFrame(go); setTimeout(()=>{ if(S.tab==="accueil"&&Math.abs(window.scrollY-y)>2&&window.scrollY<2) go(); },120); }
 /* titre de la barre du haut : le nom de la sous-page quand on y est */
