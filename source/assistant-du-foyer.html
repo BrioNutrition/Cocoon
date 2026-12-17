@@ -10677,8 +10677,9 @@ function edgeRedo(){ const tab=S.tab, y=window.scrollY, back=()=>{ try{ window.s
     const go=e.type!=="pointercancel"&&(E.dx>W*.33||(E.vx>.45&&E.dx>40));
     /* le clic qui suit un glissé ne doit rien toucher */
     const eat=ev=>{ ev.stopPropagation(); ev.preventDefault(); }; window.addEventListener("click",eat,{capture:true,once:true}); setTimeout(()=>window.removeEventListener("click",eat,true),400);
-    const rest=Math.max(0,go?W-E.dx:E.dx), ms=RM()?0:Math.round(Math.min(260,Math.max(120,rest*.6)));
-    w.style.transition="transform "+ms+"ms cubic-bezier(.25,.8,.3,1)"; w.style.transform="translate3d("+(go?W:0)+"px,0,0)";
+    /* (17 déc., Angel) fin douce : la page continue sa course et ralentit en douceur (plus lente si on lâche à mi-chemin, un peu plus vive après un geste rapide) */
+    const rest=Math.max(0,go?W-E.dx:E.dx), v=Math.max(0,E.vx), ms=RM()?0:Math.round(Math.min(520,Math.max(v>1?320:380,rest*1.5,v>.3?rest/v*1.8:0)));
+    w.style.transition="transform "+ms+"ms cubic-bezier(.22,.72,.18,1)"; w.style.transform="translate3d("+(go?W:0)+"px,0,0)";
     setTimeout(()=>{ if(go){ haptic(8); w.remove(); return; } try{ redo(); }catch(_){} requestAnimationFrame(()=>requestAnimationFrame(()=>w.remove())); },ms+10); };
   window.addEventListener("pointerup",end,true); window.addEventListener("pointercancel",end,true); })();
 /* (16 déc., Angel) retour à l'accueil = à la position où on était (défilement + page du menu glissant) */
