@@ -9667,7 +9667,18 @@ function edgeRedo(){ const tab=S.tab, y=window.scrollY, back=()=>{ try{ window.s
     /* (17 déc., Angel : scintillement en revenant) la page rouverte arrive sans fondu d'entrée (edge-nav) et la copie reste devant jusqu'à ce qu'elle soit dessinée */
     setTimeout(()=>{ if(go){ haptic(8); done(); return; } try{ redo(); }catch(_){} const v2=document.querySelector(".view:not([hidden])"); if(v2){ v2.classList.remove("vin"); try{ v2.getAnimations({subtree:true}).forEach(a=>{ try{ a.finish(); }catch(_){} }); }catch(_){} }
       requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(done,90))); },ms+10); };
-  window.addEventListener("pointerup",end,true); window.addEventListener("pointercancel",end,true); })();
+  window.addEventListener("pointerup",end,true); window.addEventListener("pointercancel",end,true);
+  /* (17 déc., Angel) toucher un bouton retour = la même animation que le glissé : la page quittée part vers la droite et laisse voir celle d'avant */
+  const begin=()=>{ const H=document.documentElement; if(E.on||H.classList.contains("edge-nav")||RM()) return null; const t=edgeBackBtn(); if(!t) return null;
+    let w=null; try{ w=shot(t.v); }catch(_){} if(!w) return null; H.classList.add("edge-nav"); w.style.transform="translate3d(0,0,0)";
+    return {t,go:()=>requestAnimationFrame(()=>{ const v2=document.querySelector(".view:not([hidden])"); if(v2){ v2.classList.remove("vin"); try{ v2.getAnimations({subtree:true}).forEach(x=>{ try{ x.finish(); }catch(_){} }); }catch(_){} }
+      const W=window.innerWidth, ms=460, fin=()=>{ w.remove(); H.classList.remove("edge-nav"); }; let a=null;
+      try{ a=w.animate([{transform:"translate3d(0,0,0)"},{transform:"translate3d("+W+"px,0,0)"}],{duration:ms,easing:"cubic-bezier(.22,.72,.18,1)",fill:"forwards"}); }catch(_){}
+      if(a) a.onfinish=fin; setTimeout(fin,ms+120); })}; };
+  window.edgeSlide=run=>{ const k=begin(); try{ run(); } finally{ if(k) k.go(); } };
+  /* le clic suit son chemin habituel (même retour que sans animation) ; la copie est prise juste avant, l'animation part à l'image suivante */
+  window.addEventListener("click",e=>{ const H=document.documentElement; if(E.on||H.classList.contains("edge-nav")) return; const t0=edgeBackBtn(); if(!t0||!(t0.b.contains(e.target)||(e.target.closest&&e.target.closest("#hubMini .hub-back")))) return;
+    const k=begin(); if(k) k.go(); },true); })();
 /* (16 déc., Angel) retour à l'accueil = à la position où on était (défilement + page du menu glissant) */
 function accBack(){ const m=S.accMem; S.accMem=null; if(m&&m.pg!=null) S.hzPg=m.pg; setTab("accueil"); const y=m?m.y:0; const go=()=>{ try{ window.scrollTo({top:y,left:0,behavior:"instant"}); }catch(_){ window.scrollTo(0,y); } }; go(); requestAnimationFrame(go); setTimeout(()=>{ if(S.tab==="accueil"&&Math.abs(window.scrollY-y)>2&&window.scrollY<2) go(); },120); }
 /* titre de la barre du haut : le nom de la sous-page quand on y est */
@@ -10879,8 +10890,8 @@ setTab("accueil");
   NT.addListener("select",e=>{ const t=TABS[e&&e.index]; if(!t) return; const b=document.querySelector('#tabs .tab[data-tab="'+t[0]+'"]'); if(b) b.click(); });
   /* barre du haut native : bulle retour, titre, boutons en verre */
   NT.addListener("topbar",e=>{ const id=e&&e.id, bar=document.querySelector(".view:not([hidden]) .hub-bar");
-    if(S.tab==="maison"&&S.mSec){ if(id==="back"){ mOpen(null); return; } if(id==="add"){ mAddIn(S.mSec); return; } }
-    if(S.tab==="documents"&&S.docCat&&id==="back"){ S.docCat=null; renderDocs(); topNow(); return; } if(!bar){ if(id==="back"&&S.tab==="moi") $("moiBack").click(); return; }
+    if(S.tab==="maison"&&S.mSec){ if(id==="back"){ edgeSlide(()=>mOpen(null)); return; } if(id==="add"){ mAddIn(S.mSec); return; } }
+    if(S.tab==="documents"&&S.docCat&&id==="back"){ edgeSlide(()=>{ S.docCat=null; renderDocs(); topNow(); }); return; } if(!bar){ if(id==="back"&&S.tab==="moi") $("moiBack").click(); return; }
     const el0=id==="back"?bar.querySelector(".hub-back,.pg-back"):id==="sync"?bar.querySelector(".hub-sync"):id==="filt"?bar.querySelector(".hub-filt"):id==="add"?bar.querySelector(".hub-add"):null; if(el0) el0.click(); });
   const safeTop=()=>{ const p=document.createElement("div"); p.style.cssText="position:fixed;top:0;height:env(safe-area-inset-top,0px)"; document.body.append(p); const h=p.offsetHeight; p.remove(); return h; };
   const sync=window.__ntSync=()=>{ const tabs=$("tabs"); const gate=document.getElementById("cxGate"); const vis=!!(tabs&&meId()&&!(gate&&!gate.hidden)&&!(document.getElementById("boot")&&!document.getElementById("boot")._done)&&!window.__tabsHold&&!(document.getElementById("wizard")&&!$("wizard").hidden)&&!document.documentElement.classList.contains("nav-off"));
