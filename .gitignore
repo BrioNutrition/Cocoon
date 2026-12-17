@@ -6,3 +6,4 @@ app/android/
 __pycache__/
 .DS_Store
 outils/dist_sw/
+outils/node_modules/

@@ -12,29 +12,29 @@
   await wait(1500);
   if (!(await click("#spGo"))) return;
   await fill("#wzNom", "Nours"); await next();
-  await opt("En couple"); await fill("#wzPart", "Emma"); await next();
+  await click("#wqAdP"); await fill("#wzPart", "Emma"); await next();
   await opt("Pas d"); await next();
   await opt("Appartement"); await opt("Locataire"); await next();
   await next(); await opt("Aucun"); await next();
-  for (let k = 0; k < 8; k++) { if ([...document.querySelectorAll(".opt")].some((x) => vis(x) && x.textContent.includes("Suivre les colis"))) break; await opt("Moitié-moitié"); await next(); }
-  await opt("Suivre les colis"); await next(); await next();
+  for (let k = 0; k < 10; k++) { if ([...document.querySelectorAll(".opt")].some((x) => vis(x) && x.textContent.includes("rater un colis"))) break; await next(); }
+  await opt("rater un colis"); await next(); await next();
   await wait(4500);
   await fill("#fiNom", "Angel"); await fill("#fiNaissance", "1990-05-04"); await click("#fiSave");
   await wait(7000);
   await click(".cgu-ck"); await click(".cgu .btn.big");
+  await wait(1500); await click(".wb-go");
   await wait(1500);
-  for (let k = 0; k < 6; k++) { const b = $(".tour-card .btn.ghost"); if (vis(b)) b.click(); const n = $(".cx-ask-no"); if (vis(n)) n.click(); await wait(500); }
+  for (let k = 0; k < 6; k++) { const b = $(".tour-card .btn.ghost"); if (vis(b)) b.click(); const n = $(".cx-ask-no"); if (vis(n)) n.click(); const x = $("#recapPage .rcx-x"); if (vis(x)) x.click(); await wait(500); }
   const tab = (t) => { const b = document.querySelector('#tabs .tab[data-tab="' + t + '"]'); if (b) b.click(); };
+  const app = (v) => { const t = document.querySelector('.hz-t[data-go="' + v + '"]'); if (t) t.click(); };
+  const back = () => { const bk = document.querySelector('.view:not([hidden]) .hub-back'); if (bk) bk.click(); };
   await wait(5000);                     // accueil
-  tab("hub"); await wait(5000);         // le foyer
-  const ag = document.querySelector('.hb-t[data-go="agenda"]'); if (ag) ag.click(); await wait(2500);
-  document.querySelectorAll(".prem-page:not([hidden])").forEach((p) => p.click()); await wait(3500);
+  app("agenda"); await wait(4000);      // le calendrier
   window.scrollTo({ top: 260, behavior: "smooth" }); await wait(3500); window.scrollTo({ top: 0 });
-  const bk = document.querySelector('.view:not([hidden]) .hub-back'); if (bk) bk.click(); await wait(1500);
-  const pa = document.querySelector('.hb-t[data-go="documents"]'); if (pa) pa.click(); await wait(4000);
-  tab("moi"); await wait(5000);
+  back(); await wait(1500);
+  app("documents"); await wait(4000); back(); await wait(1500);
+  const me = $("#famMe"); if (me) me.click(); await wait(5000);   // Moi
   tab("cocoony"); await wait(5000);
   tab("accueil"); await wait(3000);
   document.documentElement.dataset.theme = "light"; await wait(5000);
-  tab("hub"); await wait(5000);
 })();
