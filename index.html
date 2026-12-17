@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="17/12 11:40";</script>
+<script>window.COCOON_BUILD="17/12 11:44";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -1966,6 +1966,30 @@ body:has(.wrap.finishing){background:var(--au-bg)!important}
 @keyframes spFan{from{opacity:0;rotate:0deg;translate:0 34px}to{opacity:1;rotate:var(--r);translate:0 0}}
 @media (prefers-reduced-motion:reduce){.splash .spf-c{animation:none!important}}
 .splash .sp-cards.spf li::before{content:none}
+/* (17 déc., Angel) « enfin serein » du même dégradé orange qui défile que le « Plus » de Cocoon Plus ; cartes animées en boucle */
+.splash .sp-grad.sp-plus{background:linear-gradient(90deg,#FFB547,#FF7A1A 25%,#FF4D2E 50%,#FF7A1A 75%,#FFB547);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:paPlus 3.2s linear infinite;padding-right:2px}
+@property --on{syntax:"<number>";inherits:true;initial-value:0}
+.spf-tl{position:relative}
+.spf-now{position:absolute;left:30px;right:-4px;top:4%;height:2px;border-radius:2px;background:#FF3B30;opacity:0;pointer-events:none}
+.spf.loop .spf-now{animation:spfNow 6s ease-in-out 1s infinite}
+.spf-now::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#FF3B30}
+@keyframes spfNow{0%{top:4%;opacity:0}8%{opacity:1}80%{top:96%;opacity:1}90%,100%{top:96%;opacity:0}}
+.spf-it{--on:0}
+.spf-it i{position:relative;background:color-mix(in srgb,#3CC37A calc(var(--on)*100%),transparent);border-color:color-mix(in srgb,#3CC37A calc(var(--on)*100%),var(--line))}
+.spf-it i::after{content:"";position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;rotate:45deg;opacity:var(--on);scale:calc(.4 + var(--on)*.6)}
+.spf-it span{position:relative;color:color-mix(in srgb,var(--muted) calc(var(--on)*100%),var(--ink))}
+.spf-it span::after{content:"";position:absolute;left:0;right:0;top:52%;height:1.5px;background:currentColor;transform-origin:left;transform:scaleX(var(--on))}
+.spf.loop .spf-k1{animation:spfK1 6s ease 1s infinite}.spf.loop .spf-k2{animation:spfK2 6s ease 1s infinite}.spf.loop .spf-k3{animation:spfK3 6s ease 1s infinite}
+@keyframes spfK1{0%,10%{--on:0}16%,82%{--on:1}90%,100%{--on:0}}
+@keyframes spfK2{0%,30%{--on:0}36%,82%{--on:1}90%,100%{--on:0}}
+@keyframes spfK3{0%,50%{--on:0}56%,82%{--on:1}90%,100%{--on:0}}
+.spf-cv{stroke-dasharray:1;stroke-dashoffset:1}
+.spf.loop .spf-cv{animation:spfDraw 6s ease-in-out 1s infinite}
+@keyframes spfDraw{0%{stroke-dashoffset:1;opacity:1}42%{stroke-dashoffset:0}84%{stroke-dashoffset:0;opacity:1}94%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+.spf-dt{transform-box:fill-box;transform-origin:center;scale:0}
+.spf.loop .spf-dt{animation:spfDot 6s ease 1s infinite}
+@keyframes spfDot{0%,38%{scale:0}46%{scale:1.45}53%{scale:1}62%{scale:1.3}70%,84%{scale:1;opacity:1}94%,100%{scale:1;opacity:0}}
+@media (prefers-reduced-motion:reduce){.splash .sp-grad.sp-plus,.spf-now,.spf-it,.spf-cv,.spf-dt{animation:none!important}.spf-cv{stroke-dashoffset:0}.spf-dt{scale:1}.spf-k1,.spf-k2{--on:1}}
 .splash .sp-go.sp-go{background:var(--y)!important;color:#1C1B2E!important;box-shadow:none!important;border:0!important;border-radius:999px!important;min-height:54px;font-weight:700!important}
 
 .ag-d{position:relative}.ag-d .ag-cake{position:absolute;top:1px;right:2px;font-size:10px;line-height:1;font-style:normal;pointer-events:none}
@@ -6331,7 +6355,7 @@ html[data-theme="light"] .mzb-avs i{box-shadow:0 0 0 2px #fff}
       <div class="sp-glow" aria-hidden="true"></div>
       <img class="sp-logo" id="spLogo" alt="" width="132" height="132">
       <h1 class="sp-name">Cocoon</h1>
-      <p class="sp-tag">Ton foyer,<br><span class="sp-grad">enfin serein.</span></p>
+      <p class="sp-tag">Ton foyer,<br><span class="sp-grad sp-plus">enfin serein.</span></p>
       <p class="sp-sub">Tâches, courses, budget, calendrier : partagés avec tout le foyer.</p>
     </div>
     <ul class="sp-stickers" aria-label="Ce que fait Cocoon">
@@ -6341,9 +6365,9 @@ html[data-theme="light"] .mzb-avs i{box-shadow:0 0 0 2px #fff}
       <li style="--bg:#D8E6FF;--pin:#5B8DEF;--r:-3deg"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3c.8 4.3 2.7 6.2 7 7-4.3.8-6.2 2.7-7 7-.8-4.3-2.7-6.2-7-7 4.3-.8 6.2-2.7 7-7z" fill="currentColor"/><path d="M18.5 14c.4 2 1.3 2.9 3.3 3.3-2 .4-2.9 1.3-3.3 3.3-.4-2-1.3-2.9-3.3-3.3 2-.4 2.9-1.3 3.3-3.3z" fill="currentColor"/></svg></span><b>Cocoony</b><span>Ton secrétaire qui connaît ta maison</span></li>
     </ul>
     <div class="sp-cards spf" role="img" aria-label="Aperçu de Cocoon : la journée, les courses et le budget du foyer"><div class="spf-in" aria-hidden="true">
-      <div class="spf-c spf-1" style="--r:-6deg;--i:0"><h4>☀️ Aujourd'hui</h4><div class="spf-tl"><span>08:00</span><div class="spf-b" style="--c:#F2683C">🥐 Petit-déj<small>Crêpes</small></div><span>14:00</span><div class="spf-b" style="--c:#3E7BEA">📅 Dentiste<small>Cabinet du centre</small></div><span>19:30</span><div class="spf-b" style="--c:#1FAFE0">🗑️ Poubelle jaune</div></div></div>
-      <div class="spf-c spf-2" style="--r:5deg;--i:1"><h4>🛒 Courses · Samedi</h4><div class="spf-it ok"><i></i><span>🥛 Lait × 2</span></div><div class="spf-it ok"><i></i><span>🍞 Pain</span></div><div class="spf-it"><i></i><span>🍝 Pâtes</span></div></div>
-      <div class="spf-c spf-3" style="--r:-2deg;--i:2"><h4>💶 Budget · Décembre</h4><div class="spf-big">1&nbsp;248€</div><svg viewBox="0 0 200 50" width="206" height="52"><defs><linearGradient id="spfG" x1="0" x2="1"><stop offset="0" stop-color="#9C5CE6"/><stop offset="1" stop-color="#5E60E8"/></linearGradient></defs><path d="M0 48 L40 44 L80 36 L120 30 L160 24 L200 18" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="3 4"/><path d="M0 48 L30 40 L60 37 L90 26 L120 22 L150 12" fill="none" stroke="url(#spfG)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="12" r="4.5" fill="#5E60E8"/></svg></div>
+      <div class="spf-c spf-1" style="--r:-6deg;--i:0"><h4>☀️ Aujourd'hui</h4><div class="spf-tl"><span>08:00</span><div class="spf-b" style="--c:#F2683C">🥐 Petit-déj<small>Crêpes</small></div><span>14:00</span><div class="spf-b" style="--c:#3E7BEA">📅 Dentiste<small>Cabinet du centre</small></div><span>19:30</span><div class="spf-b" style="--c:#1FAFE0">🗑️ Poubelle jaune</div><i class="spf-now"></i></div></div>
+      <div class="spf-c spf-2" style="--r:5deg;--i:1"><h4>🛒 Courses · Samedi</h4><div class="spf-it spf-k1"><i></i><span>🥛 Lait × 2</span></div><div class="spf-it spf-k2"><i></i><span>🍞 Pain</span></div><div class="spf-it spf-k3"><i></i><span>🍝 Pâtes</span></div></div>
+      <div class="spf-c spf-3" style="--r:-2deg;--i:2"><h4>💶 Budget · Décembre</h4><div class="spf-big">1&nbsp;248€</div><svg viewBox="0 0 200 50" width="206" height="52"><defs><linearGradient id="spfG" x1="0" x2="1"><stop offset="0" stop-color="#9C5CE6"/><stop offset="1" stop-color="#5E60E8"/></linearGradient></defs><path d="M0 48 L40 44 L80 36 L120 30 L160 24 L200 18" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="3 4"/><path class="spf-cv" pathLength="1" d="M0 48 L30 40 L60 37 L90 26 L120 22 L150 12" fill="none" stroke="url(#spfG)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle class="spf-dt" cx="150" cy="12" r="4.5" fill="#5E60E8"/></svg></div>
     </div></div>
     <button class="btn big sp-go" type="button" id="spGo">Créer mon cocon</button>
     <button class="sp-back" type="button" id="spBack" hidden></button>
@@ -6993,7 +7017,7 @@ async function spBackCheck(){ const b=$("spBack"), H=window.cocoonHost; if(!b||!
 /* lueurs des cartes des atouts : les annulations d'animations du lancement les arrêtaient, on les relance */
 function spfFit(){ const st=document.querySelector(".sp-cards.spf"); if(!st) return; const h=st.clientHeight, w=st.clientWidth; if(!h||!w) return; st.style.setProperty("--k",Math.min(1,h/440,w/350).toFixed(3)); }
 try{ const st=document.querySelector(".sp-cards.spf"); if(st&&window.ResizeObserver) new ResizeObserver(spfFit).observe(st); }catch(_){}
-function spMarqRestart(sp){ (sp||document).querySelectorAll(".sp-cards").forEach(t=>{ t.classList.remove("glow"); void t.offsetWidth; t.classList.add("glow"); }); }
+function spMarqRestart(sp){ (sp||document).querySelectorAll(".sp-cards").forEach(t=>{ t.classList.remove("glow","loop"); void t.offsetWidth; t.classList.add("glow","loop"); }); }
 function splashIntro(){ try{ spBackCheck(); }catch(_){}
   const sp=$("splash"); if(!sp||sp.hidden) return;
   if(document.getElementById("boot")) return; /* l'écran de lancement s'en charge (flySplash) */
