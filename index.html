@@ -56,7 +56,7 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap">
-<script>window.COCOON_BUILD="17/12 11:11";</script>
+<script>window.COCOON_BUILD="17/12 11:17";</script>
 <script src="config.js"></script>
 <script id="sbjs" async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="cocoon-runtime.js"></script>
@@ -2680,7 +2680,7 @@ button.bd-eye{border:0;padding:0;font:inherit;cursor:pointer}
 .ms-back span{font-size:20px;line-height:1;margin-top:-2px}
 .view[data-view="moi"]:not([data-sec]) .ms-sub{display:none!important}
 .view[data-view="moi"][data-sec] > :not(.ms-show):not(.ms-back){display:none!important}
-.view[data-view="moi"][data-sec] > .ms-back{display:inline-flex}
+.view[data-view="moi"][data-sec] > .ms-back,.view[data-view="moi"] > .ms-back{display:inline-flex}
 .view[data-view="moi"][data-sec] .ms-show[open], .view[data-view="moi"][data-sec] details.ms-show{display:block}
 .ms-gl{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:2px 4px -2px}
 .ms-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
@@ -10788,7 +10788,7 @@ function edgeBackBtn(){ const h=document.documentElement; if(h.classList.contain
   if(document.querySelector(".clp-ov,.ev-pop,.wb")) return null;
   const v=document.querySelector(".view:not([hidden])"); if(!v) return null;
   const b=v.querySelector(".hub-bar .hub-back,.hub-bar .pg-back"); if(b&&b.getClientRects().length&&getComputedStyle(b).visibility!=="hidden") return {b,v};
-  if(S.tab==="moi"&&S.moiSec){ const m=$("moiBack"); if(m) return {b:m,v}; }
+  if(S.tab==="moi"){ const m=$("moiBack"); if(m) return {b:m,v}; }
   return null; }
 /* (17 déc., Angel) pas d'ombre ni de contour, et la page d'avant est déjà là dessous : au début du glissé on fait le retour pour de vrai,
    une copie figée de la page quittée suit le doigt par-dessus ; lâchée trop tôt, la copie revient et on rouvre la page quittée (edgeRedo) */
@@ -12064,7 +12064,7 @@ setTab("accueil");
   /* barre du haut native : bulle retour, titre, boutons en verre */
   NT.addListener("topbar",e=>{ const id=e&&e.id, bar=document.querySelector(".view:not([hidden]) .hub-bar");
     if(S.tab==="maison"&&S.mSec){ if(id==="back"){ mOpen(null); return; } if(id==="add"){ mAddIn(S.mSec); return; } }
-    if(S.tab==="documents"&&S.docCat&&id==="back"){ S.docCat=null; renderDocs(); topNow(); return; } if(!bar){ if(id==="back"&&S.tab==="moi"&&S.moiSec) $("moiBack").click(); return; }
+    if(S.tab==="documents"&&S.docCat&&id==="back"){ S.docCat=null; renderDocs(); topNow(); return; } if(!bar){ if(id==="back"&&S.tab==="moi") $("moiBack").click(); return; }
     const el0=id==="back"?bar.querySelector(".hub-back,.pg-back"):id==="sync"?bar.querySelector(".hub-sync"):id==="filt"?bar.querySelector(".hub-filt"):id==="add"?bar.querySelector(".hub-add"):null; if(el0) el0.click(); });
   const safeTop=()=>{ const p=document.createElement("div"); p.style.cssText="position:fixed;top:0;height:env(safe-area-inset-top,0px)"; document.body.append(p); const h=p.offsetHeight; p.remove(); return h; };
   const sync=window.__ntSync=()=>{ const tabs=$("tabs"); const gate=document.getElementById("cxGate"); const vis=!!(tabs&&meId()&&!(gate&&!gate.hidden)&&!(document.getElementById("boot")&&!document.getElementById("boot")._done)&&!window.__tabsHold&&!(document.getElementById("wizard")&&!$("wizard").hidden)&&!document.documentElement.classList.contains("nav-off"));
@@ -12085,7 +12085,7 @@ setTab("accueil");
     /* barre du haut des rubriques */
     { const bar=document.querySelector(".view:not([hidden]) .hub-bar"), open=false;   /* fenêtre ouverte : la barre reste, atténuée (dim) */
       let sig="off", o={visible:false};
-      const mb=!bar&&S.tab==="moi"&&S.moiSec?$("moiBack"):null;
+      const mb=!bar&&S.tab==="moi"?$("moiBack"):null;
       if(mb&&!open){ /* sous-menus de Moi : même barre native que les rubriques du foyer */
         const MT={perso:"Mes tâches perso",confie:"Confié par le foyer",vehic:"Mes véhicules",notif:"Notifications",premium:"Cocoon Plus",compte:"Mon compte",reglages:"Réglages"};
         let y=0; for(let n=mb;n;n=n.offsetParent) y+=n.offsetTop; o={visible:true,title:MT[S.moiSec]||"",back:true,actions:[],top:Math.max(4,Math.round(y-safeTop())),color:getComputedStyle(document.body).color}; sig=JSON.stringify(o); }
@@ -12674,8 +12674,9 @@ const SET_IC={
    redémarrent quand un bloc caché réapparaît) */
 function topNow(){ const h=document.documentElement; h.classList.add("no-anim"); window.scrollTo(0,0); clearTimeout(topNow._t); topNow._t=setTimeout(()=>h.classList.remove("no-anim"),450); }
 function moiOpen(sec,back){ if(!back) S.moiParent=sec&&S.moiSec&&S.moiSec!==sec?S.moiSec:null; S.moiSec=sec||null; renderMoiNav(); renderFab(); topNow(); }
-function moiBackGo(){ const p=S.moiParent||null; S.moiParent=null; moiOpen(p,true); }
+function moiBackGo(){ if(!S.moiSec){ accBack(); return; } /* (17 déc., Angel) page Moi : retour à l'accueil */ const p=S.moiParent||null; S.moiParent=null; moiOpen(p,true); }
 function renderMoiNav(){ const V=document.querySelector('.view[data-view="moi"]'); if(!V) return; const me=meId(), m=meM(), sec=S.moiSec||null;
+  { const bk=$("moiBack"), tn=bk&&bk.lastChild; if(tn&&tn.nodeType===3) tn.nodeValue=sec?"Moi":"Accueil"; }
   const SUBS={perso:["mPersoSub","mDoneWrap"],confie:["mAssignSub"],vehic:["mCars"],notif:["cxNotif"],premium:["mPremium"],compte:["cxAccount"],reglages:["mReglages","mSettings"]};
   for(const id of ["cxNotif","cxAccount","mSettings","moiPrem"]){ const e=$(id); if(e) e.classList.add("ms-sub"); }
   V.querySelectorAll(".ms-show").forEach(e=>e.classList.remove("ms-show"));
