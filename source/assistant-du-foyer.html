@@ -3586,6 +3586,10 @@ button.ev-it{cursor:pointer}
 .hm-add svg{width:17px;height:17px}
 .pg-back{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;background:var(--surface);box-shadow:0 2px 0 var(--shadow);border-radius:50%;padding:0;font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .pg-back:active{}
+/* (17 déc., Angel) glisser depuis le bord : la copie de la page quittée, par-dessus la page d'avant, sans ombre ni contour */
+html body .edge-ov{position:fixed!important;inset:0!important;z-index:24!important;overflow:hidden!important;background:var(--bg)!important;pointer-events:none!important;will-change:transform;contain:paint;margin:0!important;padding:0!important;max-width:none!important;width:auto!important;height:auto!important;min-height:0!important;border:0!important;box-shadow:none!important}
+.edge-ov .edge-cl,.edge-ov .edge-cl *{animation:none!important;transition:none!important}
+html body .edge-ov>.view.edge-cl{visibility:visible!important;opacity:1!important}
 .pg-back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-left:-2px}
 .pg-bar{width:100%;align-self:stretch}
 .tab .n.dot{min-width:0!important;width:11px!important;height:11px!important;padding:0!important;border-radius:50%!important;background:var(--y)!important;font-size:0!important;box-shadow:0 0 0 2.5px var(--surface);top:3px!important;right:calc(50% - 17px)!important}
@@ -10646,23 +10650,36 @@ function edgeBackBtn(){ const h=document.documentElement; if(h.classList.contain
   const b=v.querySelector(".hub-bar .hub-back,.hub-bar .pg-back"); if(b&&b.getClientRects().length&&getComputedStyle(b).visibility!=="hidden") return {b,v};
   if(S.tab==="moi"&&S.moiSec){ const m=$("moiBack"); if(m) return {b:m,v}; }
   return null; }
+/* (17 déc., Angel) pas d'ombre ni de contour, et la page d'avant est déjà là dessous : au début du glissé on fait le retour pour de vrai,
+   une copie figée de la page quittée suit le doigt par-dessus ; lâchée trop tôt, la copie revient et on rouvre la page quittée (edgeRedo) */
+function edgeRedo(){ const tab=S.tab, y=window.scrollY, back=()=>{ try{ window.scrollTo({top:y,left:0,behavior:"instant"}); }catch(_){ window.scrollTo(0,y); } };
+  if(tab==="maison"&&S.mSec){ const k=S.mSec; return ()=>{ mOpen(k); back(); }; }
+  if(tab==="documents"&&S.docCat){ const k=S.docCat; return ()=>{ S.docCat=k; renderDocs(); back(); }; }
+  if(tab==="evenements"&&S.evOpen&&S.evOpen.v==="ev"){ const o=Object.assign({},S.evOpen); return ()=>{ evGo(o); back(); }; }
+  if(tab==="moi"&&S.moiSec){ const k=S.moiSec, pr=S.moiParent; return ()=>{ moiOpen(k,true); S.moiParent=pr; back(); }; }
+  return ()=>{ setTab(tab); back(); }; }
 (()=>{ const E={on:0}, EDGE=20;
-  const reset=(v,anim)=>{ if(!v) return; if(anim){ v.style.transition="transform .26s cubic-bezier(.2,.8,.25,1),box-shadow .26s"; v.style.transform="translate3d(0,0,0)"; v.style.boxShadow=""; setTimeout(()=>{ v.style.transition=""; v.style.transform=""; v.style.willChange=""; v.style.background=""; v.style.minHeight=""; },280); } else { v.style.transition=""; v.style.transform=""; v.style.boxShadow=""; v.style.willChange=""; v.style.background=""; v.style.minHeight=""; } };
+  const RM=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const shot=v=>{ const r=v.getBoundingClientRect(), c=v.cloneNode(true), w=document.createElement("div");
+    const cs=getComputedStyle(v); c.removeAttribute("hidden"); c.classList.add("edge-cl"); c.style.setProperty("display",cs.display,"important"); c.style.setProperty("gap",cs.gap,"important"); c.setAttribute("aria-hidden","true"); c.inert=true;
+    Object.assign(c.style,{position:"absolute",left:r.left+"px",top:r.top+"px",width:r.width+"px",margin:"0",transform:"none"}); /* après display : Object.assign ne touche pas aux !important */
+    c.querySelectorAll("input,textarea,select").forEach(x=>x.tabIndex=-1);
+    const wr=v.closest(".wrap"); w.className=(wr?wr.className+" ":"")+"edge-ov"; w.append(c); (wr||v).after(w); return w; }; /* même cadre que la page (classes de .wrap) : sa mise en page ne bouge pas quand l'accueil revient dessous */
   window.addEventListener("pointerdown",e=>{ if(e.pointerType==="mouse"||e.clientX>EDGE||E.on) return; const t=edgeBackBtn(); if(!t) return;
-    e.stopPropagation(); Object.assign(E,{on:1,lock:0,id:e.pointerId,x0:e.clientX,y0:e.clientY,t0:performance.now(),dx:0,vx:0,lt:performance.now(),lx:e.clientX,b:t.b,v:t.v}); },true);
+    e.stopPropagation(); Object.assign(E,{on:1,lock:0,id:e.pointerId,x0:e.clientX,y0:e.clientY,dx:0,vx:0,lt:performance.now(),lx:e.clientX,b:t.b,v:t.v,w:null,redo:null}); },true);
   window.addEventListener("pointermove",e=>{ if(!E.on||e.pointerId!==E.id) return; const dx=e.clientX-E.x0, dy=e.clientY-E.y0;
-    if(!E.lock){ if(Math.abs(dx)<8&&Math.abs(dy)<8) return; if(Math.abs(dy)>Math.abs(dx)||dx<0){ E.on=0; return; } E.lock=1; E.v.style.willChange="transform"; E.v.style.background="var(--bg)"; E.v.style.minHeight="100vh"; E.v.style.boxShadow="-14px 0 30px rgba(0,0,0,.28)"; }
+    if(!E.lock){ if(Math.abs(dx)<8&&Math.abs(dy)<8) return; if(Math.abs(dy)>Math.abs(dx)||dx<0){ E.on=0; return; }
+      E.lock=1; E.redo=edgeRedo(); E.w=shot(E.v); const bt=E.b; bt.click(); }
     e.stopPropagation(); const n=performance.now(); E.vx=(e.clientX-E.lx)/Math.max(1,n-E.lt); E.lx=e.clientX; E.lt=n; E.dx=Math.max(0,dx);
-    E.v.style.transform="translate3d("+E.dx+"px,0,0)"; },true);
+    E.w.style.transform="translate3d("+E.dx+"px,0,0)"; },true);
   window.addEventListener("touchmove",e=>{ if(E.on&&E.lock&&e.cancelable) e.preventDefault(); },{capture:true,passive:false});
-  const end=e=>{ if(!E.on||e.pointerId!==E.id) return; const was=E.lock, v=E.v, b=E.b, W=window.innerWidth; E.on=0; if(!was) return; e.stopPropagation();
-    const go=E.dx>W*.33||(E.vx>.45&&E.dx>40);
+  const end=e=>{ if(!E.on||e.pointerId!==E.id) return; const was=E.lock, w=E.w, redo=E.redo, W=window.innerWidth; E.on=0; if(!was) return; e.stopPropagation();
+    const go=e.type!=="pointercancel"&&(E.dx>W*.33||(E.vx>.45&&E.dx>40));
     /* le clic qui suit un glissé ne doit rien toucher */
     const eat=ev=>{ ev.stopPropagation(); ev.preventDefault(); }; window.addEventListener("click",eat,{capture:true,once:true}); setTimeout(()=>window.removeEventListener("click",eat,true),400);
-    if(!go||e.type==="pointercancel"){ reset(v,true); return; }
-    haptic(8); v.style.transition="transform .2s cubic-bezier(.3,.6,.4,1)"; v.style.transform="translate3d("+W+"px,0,0)";
-    setTimeout(()=>{ reset(v,false); window.removeEventListener("click",eat,true); b.click(); const nv=document.querySelector(".view:not([hidden])");
-      if(nv&&nv.animate&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)) nv.animate([{transform:"translate3d(-26%,0,0)",opacity:.55},{transform:"none",opacity:1}],{duration:300,easing:"cubic-bezier(.2,.8,.25,1)"}); },200); };
+    const rest=Math.max(0,go?W-E.dx:E.dx), ms=RM()?0:Math.round(Math.min(260,Math.max(120,rest*.6)));
+    w.style.transition="transform "+ms+"ms cubic-bezier(.25,.8,.3,1)"; w.style.transform="translate3d("+(go?W:0)+"px,0,0)";
+    setTimeout(()=>{ if(go){ haptic(8); w.remove(); return; } try{ redo(); }catch(_){} requestAnimationFrame(()=>requestAnimationFrame(()=>w.remove())); },ms+10); };
   window.addEventListener("pointerup",end,true); window.addEventListener("pointercancel",end,true); })();
 /* (16 déc., Angel) retour à l'accueil = à la position où on était (défilement + page du menu glissant) */
 function accBack(){ const m=S.accMem; S.accMem=null; if(m&&m.pg!=null) S.hzPg=m.pg; setTab("accueil"); const y=m?m.y:0; const go=()=>{ try{ window.scrollTo({top:y,left:0,behavior:"instant"}); }catch(_){ window.scrollTo(0,y); } }; go(); requestAnimationFrame(go); setTimeout(()=>{ if(S.tab==="accueil"&&Math.abs(window.scrollY-y)>2&&window.scrollY<2) go(); },120); }
