@@ -15393,7 +15393,9 @@ function renderRecap(){
   const c=$("recapCard"); if(c){ c.hidden=true; c.innerHTML=""; }
   const me=meId(), m=meM(), ws=weekStartOf(today());
   const joined=m&&m.inscritLe?m.inscritLe:0;
-  const show=!!me&&!S.readOnly&&S.loaded.t&&!S.recapHide&&!S.tourPending&&!S.cguOpen&&(RC_IN_ART||(S.prefsLoaded&&!(S.prefs&&S.prefs.recapVu===weekKey())&&joined>0&&joined<ws));
+  /* (17 déc., Angel) seulement le lundi, une fois (plus en boucle dans l'artefact) ; window.__rcAnyDay = n'importe quel jour (tests) */
+  const lundi=today().getDay()===1||!!window.__rcAnyDay, vu=!!(S.prefs&&S.prefs.recapVu===weekKey());
+  const show=!!me&&!S.readOnly&&S.loaded.t&&!S.recapHide&&!S.tourPending&&!S.cguOpen&&lundi&&S.prefsLoaded&&!vu&&(RC_IN_ART||(joined>0&&joined<ws));
   if(!show||S.rcSheet||S.tab!=="accueil") return;
   S.rcSheet=true; rcWhenCalm(); }
 /* (24 nov., Angel) le récap arrive pile quand le logo se pose en haut à gauche (lancement fini, rien d'autre d'ouvert) */
