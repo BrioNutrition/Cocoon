@@ -3096,7 +3096,7 @@ button.ev-it{cursor:pointer}
 .hs-emo{font-size:17px;line-height:1;margin-top:-1px}
 .hub-sum{margin:4px 0 0;font-size:13.5px;color:var(--muted);min-height:1.3em}
 .hub-mini{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 8px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--line);transform:translateY(-100%);opacity:0;transition:transform .24s cubic-bezier(.2,.9,.3,1),opacity .18s ease;pointer-events:none}
-.hub-mini.on{transform:none;opacity:1;pointer-events:auto}
+.hub-mini{display:none!important}
 .hub-mini .hub-back{width:34px;height:34px}
 .hub-mini b{font-family:"Inter",system-ui;font-size:17px;font-weight:800;letter-spacing:-.01em;position:absolute;left:50%;transform:translateX(-50%)}
 .hm-sp{flex:1}
@@ -10092,7 +10092,8 @@ function hubSummary(v){ const t0=iso(today()), me=meId();
   return ""; }
 function renderHubTitle(){ const v=S.tab, p=document.querySelector('.hub-sum[data-sum="'+v+'"]'); if(p){ const t=hubSummary(v); if(p.textContent!==t) p.textContent=t; } hubMiniUpd(); }
 function hubMiniUpd(){ const M=$("hubMini"); if(!M) return; const ti=document.querySelector('.view:not([hidden]) .hb-title'); let on=false;
-  if(ti&&ti.offsetParent&&ti.textContent.trim()&&!document.documentElement.classList.contains("prem-open")){ const r=ti.getBoundingClientRect(); on=r.bottom<4; if(on){ const t=ti.textContent; if($("hubMiniT").textContent!==t) $("hubMiniT").textContent=t; const add=document.querySelector('.view:not([hidden]) .hub-add:not([hidden])'); $("hubMiniAdd").hidden=!add; } }
+  /* 18 déc., Angel : plus de barre fixe en haut quand on fait défiler (la mini-barre ne s'affiche plus) */
+  if(false&&ti&&ti.offsetParent&&ti.textContent.trim()&&!document.documentElement.classList.contains("prem-open")){ const r=ti.getBoundingClientRect(); on=r.bottom<4; if(on){ const t=ti.textContent; if($("hubMiniT").textContent!==t) $("hubMiniT").textContent=t; const add=document.querySelector('.view:not([hidden]) .hub-add:not([hidden])'); $("hubMiniAdd").hidden=!add; } }
   if(M.classList.contains("on")!==on){ M.classList.toggle("on",on); M.setAttribute("aria-hidden",String(!on)); M.querySelectorAll("button").forEach(b=>b.tabIndex=on?0:-1); } }
 addEventListener("scroll",()=>{ if(!S._hmRaf) S._hmRaf=requestAnimationFrame(()=>{ S._hmRaf=0; hubMiniUpd(); }); },{passive:true});
 /* « Revenir à aujourd'hui » (à la place de « Semaine N » dès qu'on regarde un autre jour ou un autre mois) */
