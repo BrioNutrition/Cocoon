@@ -5159,7 +5159,7 @@ section[data-view="agenda"] .agz-f::-webkit-scrollbar{display:none}
 .agz-chip{flex:none;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px;border:0;border-radius:99px;background:var(--surface);color:var(--ink);font:600 14.5px/1 var(--f-body);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .agz-chip i{width:8px;height:8px;border-radius:50%}
 .agz-chip[aria-pressed="true"]{background:var(--y);color:#1C1B2E}
-.agz-chip[aria-pressed="true"] i{box-shadow:0 0 0 1.5px #1C1B2E}
+.agz-chip[aria-pressed="true"] i.y{background:color-mix(in oklch,#FFC94A 62%,#000)!important}
 section[data-view="agenda"] .ag-cal{background:none;border:0;border-radius:0;padding:0;display:block}
 .agz-b{background:var(--surface);border-radius:28px;padding:14px 14px 12px;margin:0 0 14px}
 /* (18 déc.) Événement « Anniversaire » : bulles comme les autres pages */
@@ -8170,7 +8170,7 @@ function renderRdv(){
 function renderAgenda(){ const W=$("agWho"), C=$("agCal"); if(!W||!C) return; W.innerHTML=""; C.innerHTML="";
   W.className="agz-f"; W.setAttribute("aria-label","Afficher");
   for(const [k,l] of [[null,"Tout"],["rdv","Rendez-vous"],["loisir","Activités"],["rappel","Rappels"],["anniv","Anniversaires"],["bin","Poubelles"]])
-    W.append(el("button",{type:"button",class:"agz-chip","aria-pressed":String((S.agType||null)===k),onclick:()=>{ haptic(5); S.agType=k; renderAgenda(); renderRdv(); }},k?el("i",{style:"background:"+AGK[k][1]}):null,l));
+    W.append(el("button",{type:"button",class:"agz-chip","aria-pressed":String((S.agType||null)===k),onclick:()=>{ haptic(5); S.agType=k; renderAgenda(); renderRdv(); }},k?el("i",{class:k==="rappel"?"y":null,style:"background:"+AGK[k][1]}):null,l));
   const t=today(), off=S.agM||0, M0=new Date(t.getFullYear(),t.getMonth()+off,1), Y=M0.getFullYear(), Mo=M0.getMonth(), dim=new Date(Y,Mo+1,0).getDate(), td=iso(t);
   const mn=new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric"}).format(M0), sel=S.agDay||td;
   const nav=(lab,fn,d)=>{ const b=el("button",{type:"button",class:"agz-nv","aria-label":lab,onclick:()=>{ haptic(5); fn(); }}); b.innerHTML='<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>'; return b; };
