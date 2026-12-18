@@ -4979,7 +4979,11 @@ html body .cl-lin .cl-hero{display:flex;align-items:center;gap:16px;background:v
 html body .cl-lin .cl-hero .wgd-rg{position:relative;flex:none}
 html body .cl-lin .cl-hero .wgd-ri{position:absolute;inset:0;display:grid;place-items:center}
 html body .cl-lin .cl-hero .wgd-ri b{font-size:24px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
-html body .cl-lin .cl-hero.fin .wgd-ri b{color:#34C759}
+/* (18 déc., Angel) anneau vivant (ringLive) : chiffres superposés pour qu'ils défilent, éclats de fin */
+.wgd-rg.rl{position:relative;flex:none}.wgd-rg.rl svg{display:block;overflow:visible}
+.rl .rl-fd,.rl .rl-ck{transform-box:fill-box;transform-origin:center}
+.wgd-ri.rl-ri{display:grid;place-items:center}.wgd-ri.rl-ri b{grid-area:1/1}
+.rl .rl-sp{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--sc);pointer-events:none;opacity:0}.rl .rl-sp.b{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:var(--sc2)}
 html body .cl-lin .cl-hx{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
 html body .cl-lin .cl-hx>b{font-size:18px;font-weight:700;color:var(--ink)}
 html body .cl-lin .cl-hx>small{font-size:14px;color:var(--muted)}
@@ -8542,6 +8546,66 @@ let WGD_N=0;
 function wgdChk(c){ const x=el("span",{class:c}); x.innerHTML=WGD_CHK; return x; }
 /* (18 déc., Angel) anneau terminé = cercle plein au dégradé de l'anneau, coche blanche dessinée au milieu (plus de « ✓ » en texte vert) */
 function ringFull(size){ const d=el("div",{class:"wgd-rg rg-full",style:"width:"+size+"px;height:"+size+"px"}); d.innerHTML=WGD_CHK; return d; }
+/* (18 déc., Angel) anneau vivant de la liste ouverte : l'arc glisse d'un article à l'autre, le chiffre défile,
+   et quand tout est pris l'anneau se ferme, le dégradé remplit le cercle depuis le centre, la coche se dessine
+   et quelques éclats partent autour. Reprend où en est une animation en cours ; rien si les animations sont réduites. */
+function ringLive(size,sw){ const id="wgg"+(++WGD_N), h=size/2, r=(size-sw)/2, C=2*Math.PI*r, k=size*.5/24, o=size*.25, CK=17;
+  const d=el("div",{class:"wgd-rg rl",style:"width:"+size+"px;height:"+size+"px"});
+  d.innerHTML='<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sc)"/><stop offset="1" style="stop-color:var(--sc2)"/></linearGradient></defs>'
+    +'<circle cx="'+h+'" cy="'+h+'" r="'+r+'" fill="none" style="stroke:var(--tr)" stroke-width="'+sw+'"/>'
+    +'<circle class="rl-pg" cx="'+h+'" cy="'+h+'" r="'+r+'" fill="none" stroke="url(#'+id+')" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="0 '+C.toFixed(2)+'" opacity="0" transform="rotate(-90 '+h+' '+h+')"/>'
+    +'<circle class="rl-fd" cx="'+h+'" cy="'+h+'" r="'+h+'" fill="url(#'+id+')" style="transform:scale(0)"/>'
+    +'<g transform="translate('+o+' '+o+') scale('+k+')"><path class="rl-ck" d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+CK+'" style="stroke-dashoffset:'+CK+'px;opacity:0"/></g></svg>';
+  const ri=el("div",{class:"wgd-ri rl-ri"}); d.append(ri);
+  const pg=d.querySelector(".rl-pg"), fd=d.querySelector(".rl-fd"), ck=d.querySelector(".rl-ck"), st={init:false,v:0,full:false,t:""};
+  const EO="cubic-bezier(.22,1,.36,1)", da=v=>(C*v).toFixed(2)+" "+C.toFixed(2);
+  const num=(t,dir)=>{ const old=ri.querySelector("b:not(.out)"), b=el("b",{text:t}); ri.append(b);
+    if(!old) return; if(!dir){ old.remove(); return; } old.classList.add("out");
+    const y=dir>0?"-70%":"70%";
+    const a=old.animate([{transform:"none",opacity:1,filter:"blur(0)"},{transform:"translateY("+y+") scale(.8)",opacity:0,filter:"blur(3px)"}],{duration:300,easing:"cubic-bezier(.4,0,.6,1)",fill:"forwards"});
+    a.onfinish=()=>old.remove(); a.oncancel=()=>old.remove();
+    b.animate([{transform:"translateY("+(dir>0?"70%":"-70%")+") scale(.8)",opacity:0,filter:"blur(3px)"},{transform:"none",opacity:1,filter:"blur(0)"}],{duration:460,delay:60,easing:fxE().soft,fill:"backwards"}); };
+  const burst=()=>{ const n=10; for(let i=0;i<n;i++){ const a=(i/n)*Math.PI*2-Math.PI/2+(i%2?.18:0), r0=h*.86, r1=h+(i%2?11:16);
+      const p=el("i",{class:"rl-sp"+(i%2?" b":"")}); d.append(p);
+      const an=p.animate([{transform:"translate("+(Math.cos(a)*r0).toFixed(1)+"px,"+(Math.sin(a)*r0).toFixed(1)+"px) scale(1)",opacity:0},{opacity:1,offset:.15},{transform:"translate("+(Math.cos(a)*r1).toFixed(1)+"px,"+(Math.sin(a)*r1).toFixed(1)+"px) scale(.2)",opacity:0}],{duration:620+(i%3)*60,easing:"cubic-bezier(.2,.8,.3,1)",fill:"forwards"});
+      an.onfinish=()=>p.remove(); an.oncancel=()=>p.remove(); } };
+  d._set=(p,full,t,mode)=>{ const v=full?1:Math.max(0,Math.min(1,p||0));
+    if(st.init&&st.v===v&&st.full===full&&st.t===t) return;
+    const intro=mode==="intro"||!st.init, run=!!(mode&&d.animate&&(intro||d.isConnected)&&!FX_RM());
+    /* valeurs affichées à cet instant (au milieu d'une animation : là où elle en est) */
+    let cDa=null,cOp=0,cSc=0,cCk=CK,cRi=1;
+    if(run&&!intro){ try{ const g=getComputedStyle(pg); cDa=g.strokeDasharray; cOp=+g.opacity; const m=/matrix\(([^,]+)/.exec(getComputedStyle(fd).transform); cSc=m?+m[1]:0; cCk=parseFloat(getComputedStyle(ck).strokeDashoffset); if(!(cCk>=0)) cCk=CK; cRi=+getComputedStyle(ri).opacity; }catch(_){ cDa=null; } }
+    if(run&&!intro) try{ (d.getAnimations?d.getAnimations({subtree:true}):[]).forEach(a=>{ if(!(a.effect&&a.effect.target&&a.effect.target.classList&&(a.effect.target.classList.contains("rl-sp")||a.effect.target.classList.contains("out")))) a.cancel(); }); }catch(_){}
+    /* état final posé tout de suite : les animations partent de l'état d'avant */
+    pg.setAttribute("stroke-dasharray",da(v)); pg.setAttribute("opacity",v>0?"1":"0");
+    fd.style.transform=full?"scale(1)":"scale(0)"; ck.style.strokeDashoffset=(full?0:CK)+"px"; ck.style.opacity=full?"1":"0"; ri.style.opacity=full?"0":"1";
+    const was=st.full, tOld=st.t; st.init=true; st.v=v; st.full=full; st.t=t;
+    if(!run||intro){ num(t,0);
+      if(run&&v>0&&!full) pg.animate([{strokeDasharray:da(0),opacity:0},{opacity:1,offset:.08},{strokeDasharray:da(v),opacity:1}],{duration:780,delay:200,easing:EO,fill:"backwards"});
+      return; }
+    if(cDa==null){ num(t,0); return; }
+    if(full&&!was){
+      /* tout est pris : l'anneau se ferme, le chiffre s'efface, le dégradé monte du centre, petit battement, la coche se trace */
+      pg.animate([{strokeDasharray:cDa,opacity:cOp||1},{strokeDasharray:da(1),opacity:1}],{duration:520,easing:EO,fill:"backwards"});
+      ri.animate([{opacity:cRi,transform:"none",filter:"blur(0)"},{opacity:0,transform:"scale(.55)",filter:"blur(4px)"}],{duration:260,delay:240,easing:"cubic-bezier(.4,0,.8,.4)",fill:"backwards"});
+      fd.animate([{transform:"scale("+cSc+")"},{transform:"scale(1)"}],{duration:600,delay:380,easing:"cubic-bezier(.2,.75,.15,1)",fill:"backwards"});
+      d.animate([{transform:"scale(1)"},{transform:"scale(.93)",offset:.28},{transform:"scale(1.06)",offset:.62},{transform:"scale(1)"}],{duration:640,delay:640,easing:"cubic-bezier(.3,0,.3,1)"});
+      ck.animate([{strokeDashoffset:cCk+"px",opacity:0},{opacity:1,offset:.12},{strokeDashoffset:"0px",opacity:1}],{duration:420,delay:780,easing:"cubic-bezier(.65,0,.35,1)",fill:"backwards"});
+      ck.animate([{transform:"scale(.6)"},{transform:"scale(1)"}],{duration:620,delay:760,easing:fxE().pop,fill:"backwards"});
+      setTimeout(()=>{ if(d.isConnected&&st.full){ burst(); haptic(18); } },820);
+      return; }
+    if(was&&!full){
+      /* une case décochée : la coche s'efface, le cercle se vide vers le centre, l'arc revient à sa place */
+      ck.animate([{strokeDashoffset:cCk+"px",opacity:1},{opacity:1,offset:.8},{strokeDashoffset:CK+"px",opacity:0}],{duration:200,easing:"cubic-bezier(.4,0,1,1)",fill:"backwards"});
+      fd.animate([{transform:"scale("+cSc+")"},{transform:"scale(0)"}],{duration:380,delay:80,easing:"cubic-bezier(.5,0,.75,0)",fill:"backwards"});
+      pg.animate([{strokeDasharray:cDa,opacity:cOp||1},{strokeDasharray:da(v),opacity:v>0?1:0}],{duration:620,delay:260,easing:EO,fill:"backwards"});
+      num(t,0); ri.animate([{opacity:cRi,transform:"scale(.6)",filter:"blur(4px)"},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:520,delay:420,easing:fxE().pop,fill:"backwards"});
+      return; }
+    /* l'arc glisse vers la nouvelle valeur, le chiffre défile (vers le haut quand il descend) */
+    pg.animate([{strokeDasharray:cDa,opacity:cOp},{opacity:v>0?1:cOp,offset:.1},{strokeDasharray:da(v),opacity:v>0?1:0}],{duration:640,easing:EO,fill:"backwards"});
+    if(cRi<1) ri.animate([{opacity:cRi},{opacity:1}],{duration:240,fill:"backwards"});
+    num(t,t===tOld?0:(+t<+tOld?1:-1)); };
+  return d; }
 /* (15 déc., Angel) icônes pleines façon iPhone pour les catégories de tâches (.d = détail creusé à la couleur du fond) */
 const TK_SF={
  factures:'<circle cx="12" cy="12" r="9.5"/><path class="d" d="M15 8.4a4.2 4.2 0 1 0 0 7.2M7.2 10.8h5.6M7.2 13.2h5.6"/>',
@@ -13559,14 +13623,18 @@ function clLSync(){ const U=S.clLU; if(!U||U._gone) return; const l=clGet(S.clOp
   requestAnimationFrame(()=>{ const t=H.hd.querySelector(".ap-ttl"); if(!t) return; let fs=17; t.style.fontSize=""; while(t.scrollWidth>t.clientWidth+1&&fs>13){ fs--; t.style.fontSize=fs+"px"; } });
   U.hdW.append(H.hd);
   /* (15 déc., choix A d'Angel) bulle du haut : anneau de ce qui reste à prendre, magasin, date, qui y va en pastilles */
-  { const me=meId(), todo=n-ok, c=clCol(l), who=l.qui&&membre(l.qui)&&membre(l.qui).id?l.qui:null;
-    const rg=n&&!todo?ringFull(84):wgdRing(n?ok/n:0,84,9,[el("b",{text:!n?"0":String(todo)})]); rg.style.setProperty("--sc",c); rg.style.setProperty("--sc2",ringG2(c));
+  { const me=meId(), todo=n-ok, c=clCol(l), who=l.qui&&membre(l.qui)&&membre(l.qui).id?l.qui:null, fin=!!(n&&!todo);
     const chips=[l.lieu?"📍 "+l.lieu:"",l.date?clWhen(l.date):"",who?(who===me?"Tu y vas":(membre(who).nom||"Quelqu'un")+" y va"):"",l.prive?"🔒 Moi seul":"",l.recur?"🔁 Chaque semaine":""].filter(Boolean);
-    const hero=el("div",{class:"cl-hero"+(n&&!todo?" fin":""),style:"--c:"+c},rg,el("div",{class:"cl-hx"},
-      el("b",{text:!n?"Liste vide":!todo?"Tout est dans le caddie 🎉":todo+" à prendre"}),
-      el("small",{text:!n?"Ajoute un premier article en bas.":ok+" sur "+n+" au caddie"}),
-      chips.length?el("div",{class:"cl-hch"},...chips.map(t=>el("span",{text:t}))):null));
-    if(U.hero&&U.hero.parentNode) U.hero.replaceWith(hero); else U.bodyW.prepend(hero); U.hero=hero; }
+    /* (18 déc., Angel) la bulle reste en place d'un rendu à l'autre pour que l'anneau s'anime (ringLive) */
+    let hero=U.hero; const fresh=!(hero&&hero.isConnected&&hero._lid===l.id);
+    if(fresh){ const rg=ringLive(84,9); hero=el("div",{class:"cl-hero"},rg,el("div",{class:"cl-hx"},el("b"),el("small"),el("div",{class:"cl-hch"})));
+      hero._lid=l.id; hero._rg=rg; if(U.hero&&U.hero.parentNode) U.hero.replaceWith(hero); else U.bodyW.prepend(hero); U.hero=hero; }
+    const rg=hero._rg, wasFin=hero.classList.contains("fin"); rg.style.setProperty("--sc",c); rg.style.setProperty("--sc2",ringG2(c)); hero.style.setProperty("--c",c); hero.classList.toggle("fin",fin);
+    rg._set(n?ok/n:0,fin,!n?"0":String(todo),fresh?"intro":true);
+    const [hb,hs,hc]=hero.querySelector(".cl-hx").children, bt=!n?"Liste vide":fin?"Tout est dans le caddie 🎉":todo+" à prendre";
+    if(hb.textContent!==bt){ hb.textContent=bt; if(!fresh&&fin!==wasFin&&!FX_RM()) for(const [x,dl] of [[hb,fin?0:160],[hs,fin?70:220]]) fxA(x,[{opacity:0,transform:"translateY(7px)",filter:"blur(3px)"},{opacity:1,transform:"none",filter:"blur(0)"}],{duration:460,delay:dl,easing:"cubic-bezier(.22,1,.36,1)"}); }
+    hs.textContent=!n?"Ajoute un premier article en bas.":ok+" sur "+n+" au caddie";
+    hc.replaceChildren(...chips.map(t=>el("span",{text:t}))); hc.style.display=chips.length?"":"none"; }
   const [cForm,cRepas,cHab,cPour,cLists]=CL_NODES;
   for(const x of [cRepas,cHab,cPour,cLists]) if(x&&x.parentNode!==U.bodyW) U.bodyW.append(x);
   if(cForm&&cForm.parentNode!==U.foot) U.foot.append(cForm); }
