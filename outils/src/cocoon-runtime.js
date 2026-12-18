@@ -727,7 +727,7 @@
   window.addEventListener("offline", function () { netDown = true; hadOffline = true; offUI(); });
 
   /* Petit bandeau « Hors connexion » */
-  var offEl = null, offTT = 0;
+  var offEl = null, offTT = 0, offSeen = false;
   function offBox() {
     if (offEl || !document.body) return offEl;
     var st = document.createElement("style");
@@ -740,11 +740,15 @@
     var b = offBox(); if (!b) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", offUI, { once: true }); return; }
     var off = netDown || !navigator.onLine;
     if (off) {
-      clearTimeout(offTT); b.classList.remove("ok");
+      /* 18 déc. : le bandeau ne reste plus collé en haut (il cachait la barre du haut) : il s'affiche 3,5 s
+         au début de la coupure, puis s'en va ; les modifications attendent quand même le retour du réseau */
+      if (offSeen && !b.classList.contains("on")) return;
+      if (!offSeen) clearTimeout(offTT); b.classList.remove("ok");
       b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 3.4-2M13.6 10.2A10 10 0 0 1 19 12.5M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/><path d="M3 3l18 18"/></svg>';
       b.append("Hors connexion" + (OUT.length ? " · " + OUT.length + " en attente" : " · tu peux continuer"));
       b.classList.add("on");
-    } else if (!b.classList.contains("ok")) b.classList.remove("on");
+      if (!offSeen) { offSeen = true; offTT = setTimeout(function () { b.classList.remove("on"); }, 3500); }
+    } else { offSeen = false; if (!b.classList.contains("ok")) b.classList.remove("on"); }
   }
   function offToast(t) {
     var b = offBox(); if (!b) return; clearTimeout(offTT);

@@ -191,20 +191,24 @@ ACCOUNT_JS = r"""
   cocoonHost.ready.then(function(){
     var box=document.getElementById("cxAccount"); if(!box) return; box.hidden=false;
     function draw(){
-      box.innerHTML='<h3>Mon compte</h3><div class="cx-acc"><div class="cx-row"><span class="cx-k">Connecté avec</span><b class="cx-v"></b></div>'+
-        '<div class="cx-row cx-inv"><span class="cx-k">Lien d\'invitation du foyer</span><div class="cx-btns"><button type="button" class="btn" data-a="copy">Copier le lien</button>'+
-        (navigator.share?'<button type="button" class="btn ghost" data-a="share">Partager</button>':'')+
-        (cocoonHost.isAdmin()?'<button type="button" class="btn ghost" data-a="reset">Nouveau lien</button>':'')+'</div></div>'+
-        '<button type="button" class="btn ghost cx-out" data-a="out">Se déconnecter</button><span class="cx-ver">Version '+(window.COCOON_BUILD||"")+'</span></div>';
+      /* 18 déc. : mêmes lignes que les Réglages (carrés de couleur, filets), plus de carte à contour */
+      var SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+      function li(a,c,ic,t){ return '<button type="button" class="set-row" data-a="'+a+'"><span class="b-ico" style="--stripe:'+c+'">'+SV+ic+'</svg></span><span class="t"><b>'+t+'</b></span></button>'; }
+      box.innerHTML='<h3>Mon compte</h3><div class="settings cx-acc2"><div class="set-row cx-nc"><span class="b-ico" style="--stripe:#8FB8FF">'+SV+'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span class="t"><b>Connecté avec</b></span><span class="set-v cx-v"></span></div></div>'+
+        '<div class="ms-gl">Lien d\'invitation du foyer</div><div class="settings cx-acc2">'+
+        li("copy","#5B9BFF",'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',"Copier le lien")+
+        (navigator.share?li("share","#34C759",'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',"Partager"):'')+
+        (cocoonHost.isAdmin()?li("reset","#FF9F0A",'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',"Nouveau lien"):'')+'</div>'+
+        '<div class="settings rg-out-box"><button type="button" class="set-row rg-out" data-a="out">Se déconnecter</button></div><p class="cx-ver">Version '+(window.COCOON_BUILD||"")+'</p>';
       box.querySelector(".cx-v").textContent=cocoonHost.email()||"";
     }
     function say(t){ var x=document.querySelector(".toast"); if(window.__cxToast) window.__cxToast(t); else alert(t); }
     draw();
     box.addEventListener("click",async function(e){
       var b=e.target.closest("[data-a]"); if(!b) return; var a=b.getAttribute("data-a");
-      if(a==="copy"){ try{ await navigator.clipboard.writeText(cocoonHost.inviteUrl()); b.textContent="Lien copié ✓"; setTimeout(draw,1800); }catch(_){ prompt("Copie ce lien :",cocoonHost.inviteUrl()); } }
+      if(a==="copy"){ try{ await navigator.clipboard.writeText(cocoonHost.inviteUrl()); (b.querySelector("b")||b).textContent="Lien copié ✓"; setTimeout(draw,1800); }catch(_){ prompt("Copie ce lien :",cocoonHost.inviteUrl()); } }
       if(a==="share"){ try{ await navigator.share({title:"Cocoon",text:"Rejoins notre foyer sur Cocoon",url:cocoonHost.inviteUrl()}); }catch(_){} }
-      if(a==="reset"){ if(!confirm("Créer un nouveau lien ? L'ancien ne marchera plus.")) return; try{ await cocoonHost.newCode(); b.textContent="Nouveau lien prêt ✓"; setTimeout(draw,1800); }catch(err){ alert(err.message); } }
+      if(a==="reset"){ if(!confirm("Créer un nouveau lien ? L'ancien ne marchera plus.")) return; try{ await cocoonHost.newCode(); (b.querySelector("b")||b).textContent="Nouveau lien prêt ✓"; setTimeout(draw,1800); }catch(err){ alert(err.message); } }
       if(a==="out"){ if(confirm("Se déconnecter de Cocoon sur cet appareil ?")) cocoonHost.logout(); }
     });
   });
@@ -242,7 +246,11 @@ html[data-theme="light"] #cxIntro{background:#F6F5FB!important}@media (prefers-c
 INTRO_HTML = """<div id="cxIntro" aria-hidden="true"><div class="cxi-c"><div class="cxi-w"><i></i><i></i><img class="cxi-logo" src="icon-192.png" alt=""></div><div class="cxi-name"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">c</span><span style="--i:3">o</span><span style="--i:4">o</span><span style="--i:5">n</span></div></div></div>
 <script>(function(){try{var la=localStorage.getItem("cocoon.auth")||sessionStorage.getItem("cocoon.auth");if(la&&!/[?&#](join|invite|code)=/.test(location.href)){var ce=document.getElementById("cxIntro");if(ce)ce.remove();}}catch(_){}var T=performance.now(),done=false;window.cxIntroOut=function(fast){if(done)return;done=true;var el=document.getElementById("cxIntro");if(!el)return;if(fast){try{el.animate([{opacity:1},{opacity:0}],{duration:280,easing:"ease-out",fill:"forwards"}).onfinish=function(){el.remove();};}catch(_){el.remove();}return;}var wait=Math.max(0,1250-(performance.now()-T));setTimeout(function(){var c=el.querySelector(".cxi-c");try{c.animate([{opacity:1,transform:"none"},{opacity:0,transform:"translateY(-26px) scale(.94)"}],{duration:420,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"});el.animate([{opacity:1},{opacity:0}],{duration:460,delay:120,easing:"ease-out",fill:"forwards"}).onfinish=function(){el.remove();};}catch(_){el.remove();}},wait);};setTimeout(function(){window.cxIntroOut();},9000);})();</script>"""
 ACCOUNT_CSS = """<style>
-.cx-acc{display:grid;gap:12px;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:14px}
+.cx-acc{display:grid;gap:12px;background:var(--sunk);border:0;border-radius:20px;padding:14px 16px}
+.cx-acc>.cx-sw+.cx-sw,.cx-acc>.cx-row2+.cx-sw,.cx-acc>.cx-sw+.cx-row2{border-top:1px solid var(--line);padding-top:12px}
+.view[data-view="moi"] .set-row.cx-nc{cursor:default}.view[data-view="moi"] .set-row.cx-nc::after{display:none}
+.view[data-view="moi"] .set-row.cx-nc .t{flex:none}.cx-acc2 .cx-v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+p.cx-ver{text-align:center;margin:14px 0 0}
 .cx-row{display:grid;gap:4px}.cx-k{font-size:13px;color:var(--muted);font-weight:600}.cx-v{font-size:15.5px;word-break:break-all}
 .cx-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.cx-out{justify-self:start}.cx-ver{font-size:12px;color:var(--muted)}
 .cx-p{margin:0;font-size:14.5px;line-height:1.45;color:var(--muted)}.cx-p b{color:var(--ink)}.cx-warn{color:#B5482F}.cx-msg2{color:var(--ink);font-weight:600}
@@ -252,7 +260,7 @@ ACCOUNT_CSS = """<style>
 .cx-sw input{position:absolute;opacity:0;width:1px;height:1px}
 .cx-sw i{flex:none;width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
 .cx-sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s cubic-bezier(.3,.8,.4,1)}
-.cx-sw input:checked+i{background:#2F9E5B}.cx-sw input:checked+i::after{transform:translateX(18px)}
+.cx-sw input:checked+i{background:#34C759}.cx-sw input:checked+i::after{transform:translateX(18px)}
 .cx-sw input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
 .cx-row2{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14.5px;font-weight:600;padding-left:2px}
 .cx-ask-bg{position:fixed;inset:0;z-index:2147483000;background:rgba(28,27,46,.38);opacity:0;transition:opacity .35s ease}
@@ -270,7 +278,7 @@ ACCOUNT_CSS = """<style>
 .cx-ask .cx-ask-ok{width:100%;padding:14px;font-size:16px}
 .cx-ask-no{border:0;background:none;font:inherit;font-weight:600;font-size:14.5px;color:var(--muted);padding:10px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.cx-ask,.cx-ask-bg{transition:none}}
-.cx-row2 select{font:inherit;font-size:15px;padding:7px 10px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.cx-row2 select{font:inherit;font-size:15px;padding:7px 10px;border-radius:12px;border:0;background:var(--surface);color:var(--ink)}
 </style>"""
 
 INTRO = 1
