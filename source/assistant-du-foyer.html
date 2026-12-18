@@ -7105,7 +7105,7 @@ function renderToday(){ const w=$("todayCard"), C=$("dayCard"), H=$("dayHead"); 
     if(c) bits.push(c==="toi"?"tu cuisines":c+" cuisine"); if(v) bits.push(v==="toi"?"tu fais la vaisselle":v+" fait la vaisselle");
     const mn=Math.round(hNum(repasH(sl,m))*60); ev.push({k:MS[sl][1].toLowerCase(),m:mn,h:hl(mn),t:m.plat,s:MS[sl][1]+(bits.length?" · "+bits.join(" · "):""),c:MS[sl][2],end:mn+60,fn:go("repas")}); }
   for(const b of (S.bins||[])){ const nx=binNext(b,parse(t0)); if(!nx||iso(nx.sortie)!==t0) continue; const wh=binWho(b), m=b.veille?19*60+30:7*60+30;
-    ev.push({k:"bac",m,h:hl(m),t:"Sortir "+b.nom.toLowerCase().replace(/^ordures ménagères$/,"les ordures ménagères"),s:wh.label,c:"#7FD39A",end:m+90,fn:()=>{ S.mSec="bins"; go("maison")(); }}); }
+    ev.push({k:"bac",m,h:hl(m),t:binTitle(b),s:wh.label,c:"#7FD39A",end:m+90,fn:()=>{ S.mSec="bins"; go("maison")(); }}); }
   for(const e of evAll()) if(e.debut<=t0&&evEnd(e)>=t0){ const T=evT(e), P=evProg(e), n=daysTo(e.debut);
     ev.push({allDay:true,m:-1,end:24*60,h:"",k:"événement",t:T.e+" "+(e.titre||T.n),s:(e.debut===t0&&evEnd(e)===t0?"Événement spécial":e.debut===t0?"Commence aujourd'hui":evEnd(e)===t0?"Dernier jour":"En cours")+(P.tot?" · "+P.p+" % prêt":""),c:T.c,fn:()=>openEvent(e.id)}); }
   for(const a of annivOn(t0)) ev.push({allDay:true,m:-1,end:24*60,h:"",k:"anniversaire",t:a.titre,s:"Toute la journée",c:"#F28DB8",fn:()=>openMemberSheet(a.m.id)});
@@ -8075,8 +8075,17 @@ function rdvTimer(){ clearTimeout(S.rdvT); try{ rappelTick(); }catch(_){} const 
   if(nx<Infinity) S.rdvT=setTimeout(()=>{ renderRdv(); },Math.min(nx-now+500,6*36e5)); }
 /* Calendrier façon Calendrier d'Apple (15 déc., choix 2 d'Angel) : filtres par type en pastilles, mois avec un petit trait de couleur
    par type sous chaque jour, liste du jour touché dans une bulle, puis « Ensuite ». Rappel = un événement du calendrier avec juste une heure (rdv.rappel). */
-const AGK={rdv:["Rendez-vous","#5B9BFF"],loisir:["Activités","#8B7CFF"],rappel:["Rappels","#FFC94A"],anniv:["Anniversaires","#FF6FA8"],ev:["Spéciaux","#34C759"]};
-const AGK_ORD=["rdv","loisir","rappel","anniv","ev"];
+const AGK={rdv:["Rendez-vous","#5B9BFF"],loisir:["Activités","#8B7CFF"],rappel:["Rappels","#FFC94A"],anniv:["Anniversaires","#FF6FA8"],ev:["Spéciaux","#34C759"],bin:["Poubelles","#3CC7C0"]};
+const AGK_ORD=["rdv","loisir","rappel","anniv","ev","bin"];
+/* (18 déc., Angel) les sorties de poubelles dans le Calendrier : jour de sortie (la veille au soir si « la veille »), calculé, rien d'enregistré */
+function binOnDay(b,k){ const s=parse(k), c=b.veille?new Date(s.getFullYear(),s.getMonth(),s.getDate()+1):s; if(!(b.jours||[]).includes(c.getDay())) return false;
+  const fq=b.freq||1; if(fq>1){ const ref=b.ref?parse(b.ref):today(), w=Math.round((weekStartOf(c)-weekStartOf(ref))/(7*864e5)); if(((w%fq)+fq)%fq!==0) return false; }
+  try{ if(enVac(k)) return false; }catch(_){} return true; }
+const binTitle=b=>{ const n=(b.nom||"").trim(), l=n.toLowerCase(); if(!n) return "Sortir la poubelle";
+  if(/^(le|la|les|l')\b/.test(l)) return "Sortir "+l;
+  if(/s$|x$|&/.test(l.split(" ")[0])||/^ordures/.test(l)) return "Sortir les "+l;
+  if(/^poubelle\b/.test(l)) return "Sortir la "+l;
+  if(/^[aeiouyhéè]/.test(l)) return "Sortir l'"+l; return "Sortir le "+l; };
 const RDV_KW=[[/m[ée]decin|docteur|g[ée]n[ée]raliste|p[ée]diatre|kin[ée]|ost[ée]o|ophtal|dermato|gyn[ée]co|h[ôo]pital|analyse|prise de sang|vaccin/i,"🩺"],[/dentiste|orthodont/i,"🦷"],[/v[ée]t[ée]?(rinaire)?\b|v[ée]to/i,"🐾"],[/garage|voiture|pneu|vidange|contr[ôo]le technique/i,"🚗"],[/[ée]cole|ma[îi]tresse|r[ée]union de parents|coll[èe]ge|lyc[ée]e|cr[èe]che/i,"🏫"],[/coiff|barbier/i,"✂️"],[/travail|r[ée]union|boulot|entretien/i,"💼"],[/sport|foot|match|gym|piscine|tennis|yoga/i,"⚽"],[/cin[ée]|concert|th[ée][âa]tre|spectacle|mus[ée]e|expo|sortie/i,"🎟️"],[/f[êe]te|soir[ée]e|anniv|ap[ée]ro|d[îi]ner chez|mariage/i,"🥳"],[/banque|notaire|imp[ôo]t|mairie|pr[ée]fecture/i,"🏛️"],[/train|avion|vol |a[ée]roport|gare/i,"✈️"]];
 function rdvEmo(t){ t=t||""; for(const [re,e] of RDV_KW) if(re.test(t)) return e; const T=RDV_TYPES.find(z=>z[0]!=="Autre"&&t.toLowerCase().includes(z[0].toLowerCase())); return T?T[1]:"📅"; }
 const agStrip=t=>(t||"").replace(/^\p{Extended_Pictographic}️?\s*/u,"");
@@ -8086,6 +8095,7 @@ function agItems(k){ const out=[];
   for(const a of annivOn(k)) out.push(Object.assign({},a,{titre:agStrip(a.titre),emo:"🎂"}));
   for(const o of loOn(k)) out.push(Object.assign({},o,{titre:agStrip(o.titre),emo:loT(o.x)[1]}));
   for(const ev of evAll()) if(ev.debut<=k&&evEnd(ev)>=k) out.push({kind:"ev",ev,date:k,heure:"",titre:ev.titre||evT(ev).n,pour:[],emo:ev.emoji||evT(ev).e});
+  for(const b of (S.bins||[])) if(binOnDay(b,k)) out.push({kind:"bin",b,date:k,heure:b.veille?"19:30":"07:30",titre:binTitle(b),pour:[],fait:!!(b.derniere&&k<=b.derniere)||k<iso(today()),emo:"🗑️"});
   const f=S.agType; return out.filter(x=>!f||x.kind===f).sort((a,b)=>(a.heure||"")<(b.heure||"")?-1:(a.heure||"")>(b.heure||"")?1:0); }
 function agIcon(d){ const i=el("i",{class:"agz-ic","aria-hidden":"true"}); i.innerHTML='<svg viewBox="0 0 24 24">'+d+'</svg>'; return i; }
 function agRow(x,withDate){ const me=meId(), K=AGK[x.kind], can=!S.readOnly&&!!me;
@@ -8095,6 +8105,7 @@ function agRow(x,withDate){ const me=meId(), K=AGK[x.kind], can=!S.readOnly&&!!m
   if(x.kind==="loisir"){ if(names.length) sub.push("Pour "+names.join(", ")); if(x.lieu) sub.push(x.lieu); }
   else if(x.kind==="anniv"){ if(!withDate) sub.push("Toute la journée"); }
   else if(x.kind==="ev"){ const P=evProg(x.ev); sub.push(P.tot?P.done+" étapes sur "+P.tot:evDates(x.ev)); }
+  else if(x.kind==="bin"){ const w=binWho(x.b); sub.push(x.b.veille?"Collecte demain matin":"Collecte ce jour-là"); if(w.label&&w.label!=="Tout le foyer") sub.push(w.label.replace(/^toi$/,"Toi")); }
   else if(x.kind==="rappel"){ sub.push("Rappel"+(names.length?" · "+names.join(", "):"")); }
   else { if(x.lieu) sub.push(x.lieu); if(names.length) sub.push(names.join(", ")); if(x.t) sub.push("Tâche"); }
   const st=x.r&&!x.r.rappel?rdvState(x.r):"";
@@ -8109,7 +8120,7 @@ function agRow(x,withDate){ const me=meId(), K=AGK[x.kind], can=!S.readOnly&&!!m
     el("span",{class:"agz-tm",text:tm}));
   if(x.r) row.dataset.rid=x.r.id;
   const open=()=>{ if(x.r){ if(can&&(isAdmin()||x.r.par===me||(x.r.pour||[]).includes(me))){ S.rdvForm=Object.assign({},x.r); renderRdv(); } }
-    else if(x.kind==="loisir") hubGo("activites"); else if(x.kind==="ev") openEvent(x.ev.id); else if(x.kind==="anniv") openProfile(x.m.id); else if(x.t&&can) openTaskEdit(x.t); };
+    else if(x.kind==="loisir") hubGo("activites"); else if(x.kind==="ev") openEvent(x.ev.id); else if(x.kind==="anniv") openProfile(x.m.id); else if(x.kind==="bin"){ hubGo("maison"); mOpen("bins"); } else if(x.t&&can) openTaskEdit(x.t); };
   row.addEventListener("click",open); row.addEventListener("keydown",e=>{ if(e.key==="Enter") open(); });
   return row; }
 function renderRdv(){
@@ -8119,17 +8130,17 @@ function renderRdv(){
   const B=el("div",{class:"agz-b agz-day"});
   B.append(el("div",{class:"agz-h"},agIcon('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),el("b",{class:"agz-ti",text:dl.charAt(0).toUpperCase()+dl.slice(1)}),list.length?el("span",{class:"agz-n",text:String(list.length)}):null));
   if(list.length) B.append(el("div",{class:"agz-rows rdv-list"},...list.map(x=>agRow(x))));
-  else B.append(el("p",{class:"agz-empty",text:S.agType?"Aucun "+(S.agType==="rappel"?"rappel":S.agType==="anniv"?"anniversaire":S.agType==="loisir"?"activité":"rendez-vous")+" ce jour-là.":day===td?"Rien de prévu aujourd'hui.":"Rien de prévu ce jour-là."}));
+  else B.append(el("p",{class:"agz-empty",text:S.agType==="bin"?"Pas de poubelle à sortir ce jour-là.":S.agType?"Aucun "+(S.agType==="rappel"?"rappel":S.agType==="anniv"?"anniversaire":S.agType==="loisir"?"activité":"rendez-vous")+" ce jour-là.":day===td?"Rien de prévu aujourd'hui.":"Rien de prévu ce jour-là."}));
   w.append(B);
   /* ensuite : les 14 jours qui suivent le jour affiché */
-  const nx=[]; for(let i=1;i<=21&&nx.length<6;i++){ const k=evAdd(day,i); for(const x of agItems(k)){ if(x.kind==="ev"&&x.ev.debut!==k) continue; if(x.fait) continue; nx.push(x); } }
+  const nx=[], bSeen=new Set(); for(let i=1;i<=21&&nx.length<6;i++){ const k=evAdd(day,i); for(const x of agItems(k)){ if(x.kind==="ev"&&x.ev.debut!==k) continue; if(x.fait) continue; if(x.kind==="bin"&&S.agType!=="bin"){ if(bSeen.has(x.b.id)) continue; bSeen.add(x.b.id); } nx.push(x); } }
   if(!S.agType&&!nx.some(x=>x.kind==="ev")){ const E=evAll().find(e=>e.debut>day); if(E) nx.splice(5,0,{kind:"ev",ev:E,date:E.debut,heure:"",titre:E.titre||evT(E).n,pour:[],emo:E.emoji||evT(E).e}); }
   if(nx.length) w.append(el("div",{class:"agz-b agz-next"},el("div",{class:"agz-h"},agIcon('<path d="M5 12h12M13 7l5 5-5 5"/>'),el("b",{class:"agz-ti",text:"Ensuite"})),el("div",{class:"agz-rows"},...nx.slice(0,6).map(x=>agRow(x,true)))));
   rdvTimer(); try{ renderRdvAlert(); }catch(_){}
 }
 function renderAgenda(){ const W=$("agWho"), C=$("agCal"); if(!W||!C) return; W.innerHTML=""; C.innerHTML="";
   W.className="agz-f"; W.setAttribute("aria-label","Afficher");
-  for(const [k,l] of [[null,"Tout"],["rdv","Rendez-vous"],["loisir","Activités"],["rappel","Rappels"],["anniv","Anniversaires"]])
+  for(const [k,l] of [[null,"Tout"],["rdv","Rendez-vous"],["loisir","Activités"],["rappel","Rappels"],["anniv","Anniversaires"],["bin","Poubelles"]])
     W.append(el("button",{type:"button",class:"agz-chip","aria-pressed":String((S.agType||null)===k),onclick:()=>{ haptic(5); S.agType=k; renderAgenda(); renderRdv(); }},k?el("i",{style:"background:"+AGK[k][1]}):null,l));
   const t=today(), off=S.agM||0, M0=new Date(t.getFullYear(),t.getMonth()+off,1), Y=M0.getFullYear(), Mo=M0.getMonth(), dim=new Date(Y,Mo+1,0).getDate(), td=iso(t);
   const mn=new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric"}).format(M0), sel=S.agDay||td;
