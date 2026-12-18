@@ -4661,8 +4661,6 @@ html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-ri{position:absolu
 html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-ri .wgd-gr{font-size:26px}
 html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-ri small{font-size:11px;margin-top:2px}
 html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-emo{font-size:30px;line-height:1}
-html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-ok{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--sc),var(--sc2));display:grid;place-items:center;color:#fff}
-html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-ok svg{width:62%;height:62%}
 html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-one{display:flex;align-items:baseline;gap:4px;margin-top:auto;padding-top:6px;min-width:0}
 html[data-theme]:root body .wrap.on-home #accBudget .wg.wgd.wgd-anniv:not(.wide) .wgd-one,html[data-theme]:root body .wrap.on-home #accBudget .wg.wgd.wgd-evenement:not(.wide) .wgd-one{justify-content:center}
 html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-row{display:flex;align-items:center;gap:16px;margin-top:10px;flex:1;min-width:0}
@@ -5234,7 +5232,7 @@ html[data-theme="light"] .pz-b{--tr:#E6E5EA;--tl:#F3F2EF}
 .pz-r+.pz-r:before{content:"";position:absolute;left:56px;right:0;top:0;height:1px;background:var(--line);opacity:.6}
 .pz-b .wgd-rg{position:relative;flex:none}.pz-b .wgd-rg svg{display:block}.pz-b .wgd-ri{position:absolute;inset:0;display:grid;place-items:center}
 .pz-re{font-size:18px;line-height:1}
-.rg-ok{display:grid;place-items:center;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--sc),var(--sc2));color:#fff}.rg-ok svg{width:62%;height:62%;display:block}
+html .wgd-rg.rg-full{display:grid;place-items:center;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--sc),var(--sc2));color:#fff}html .wgd-rg.rg-full svg{width:50%;height:50%;display:block}
 .pz-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .pz-tx b{font:600 16px/1.25 var(--f-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pz-tx small{font-size:13.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -8542,8 +8540,8 @@ function wgdSemaine(wide,D){ const t0=iso(today()), ws=new Date(weekStart()), F=
 /* (14 déc., choix A d'Angel « Jauges ») un dessin par raccourci, un seul chiffre : anneaux, demi-jauge, assiettes */
 let WGD_N=0;
 function wgdChk(c){ const x=el("span",{class:c}); x.innerHTML=WGD_CHK; return x; }
-/* (18 déc., Angel) anneau terminé : pastille pleine au dégradé de l'anneau + coche blanche dessinée (plus de « ✓ » en texte vert) */
-function ringOk(px){ const x=wgdChk("rg-ok"); x.style.width=x.style.height=px+"px"; return x; }
+/* (18 déc., Angel) anneau terminé = cercle plein au dégradé de l'anneau, coche blanche dessinée au milieu (plus de « ✓ » en texte vert) */
+function ringFull(size){ const d=el("div",{class:"wgd-rg rg-full",style:"width:"+size+"px;height:"+size+"px"}); d.innerHTML=WGD_CHK; return d; }
 /* (15 déc., Angel) icônes pleines façon iPhone pour les catégories de tâches (.d = détail creusé à la couleur du fond) */
 const TK_SF={
  factures:'<circle cx="12" cy="12" r="9.5"/><path class="d" d="M15 8.4a4.2 4.2 0 1 0 0 7.2M7.2 10.8h5.6M7.2 13.2h5.6"/>',
@@ -8633,7 +8631,7 @@ function wgTile(k,w,D,wide){ const hk=WGX_HK[k]||"foyer", G=WGD_G[k==="anniv"?"a
     if(wide){ const L=el("div",{class:"wgd-side"}); if(n) it.slice(0,4).forEach(i=>L.append(el("span",{class:"wgd-it"},el("i"),el("b",{text:i.nom})))); else L.append(el("span",{class:"wgd-m",text:"Rien à acheter"})); b.append(head("Courses"),el("div",{class:"wgd-row"},rg,L)); }
     else b.append(head("Courses"),cen(rg)); }
   else if(k==="papiers"){ const d=D.did&&S.docs.find(x=>x.id===D.did), n=d?daysTo(d.expire):null;
-    const rg=d?wgdRing(n<0?1:1-n/90,R,SW,n<0?[gr("!","bad"),sm("expiré")]:[gr(String(n)),sm(n>1?"jours":"jour")]):wgdRing(1,R,SW,[wgdChk("wgd-ok")]);
+    const rg=d?wgdRing(n<0?1:1-n/90,R,SW,n<0?[gr("!","bad"),sm("expiré")]:[gr(String(n)),sm(n>1?"jours":"jour")]):ringFull(R);
     const t=d?(d.titre||"Papier"):"Tout est à jour";
     if(wide) b.append(head("Papiers"),el("div",{class:"wgd-row"},rg,el("div",{class:"wgd-side"},el("b",{class:"wgd-t1",text:t}),sm(d?new Intl.DateTimeFormat("fr-FR",{day:"numeric",month:"long",year:"numeric"}).format(parse(d.expire)):String(D.small||"")))));
     else b.append(head(d?t:"Papiers"),cen(rg)); }
@@ -9951,7 +9949,7 @@ function renderMDash(){ const D=$("mDash"), T=$("mTiles"); if(!D||!T) return; co
     B.append(rows);
     if(al.length>4) B.append(el("button",{type:"button",class:"pz-more",text:all?"Voir moins":"Voir les "+al.length+" ›",onclick:()=>{ S.mzAll=!all; renderMDash(); }}));
     D.append(B); }
-  else if((S.bins||[]).length||(S.equip||[]).length||(S.releves||[]).length){ const rg=wgdRing(1,42,4,[ringOk(22)]); rg.style.cssText+=";--sc:#3CC37A;--sc2:#2FC1C9";
+  else if((S.bins||[]).length||(S.equip||[]).length||(S.releves||[]).length){ const rg=ringFull(42); rg.style.cssText+=";--sc:#3CC37A;--sc2:#2FC1C9";
     D.append(el("div",{class:"agz-b pz-b mzb-due"},el("div",{class:"pz-r mzb-r"},rg,el("span",{class:"pz-tx"},el("b",{text:"Rien d'urgent"}),el("small",{text:"Tout est à jour à la maison."}))))); }
   // les tuiles vivantes
   const bins=S.bins||[], eqs=S.equip||[], cts=(S.contacts||[]).slice().sort((a,b)=>(a.role||a.nom||"").localeCompare(b.role||b.nom||"","fr")), L=meterLast();
@@ -13462,7 +13460,7 @@ function clTile(l){ const its=cItemsOf(l.id), n=its.length, todo=its.filter(i=>!
   const vt="clc-"+String(l.id).replace(/[^A-Za-z0-9_-]/g,"_"), tg=()=>{ haptic(5); openCList(l.id); };
   const who=l.qui&&membre(l.qui)&&membre(l.qui).id?l.qui:null;
   const sub=[l.lieu||"",who?(who===me?"Tu y vas":(membre(who).nom||"Quelqu'un")+" y va"):""].filter(Boolean).join(" · ")||(n?n+" article"+(n>1?"s":""):"Liste vide");
-  const rg=wgdRing(n?(n-todo)/n:0,64,7,[n&&!todo?ringOk(30):el("b",{text:!n?"0":String(todo)})]); rg.style.setProperty("--sc",c); rg.style.setProperty("--sc2",ringG2(c));
+  const rg=n&&!todo?ringFull(64):wgdRing(n?(n-todo)/n:0,64,7,[el("b",{text:!n?"0":String(todo)})]); rg.style.setProperty("--sc",c); rg.style.setProperty("--sc2",ringG2(c));
   return el("div",{class:"clz-t"+(n&&!todo?" fin":""),role:"button",tabindex:"0","data-vt":vt,style:"--c:"+c+";view-transition-name:"+(S.clClosing===l.id?"cl-x":vt),
       "aria-label":(l.titre||"Liste")+", "+(l.date?clWhen(l.date):"sans date")+", "+(n?todo+" à prendre sur "+n:"liste vide"),
       onclick:tg,onkeydown:e=>{ if(e.target===e.currentTarget&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); tg(); } }},
@@ -13562,7 +13560,7 @@ function clLSync(){ const U=S.clLU; if(!U||U._gone) return; const l=clGet(S.clOp
   U.hdW.append(H.hd);
   /* (15 déc., choix A d'Angel) bulle du haut : anneau de ce qui reste à prendre, magasin, date, qui y va en pastilles */
   { const me=meId(), todo=n-ok, c=clCol(l), who=l.qui&&membre(l.qui)&&membre(l.qui).id?l.qui:null;
-    const rg=wgdRing(n?ok/n:0,84,9,[n&&!todo?ringOk(40):el("b",{text:!n?"0":String(todo)})]); rg.style.setProperty("--sc",c); rg.style.setProperty("--sc2",ringG2(c));
+    const rg=n&&!todo?ringFull(84):wgdRing(n?ok/n:0,84,9,[el("b",{text:!n?"0":String(todo)})]); rg.style.setProperty("--sc",c); rg.style.setProperty("--sc2",ringG2(c));
     const chips=[l.lieu?"📍 "+l.lieu:"",l.date?clWhen(l.date):"",who?(who===me?"Tu y vas":(membre(who).nom||"Quelqu'un")+" y va"):"",l.prive?"🔒 Moi seul":"",l.recur?"🔁 Chaque semaine":""].filter(Boolean);
     const hero=el("div",{class:"cl-hero"+(n&&!todo?" fin":""),style:"--c:"+c},rg,el("div",{class:"cl-hx"},
       el("b",{text:!n?"Liste vide":!todo?"Tout est dans le caddie 🎉":todo+" à prendre"}),
