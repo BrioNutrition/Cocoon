@@ -9648,13 +9648,19 @@ function edgeRedo(){ const tab=S.tab, y=window.scrollY, back=()=>{ try{ window.s
     Object.assign(c.style,{position:"absolute",left:r.left+"px",top:r.top+"px",width:r.width+"px",margin:"0",transform:"none"}); /* après display : Object.assign ne touche pas aux !important */
     c.querySelectorAll("input,textarea,select").forEach(x=>x.tabIndex=-1);
     const wr=v.closest(".wrap"); w.className=(wr?wr.className+" ":"")+"edge-ov"; w.append(c); (wr||v).after(w); return w; }; /* même cadre que la page (classes de .wrap) : sa mise en page ne bouge pas quand l'accueil revient dessous */
+  /* (18 déc., Angel) comme sur iOS, la page d'en dessous glisse aussi : elle part d'un peu à gauche (30 % de l'écran) et revient à sa place
+     (on déplace les blocs de la page, jamais .wrap entier qui contient la barre d'onglets fixe) */
+  const PX=.3, under=()=>{ const v=document.querySelector(".view:not([hidden])"), wr=v&&v.closest(".wrap"); if(!wr) return [];
+    return [...wr.children].filter(c=>{ if(c.hidden) return false; const cs=getComputedStyle(c); return cs.display!=="none"&&cs.position!=="fixed"; }); };
+  const uSet=(L,x,tr)=>L.forEach(c=>{ c.style.transition=tr||"none"; c.style.transform=x?"translate3d("+x+"px,0,0)":""; });
+  const uClr=L=>L.forEach(c=>{ c.style.transition=""; c.style.transform=""; });
   window.addEventListener("pointerdown",e=>{ if(e.pointerType==="mouse"||e.clientX>EDGE||E.on) return; const t=edgeBackBtn(); if(!t) return;
     e.stopPropagation(); Object.assign(E,{on:1,lock:0,id:e.pointerId,x0:e.clientX,y0:e.clientY,dx:0,vx:0,lt:performance.now(),lx:e.clientX,b:t.b,v:t.v,w:null,redo:null}); },true);
   window.addEventListener("pointermove",e=>{ if(!E.on||e.pointerId!==E.id) return; const dx=e.clientX-E.x0, dy=e.clientY-E.y0;
     if(!E.lock){ if(Math.abs(dx)<8&&Math.abs(dy)<8) return; if(Math.abs(dy)>Math.abs(dx)||dx<0){ E.on=0; return; }
-      E.lock=1; E.redo=edgeRedo(); E.w=shot(E.v); document.documentElement.classList.add("edge-nav"); const bt=E.b; bt.click(); }
+      E.lock=1; E.redo=edgeRedo(); E.w=shot(E.v); document.documentElement.classList.add("edge-nav"); const bt=E.b; bt.click(); E.u=RM()?[]:under(); }
     e.stopPropagation(); const n=performance.now(); E.vx=(e.clientX-E.lx)/Math.max(1,n-E.lt); E.lx=e.clientX; E.lt=n; E.dx=Math.max(0,dx);
-    E.w.style.transform="translate3d("+E.dx+"px,0,0)"; },true);
+    E.w.style.transform="translate3d("+E.dx+"px,0,0)"; uSet(E.u||[],-PX*Math.max(0,window.innerWidth-E.dx)); },true);
   window.addEventListener("touchmove",e=>{ if(E.on&&E.lock&&e.cancelable) e.preventDefault(); },{capture:true,passive:false});
   const end=e=>{ if(!E.on||e.pointerId!==E.id) return; const was=E.lock, w=E.w, redo=E.redo, W=window.innerWidth; E.on=0; if(!was) return; e.stopPropagation();
     const go=e.type!=="pointercancel"&&(E.dx>W*.33||(E.vx>.45&&E.dx>40));
@@ -9663,7 +9669,8 @@ function edgeRedo(){ const tab=S.tab, y=window.scrollY, back=()=>{ try{ window.s
     /* (17 déc., Angel) fin douce : la page continue sa course et ralentit en douceur (plus lente si on lâche à mi-chemin, un peu plus vive après un geste rapide) */
     const rest=Math.max(0,go?W-E.dx:E.dx), v=Math.max(0,E.vx), ms=RM()?0:Math.round(Math.min(520,Math.max(v>1?320:380,rest*1.5,v>.3?rest/v*1.8:0)));
     w.style.transition="transform "+ms+"ms cubic-bezier(.22,.72,.18,1)"; w.style.transform="translate3d("+(go?W:0)+"px,0,0)";
-    const H=document.documentElement, done=()=>{ w.remove(); H.classList.remove("edge-nav"); };
+    const U=E.u||[]; E.u=null; uSet(U,go?0:-PX*W,"transform "+ms+"ms cubic-bezier(.22,.72,.18,1)");
+    const H=document.documentElement, done=()=>{ w.remove(); uClr(U); H.classList.remove("edge-nav"); };
     /* (17 déc., Angel : scintillement en revenant) la page rouverte arrive sans fondu d'entrée (edge-nav) et la copie reste devant jusqu'à ce qu'elle soit dessinée */
     setTimeout(()=>{ if(go){ haptic(8); done(); return; } try{ redo(); }catch(_){} const v2=document.querySelector(".view:not([hidden])"); if(v2){ v2.classList.remove("vin"); try{ v2.getAnimations({subtree:true}).forEach(a=>{ try{ a.finish(); }catch(_){} }); }catch(_){} }
       requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(done,90))); },ms+10); };
@@ -9672,10 +9679,11 @@ function edgeRedo(){ const tab=S.tab, y=window.scrollY, back=()=>{ try{ window.s
   const begin=()=>{ const H=document.documentElement; if(E.on||H.classList.contains("edge-nav")||RM()) return null; const t=edgeBackBtn(); if(!t) return null;
     let w=null; try{ w=shot(t.v); }catch(_){} if(!w) return null; H.classList.add("edge-nav"); w.style.transform="translate3d(0,0,0)";
     return {t,go:()=>requestAnimationFrame(()=>{ const v2=document.querySelector(".view:not([hidden])"); if(v2){ v2.classList.remove("vin"); try{ v2.getAnimations({subtree:true}).forEach(x=>{ try{ x.finish(); }catch(_){} }); }catch(_){} }
-      const W=window.innerWidth, ms=320, fin=()=>{ w.remove(); H.classList.remove("edge-nav"); }; let a=null;
+      const W=window.innerWidth, ms=320, U=under(), fin=()=>{ w.remove(); uClr(U); H.classList.remove("edge-nav"); }; let a=null;
       /* (17 déc., Angel, vidéo d'iPhone) comme le retour d'iOS : ressort sans rebond, ~70 % du chemin en 0,1 s, fini en 0,32 s */
       let ez="cubic-bezier(.15,.75,.25,1)"; try{ if(CSS.supports("transition-timing-function","linear(0, 1)")){ const q=[]; for(let i=0;i<=40;i++){ const u=i/40*7.7; q.push(i===40?1:+(1-(1+u)*Math.exp(-u)).toFixed(4)); } ez="linear("+q.join(",")+")"; } }catch(_){}
       try{ a=w.animate([{transform:"translate3d(0,0,0)"},{transform:"translate3d("+W+"px,0,0)"}],{duration:ms,easing:ez,fill:"forwards"}); }catch(_){}
+      U.forEach(c=>{ try{ c.animate([{transform:"translate3d("+(-PX*W)+"px,0,0)"},{transform:"translate3d(0,0,0)"}],{duration:ms,easing:ez}); }catch(_){} });
       if(a) a.onfinish=fin; setTimeout(fin,ms+120); })}; };
   window.edgeSlide=run=>{ const k=begin(); try{ run(); } finally{ if(k) k.go(); } };
   /* le clic suit son chemin habituel (même retour que sans animation) ; la copie est prise juste avant, l'animation part à l'image suivante */
