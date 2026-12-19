@@ -4650,7 +4650,7 @@ html[data-theme]:root body .wrap.on-home #accBudget .wg.wgd.wgd-hh{background:va
 html[data-theme="light"]:root body .wrap.on-home #accBudget .wg.wgd.wgd-hh{background:#EEEDF2!important}
 /* (14 déc., choix A d'Angel « Jauges ») */
 html[data-theme]:root body .wrap.on-home #accBudget .wg.wgd{min-height:164px!important}
-html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-gr{background:linear-gradient(120deg,var(--sc),var(--sc2));-webkit-background-clip:text;background-clip:text;color:transparent;font:750 24px/1.05 var(--f-body);letter-spacing:-.03em;white-space:nowrap}
+html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-gr{background:linear-gradient(120deg,var(--sc),var(--sc2));-webkit-background-clip:text;background-clip:text;color:transparent;font:750 24px/1.05 var(--f-body);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
 html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-gr.big{font-size:32px}
 html[data-theme]:root body .wrap.on-home #accBudget .wgd .wgd-gr.bad{background:none;color:#FF453A}
 html[data-theme]:root body .wrap.on-home #accBudget .wgd small{font:500 12.5px/1.25 var(--f-body);color:var(--muted)}
@@ -8686,7 +8686,7 @@ function wgTile(k,w,D,wide){ const hk=WGX_HK[k]||"foyer", G=WGD_G[k==="anniv"?"a
   if(k==="budget"){ const E=monthEst(), C=wgdCurve(), d=C.prevAt>=1000?Math.round((C.cur-C.prevAt)/C.prevAt*100):null;
     const pnm=new Intl.DateTimeFormat("fr-FR",{month:wide?"long":"short"}).format(new Date(today().getFullYear(),today().getMonth()-1,1)).replace(".","");
     const dl=d===null?el("small",{text:E.est&&E.est>E.tot?"≈ "+eurR(E.est)+" fin du mois":"en "+E.nm}):el("div",{class:"wgd-dlt "+(d<=0?"ok":"up"),text:(d<=0?"▼ ":"▲ ")+Math.abs(d)+" % vs "+pnm});
-    const amt=gr(E.tot?eurR(E.tot):"0 €","mid");
+    const amt=gr((E.tot?eurR(E.tot):"0 €").replace(/\s€$/,"€"),"mid");
     if(wide){ const key=el("div",{class:"wgd-key"},el("span",{},el("i",{class:"k1"}),cap(E.nm)),C.prev.length?el("span",{},el("i",{class:"k2"}),cap(pnm)):null,E.est&&E.est>E.tot?el("span",{},el("i",{class:"k3"}),"Projection"):null);
       b.append(el("div",{class:"wgd-hrow"},head("Budget de "+E.nm),el("div",{class:"wgd-hr2"},amt,dl)),wgdCurveSvg(C,E,300,76,true),key); }
     else b.append(head("Budget"),amt,dl,wgdCurveSvg(C,E,140,58,false)); }
@@ -9212,8 +9212,8 @@ function fxA(e,kf,o){ if(!e||!e.animate) return null; try{ return e.animate(kf,O
 function fxDraw(c,d,dur,ease){ const da=c&&c.getAttribute("stroke-dasharray"); if(!da) return; const [L,C]=da.split(/\s+/); if(!C||+L>=+C*.999&&+L<4) return;
   fxA(c,[{strokeDasharray:"0 "+C,opacity:0},{opacity:1,offset:.06},{strokeDasharray:L+" "+C,opacity:1}],{duration:dur||1000,delay:d,easing:ease||fxE().out}); }
 /* un chiffre qui monte (garde le texte autour : « J-23 », « 62 € », « 1 240 ») */
-function fxCount(b,d,dur){ if(!b) return; const fin=b.textContent, m=fin.match(/^(\D*?)(\d[\d   ]*)(\D*)$/); if(!m||/[,.]\d/.test(fin)) return; const v=+m[2].replace(/\D/g,""); if(!v||v>999999) return;
-  const sep=/\d[   ]\d/.test(m[2]), f=x=>m[1]+(sep?Math.round(x).toLocaleString("fr-FR"):String(Math.round(x)))+m[3], t0=performance.now()+d; b.textContent=f(0);
+function fxCount(b,d,dur){ if(!b) return; const fin=b.textContent, m=fin.match(/^(\D*?)(\d(?:[\d   ]*\d)?)(\D*)$/); if(!m||/[,.]\d/.test(fin)) return; const v=+m[2].replace(/\D/g,""); if(!v||v>999999) return;
+  const sep=(m[2].match(/\d([   ])\d/)||[])[1], f=x=>m[1]+(sep?Math.round(x).toLocaleString("fr-FR").replace(/[\s  ]/g,sep):String(Math.round(x)))+m[3], t0=performance.now()+d; b.textContent=f(0);
   const st=t=>{ if(!b.isConnected) return; const u=Math.min(1,Math.max(0,(t-t0)/dur)), e=1-Math.pow(1-u,4); b.textContent=u>=1?fin:f(v*e); if(u<1) requestAnimationFrame(st); }; requestAnimationFrame(st); }
 function accCalm(){ const d=document, h=d.documentElement, g=d.getElementById("cxGate"), w=d.getElementById("wizard"), bx=$("accBudget");
   if(d.visibilityState!=="visible"||d.getElementById("boot")||h.classList.contains("boot-lock")||d.getElementById("cxIntro")||(g&&!g.hidden)||(w&&!w.hidden)||d.querySelector(".wb")) return 0;
