@@ -42,7 +42,7 @@ async def main():
     await pg.screenshot(path='/tmp/dk/ask1.png')
     await pg.click('.cx-ask-ok'); await pg.wait_for_timeout(1500)
     print('après « Activer » : fenêtre fermée:', await pg.locator('.cx-ask').count()==0, '| abonnement:', await pg.evaluate("(__mock.T.cocoon_push_subs||[]).length"), '| mémo:', await pg.evaluate("localStorage.getItem('cocoon.pushAsk')"))
-    await pg.click('.tab[data-tab="accueil"]'); await pg.click('#famMe'); await pg.wait_for_timeout(500)
+    await pg.evaluate("document.querySelector('#tabs .tab[data-tab=accueil]').click()"); await pg.click('#famMe'); await pg.wait_for_timeout(500)
     await pg.evaluate("window.moiOpen&&moiOpen('notif')"); await pg.wait_for_timeout(200)
     await pg.click('.ms-row:has-text("Notifications")'); await pg.wait_for_timeout(300)
     print('carte Moi:', (await pg.inner_text('#cxNotif'))[:60].replace('\n',' | '))

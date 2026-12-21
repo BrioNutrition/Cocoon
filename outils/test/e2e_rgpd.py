@@ -35,7 +35,7 @@ async def main():
     await pg.fill('#fiNom','Angel'); await pg.fill('#fiNaissance','1990-05-04'); await pg.click('#fiSave'); await pg.wait_for_timeout(8000)
     await pg.add_style_tag(content='.toast{display:none!important}')
     # 1. papier avec fichier : référence « sb: » et lien temporaire à l'ouverture
-    await pg.click('.tab[data-tab="accueil"]'); await pg.click('.hz-t[data-go="foyer"]'); await pg.click('section:not([hidden]) .hub-back'); await pg.click('.hz-t[data-go="documents"]'); await pg.wait_for_timeout(200)
+    await pg.evaluate("document.querySelector('#tabs .tab[data-tab=accueil]').click()"); await pg.click('.hz-t[data-go="foyer"]'); await pg.click('section:not([hidden]) .hub-back'); await pg.evaluate("document.querySelector('.hz-t[data-go=documents]').click()"); await pg.wait_for_timeout(200)
     print('mention santé:', await pg.is_visible('.d-sante'))
     await pg.click('.hub-add[data-add=documents]'); await pg.fill('#dTitle','Carte identité'); await pg.set_input_files('#dFile','test/tst.png'); await pg.click('#dSubmit'); await pg.wait_for_timeout(800)
     ref=await pg.evaluate("(__mock.T.cocoon_docs.find(r=>r.path==='documents'&&r.data.assetId)||{data:{}}).data.assetId"); print('référence enregistrée:', ref)
@@ -50,7 +50,7 @@ async def main():
       return [nr.startsWith('sb:'), nr!=='sb:'+p, !(p in __mock.files), (nr.slice(3) in __mock.files)]; }""")
     print('migration (nouveau, déplacé, ancien effacé, nouveau présent):', res)
     # 3. confidentialité
-    await pg.click('.tab[data-tab="accueil"]'); await pg.click('#famMe'); await pg.wait_for_timeout(500)
+    await pg.evaluate("document.querySelector('#tabs .tab[data-tab=accueil]').click()"); await pg.click('#famMe'); await pg.wait_for_timeout(500)
     await pg.click('.ms-row:has-text("Réglages")'); await pg.wait_for_timeout(250); await pg.click('.set-row:has-text("Confidentialité")'); await pg.wait_for_timeout(300); print('page confidentialité:', (await pg.inner_text('.priv'))[:80].replace('\n',' | '))
     await pg.screenshot(path='/tmp/dk/rgpd_priv.png'); await pg.click('.priv-sheet .pp-grab'); await pg.wait_for_timeout(400); await pg.wait_for_timeout(200)
     # 4. suppression du compte (seule dans le foyer → tout est effacé)

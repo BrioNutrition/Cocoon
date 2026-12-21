@@ -33,9 +33,9 @@ async def main():
     await pg.click('#wzNext'); await pg.wait_for_timeout(4200)
     await pg.fill('#fiNom','Angel'); await pg.fill('#fiNaissance','1990-05-04'); await pg.click('#fiSave'); await pg.wait_for_timeout(2600)
     await pg.add_style_tag(content='.toast{display:none!important}')
-    await pg.click('.tab[data-tab="accueil"]'); await pg.wait_for_timeout(1500)
-    await pg.click('.tab[data-tab="accueil"]'); await pg.wait_for_timeout(500)
-    await pg.click('.hz-t[data-go="evenements"]'); await pg.wait_for_timeout(700)
+    await pg.evaluate("document.querySelector('#tabs .tab[data-tab=accueil]').click()"); await pg.wait_for_timeout(1500)
+    await pg.evaluate("document.querySelector('#tabs .tab[data-tab=accueil]').click()"); await pg.wait_for_timeout(500)
+    await pg.evaluate("document.querySelector('.hz-t[data-go=evenements]').click()"); await pg.wait_for_timeout(700)
     await pg.click('section[data-view=evenements] .hub-add[data-add=evenements]'); await pg.wait_for_timeout(500); await pg.select_option('#evType','anniv'); await pg.fill('#evNom','Anniv de Patoune'); await pg.fill('#evDeb','2030-05-10'); await pg.dispatch_event('#evDeb','change')
     await pg.click('#evCreate'); await pg.wait_for_selector('.ev-frise', timeout=8000); await pg.wait_for_timeout(1500)
     for _ in range(25):
@@ -48,7 +48,7 @@ async def main():
     await pg.click('section[data-view=evenements] .hub-back'); await pg.wait_for_timeout(300); await pg.click('section[data-view=evenements] .hub-back'); await pg.wait_for_timeout(700); await pg.evaluate("document.querySelector('.hz-t[data-go=agenda]')&&document.querySelector('.hz-t[data-go=agenda]').click()"); await pg.wait_for_timeout(900); c=await pg.locator('.ag-ev').count(); print('agenda events',c); assert c==1
     await pg.screenshot(path='/tmp/dk/ev/h_list.png')
     # ouvrir depuis une notification : « C'est fait » sur une tâche, puis lien vers l'événement
-    await pg.click('.tab[data-tab="accueil"]'); await pg.click('.hz-t[data-go="foyer"]'); await pg.wait_for_timeout(600)
+    await pg.evaluate("document.querySelector('#tabs .tab[data-tab=accueil]').click()"); await pg.click('.hz-t[data-go="foyer"]'); await pg.wait_for_timeout(600)
     # page Tâches en cartes par catégorie : sans tâche du jour, on ouvre la première carte
     key=await pg.evaluate("(document.querySelector('#openList [data-key^=\"taches:\"]')||{}).dataset?.key||''"); tid=key[7:]; tt=await pg.evaluate("(document.querySelector('#openList [data-key^=\"taches:\"]')||{}).textContent||''"); print('tâche',tid,tt[:40])
     assert tid

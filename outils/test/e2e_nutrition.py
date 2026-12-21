@@ -34,7 +34,7 @@ async def main():
     await pg.fill('#fiNom','Angel'); await pg.fill('#fiNaissance','1990-05-04'); await pg.click('#fiSave'); await pg.wait_for_timeout(2600)
     await pg.add_style_tag(content='.toast{display:none!important}')
     await pg.evaluate("document.getElementById('navAdd').click()"); await pg.fill('#quickTitle','Appeler le plombier'); await pg.click('#quickForm button[type=submit]'); await pg.wait_for_timeout(400)
-    await pg.click('.tab[data-tab="accueil"]'); await pg.click('.hz-t[data-go="foyer"]'); await pg.click('section:not([hidden]) .hub-back'); await pg.click('.hz-t[data-go="documents"]'); await pg.wait_for_timeout(200)
+    await pg.evaluate("document.querySelector('#tabs .tab[data-tab=accueil]').click()"); await pg.click('.hz-t[data-go="foyer"]'); await pg.click('section:not([hidden]) .hub-back'); await pg.evaluate("document.querySelector('.hz-t[data-go=documents]').click()"); await pg.wait_for_timeout(200)
     await pg.click('.hub-add[data-add=documents]'); await pg.fill('#dTitle','Bail'); await pg.set_input_files('#dFile','test/tst.png'); await pg.click('#dSubmit'); await pg.wait_for_timeout(600)
     print('requêtes de lecture:',await pg.evaluate("__mock.calls.filter(c=>c[0]==='select').map(c=>c[1]).join(',')"))
     n=await pg.evaluate("__mock.T.cocoon_docs.map(r=>r.path+'/'+r.id.slice(0,4)+' '+(r.data.titre||r.data.nom||''))"); print('docs en base:',len(n)); print('\n'.join(n))
@@ -43,8 +43,8 @@ async def main():
     # modif à distance (Emma)
     await pg.evaluate("""(()=>{const t=__mock.T.cocoon_docs.find(r=>r.path==='taches'&&r.data.titre==='Appeler le plombier'); const r=JSON.parse(JSON.stringify(t)); r.data.titre='Appeler le plombier (Emma)'; r.updated_by='emma'; __mock.remote(r);})()""")
     # (21 nov.) Nutrition : tuile de l'accueil, ajout d'un aliment suggéré, eau, objectifs, bilan
-    await pg.click('.tab[data-tab="accueil"]'); await pg.wait_for_timeout(300)
-    await pg.click('.hz-t[data-go="nutrition"]'); await pg.wait_for_timeout(400)
+    await pg.evaluate("document.querySelector('#tabs .tab[data-tab=accueil]').click()"); await pg.wait_for_timeout(300)
+    await pg.evaluate("document.querySelector('.hz-t[data-go=nutrition]').click()"); await pg.wait_for_timeout(400)
     assert await pg.is_visible('#nuView .nu-day'), 'page Nutrition'
     await pg.click('.nu-mo[data-m="dej"] .nu-add'); await pg.wait_for_timeout(450)
     await pg.fill('#nuNom','pâtes'); await pg.wait_for_timeout(150)

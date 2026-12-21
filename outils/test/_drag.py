@@ -33,7 +33,7 @@ async def main():
     await pg.click('#wzNext'); await pg.wait_for_timeout(4200)
     await pg.fill('#fiNom','Angel'); await pg.fill('#fiNaissance','1990-05-04'); await pg.click('#fiSave'); await pg.wait_for_timeout(2600)
     await pg.add_style_tag(content='.toast{display:none!important}')
-    await pg.click('.tab[data-tab="accueil"]'); await pg.wait_for_timeout(1500)
+    await pg.evaluate("document.querySelector('#tabs .tab[data-tab=accueil]').click()"); await pg.wait_for_timeout(1500)
     await pg.evaluate("document.querySelectorAll('.wg').forEach((w,i)=>w.__id='orig'+i)")
     await pg.evaluate("window.scrollTo(0,400)"); await pg.wait_for_timeout(300)
     print('avant', await pg.evaluate("[...document.querySelectorAll('.wg-grid .wg')].map(w=>w.dataset.k+(w.__id?'':'*')).join(',')"))
