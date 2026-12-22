@@ -3593,7 +3593,7 @@ section[data-view="hub"].has-ph .hub-phb{color:#fff;background:rgba(0,0,0,.32);-
 .ev-pop hr{height:7px;margin:0;background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .ev-pop .ev-pi{border-radius:0;padding:12px 16px;min-height:46px;font-size:16px;font-weight:400;letter-spacing:-.01em;gap:12px}
 .ev-pop .ev-pi+.ev-pi{box-shadow:inset 0 .5px 0 color-mix(in srgb,var(--ink) 16%,transparent)}
-.ev-pop .ev-pi span{flex:1}
+.ev-pop .ev-pi span{flex:1}.ev-pop .ev-pi span.av{flex:none}
 .ev-pop .ev-pi i{width:22px;display:grid;place-items:center;font-size:0}
 .ev-pop .ev-pi i svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ev-pop .ev-pi:active,.ev-pop .ev-pi:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
@@ -5248,6 +5248,30 @@ html.acc-band.bd-on .wrap.on-home #bellBtn .n,html.acc-band.bd-on .wrap.on-home 
 .dk-ask{margin:2px 4px 13px}
 html.acc-band.dk-home .toast{bottom:calc(208px + env(safe-area-inset-bottom,0px))}
 html.native-tabs.bd-top body::after{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* ===== (22 déc., choix C d'Angel) accueil « Près du pouce » : la liste en haut, la chose du moment en petite barre dans le tiroir (html.acc-pouce, voir la constante POUCE) ===== */
+html[data-theme].acc-pouce:root body .wrap.on-home .topbar{margin-bottom:22px!important}
+html.acc-pouce.mp-on body .wrap.on-home{padding-bottom:calc(310px + env(safe-area-inset-bottom,0px))!important}
+html.acc-pouce.mp-on.dk-home .toast{bottom:calc(290px + env(safe-area-inset-bottom,0px))}
+.fl-r.nx .fl-h{color:var(--yt)}
+.fl-rien{position:relative;background:var(--bg);padding:0 0 26px}.fl-rien p{margin:0;font:550 17px/1.35 var(--f-body);letter-spacing:-.014em;color:var(--ink)}.fl-rien+.fl-d{margin-top:0!important}.fl-d:has(+.fl-rien){margin-bottom:0!important;padding-bottom:16px}
+.dk-now{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .36s cubic-bezier(.22,1,.3,1),opacity .2s,visibility 0s .36s}
+.dk-now.on{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .36s cubic-bezier(.22,1,.3,1),opacity .28s .06s,visibility 0s}
+html.cb-on .dk-now.on{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .34s cubic-bezier(.22,1,.3,1),opacity .14s,visibility 0s .34s}
+.dk-nw{min-height:0;overflow:hidden}
+.mp{display:flex;align-items:center;gap:10px;margin:2px 4px 12px;padding:0 12px 0 10px;border-radius:24px;background:var(--hb);color:#1C1B2E}
+.mp-m{all:unset;box-sizing:border-box;flex:1;min-width:0;height:68px;display:flex;align-items:center;gap:11px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mp-m:focus-visible{outline:2.5px solid #1C1B2E;outline-offset:-5px;border-radius:20px}
+.mp .bd-i{flex:none;width:56px;margin:0}
+.mp-x{flex:1;min-width:0;display:grid}.mp-x b{font:700 var(--mt,17px)/1.24 var(--f-body);letter-spacing:-.022em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-x small{font:550 14px/1.3 var(--f-body);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp.lg .mp-x b{font-size:15px;line-height:1.18;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.mp .bd-bt{flex:none;height:44px;padding:0 17px;font-size:15px;background:#1C1B2E;color:#fff}
+/* la même chose en grand, dans une feuille du bas */
+.prem-page .pp-sheet.mpx{background:var(--hb);color:#1C1B2E}.mpx .pp-grab{background:none}.mpx .pp-grab i{background:rgba(28,27,46,.28)}
+.bd.bd-x{margin:0;padding:4px 22px calc(26px + env(safe-area-inset-bottom,0px))}.bd-x:before{display:none}
+@media (max-height:620px){.mp.lg .mp-x b{font-size:14px;line-height:1.14}.mp.lg .mp-x small{font-size:13px;line-height:1.24}.mp-m{height:56px}.mp .bd-i{width:46px}.mp .bd-bt{height:40px}.mp{border-radius:20px;margin-bottom:9px}}
+@media (max-width:350px){.mp .bd-i{width:46px}.mp .bd-bt{padding:0 13px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.dk-now,.dk-now.on,html.cb-on .dk-now.on{transition:none}}
 /* pendant l'arrivée, c'est bandIn qui fait monter le tiroir */
 html.band-in #dock,html.band-in #dock.on{transition:none}
 @media (prefers-reduced-motion:reduce){.bd-sw:before,.bd-sw>*{animation:none}}
@@ -5773,6 +5797,9 @@ const FIL=true; document.documentElement.classList.toggle("acc-fil",FIL);
 /* (22 déc., style A d'Angel) le grand bandeau « Pastel illustré » au-dessus du fil. POUR REVENIR AU FIL SEUL : mettre false ici. */
 const CB={on:false,talk:false,at:0,y:0,ph:0}; /* la barre de Cocoony (22 déc.) */
 const BAND=FIL&&true; document.documentElement.classList.toggle("acc-band",BAND);
+/* (22 déc., choix C d'Angel : « ne plus avoir un aussi gros truc en haut ») « Près du pouce » : plus de grand bandeau, la chose du moment est une petite barre
+   dans le tiroir, au-dessus de Cocoony. POUR REVENIR AU GRAND BANDEAU : mettre false ici. */
+const POUCE=BAND&&true, BDQ=POUCE?"#todayCard>.fil":"#todayCard .bd"; document.documentElement.classList.toggle("acc-pouce",POUCE);
 function de(w){ w=String(w==null?"":w); return (/^[aeiouyhàâäéèêëîïôöûüœ]/i.test(w)?"d'":"de ")+w; }
 const el=(tag,attrs={},...kids)=>{ const e=document.createElement(tag); for(const [k,v] of Object.entries(attrs)){ if(v==null||v===false) continue; if(k==="class") e.className=v; else if(k==="text") e.textContent=v; else if(k.startsWith("on")) e.addEventListener(k.slice(2),v); else e.setAttribute(k,v===true?"":v); } for(const k of kids){ if(k!=null) e.append(k); } return e; };
 const membres=()=>S.membres.length?S.membres:(S.membresLoaded?[]:DEFAULT_MEMBRES);
@@ -7144,7 +7171,7 @@ function renderFil(w,me){ const N=new Date(), T0=today(), td=iso(T0), nowM=N.get
     if(o.tick&&isB) nd=tick(ttl(e),e.done,e.done?null:async b=>{ await binDone(e.b,b); });
     else if(o.tick&&isR) nd=tick(ttl(e),e.done,async()=>{ await S.db.collection("rdv").doc(e.r.id).update(e.done?{fait:false,faitPar:null,faitLe:null}:{fait:true,faitPar:me,faitLe:Date.now()}); });
     else nd=disc(KI(e));
-    return line({h,nd,av:e.av,t:ttl(e),s:e.done?"":sub(e),late:e.late&&!e.done,on:o.on,fn:e.fn,cls:(o.past?"past":"")+(e.done?" done":"")}); };
+    return line({h,nd,av:e.av,t:ttl(e),s:e.done?"":sub(e),late:e.late&&!e.done,on:o.on,fn:e.fn,cls:(o.past?"past":o.nx?"nx":"")+(e.done?" done":"")}); };
   /* la prochaine chose, ouverte en carte */
   const rCard=e=>{ const bs=[], bt=(t,fn,y)=>el("button",{type:"button",class:"fl-bt"+(y?" y":""),text:t,onclick:fn});
     if(e.rp) bs.push(bt("Ingrédients",()=>openIngSheet(e.rp.plat),1),bt("Changer",()=>openRepas(td,e.sl)));
@@ -7267,9 +7294,10 @@ function bandPick(L,nowM,open){ const rem=e=>!!(e.r&&e.r.rappel), act=e=>!!e.b||
 const bandSay=a=>{ const s=a.filter(Boolean).join(", "); return s.charAt(0).toUpperCase()+s.slice(1); };
 const BD={next:1441,day:"",key:"",bg:"",kick:null};
 /* le bandeau : {key, ill:[dessin, fond, couvercle], when:minute=>texte, t, s, bs:[boutons], sm:petit (rien de prévu)} */
+const bandSvg=o=>'<svg viewBox="0 0 300 260">'+(HIL[o.ill[0]]||HIL.cal)[1].replace("#J#",String(parse(o.day||iso(today())).getDate()))+'</svg>', bandLid=(B,o)=>{ const c=o.ill[2]||(o.ill[0]==="bin"?"#FFC02E":""); if(c) B.style.setProperty("--ic",c); };
 function bandEl(o){ const K=HIL[o.ill[0]]||HIL.cal, hb=o.ill[1]||K[0], sw=BD.key&&BD.key!==o.key&&(BD.act||performance.now()-(S.bandT||-1e5)<8000), kick=el("p",{class:"bd-k"}), h=el("div",{class:"bd-t",role:"heading","aria-level":"1",text:o.t});
-  const B=el("div",{class:"bd"+(o.sm?" bd-sm":"")+(sw?" bd-sw":"")}); B.style.setProperty("--hb",hb); if(sw) B.style.setProperty("--hb0",BD.bg); { const c=o.ill[2]||(o.ill[0]==="bin"?"#FFC02E":""); if(c) B.style.setProperty("--ic",c); }
-  if(!o.sm){ const i=el("div",{class:"bd-i","aria-hidden":"true"}); i.innerHTML='<svg viewBox="0 0 300 260">'+K[1].replace("#J#",String(parse(o.day||iso(today())).getDate()))+'</svg>'; BD.kick=m=>{ kick.textContent=o.when(m); }; B.append(i,kick); } else BD.kick=null;
+  const B=el("div",{class:"bd"+(o.sm?" bd-sm":"")+(sw?" bd-sw":"")}); B.style.setProperty("--hb",hb); if(sw) B.style.setProperty("--hb0",BD.bg); bandLid(B,o);
+  if(!o.sm){ const i=el("div",{class:"bd-i","aria-hidden":"true"}); i.innerHTML=bandSvg(o); BD.kick=m=>{ kick.textContent=o.when(m); }; B.append(i,kick); } else BD.kick=null;
   B.append(h); if(o.s) B.append(el("p",{class:"bd-s",text:o.s})); if(o.bs&&o.bs.length) B.append(el("div",{class:"bd-b"},...o.bs));
   BD.key=o.key; BD.bg=hb; BD.act=false; document.documentElement.style.setProperty("--bdc",hb); document.documentElement.classList.add("bd-on");
   if(window.ResizeObserver){ let w0=0; new ResizeObserver(()=>{ const w=h.clientWidth; if(!w||w===w0) return; bandRoom(B); w0=h.clientWidth; }).observe(h); } return B; }
@@ -7282,23 +7310,41 @@ let SVH_=["",0]; const svh=()=>{ const k=innerWidth+"x"+innerHeight; if(SVH_[0]!
 function bandRoom(B){ const h=B.querySelector(".bd-t"); if(!h||!h.clientWidth) return; B.classList.remove("bd-c"); bandFit(h); if(B.classList.contains("bd-sm")) return;
   const K=$("dock"), kh=K&&K.offsetHeight?K.offsetHeight-(K._dh||0):192; let y=B.offsetHeight; for(let n=B;n;n=n.offsetParent) y+=n.offsetTop;
   if(svh()-kh-y<128){ B.classList.add("bd-c"); bandFit(h); } }
-/* bouton du bandeau ; o.do = action qui range la chose : le bouton passe au vert, puis la suivante prend la place */
-function bandBt(t,fn,o){ const b=el("button",{type:"button",class:"bd-bt",text:t}); b.addEventListener("click",async()=>{ if(!o){ haptic(5); fn(b); return; } if(!S.db||!needMe()||b.disabled) return;
+/* ---------- La petite barre « Près du pouce » (22 déc., choix C d'Angel) : dessin, titre, « Dans 38 min » et un bouton, dans le tiroir au-dessus de Cocoony ----------
+   BD.o = la chose du moment (null : rien, la barre se replie), BD.mk = la refabrique (boutons neufs) pour l'ouvrir en grand (mpOpen). */
+function mpDraw(){ const K=$("dock"), N=K&&K.querySelector(".dk-now"), o=meId()?BD.o:null, R=document.documentElement; R.classList.toggle("mp-on",!!o); if(!N) return; N.classList.toggle("on",!!o); N.inert=!o;
+  if(!o){ BD.kick=null; BD.mpk=""; mpFill(); return; }
+  const hb=o.ill[1]||(HIL[o.ill[0]]||HIL.cal)[0], sw=BD.mpk&&BD.mpk!==o.key&&!FX_RM(), M=el("div",{class:"mp"}), i=el("span",{class:"bd-i","aria-hidden":"true"}), b=el("b",{text:o.t}), k=el("small"), a=o.bs[0]; M.style.setProperty("--hb",hb); bandLid(M,o); i.innerHTML=bandSvg(o);
+  M.append(el("button",{type:"button",class:"mp-m","aria-haspopup":"dialog",onclick:()=>{ haptic(5); mpOpen(); }},i,el("span",{class:"mp-x"},b,k)),...(a?[a]:[])); N.firstElementChild.replaceChildren(M);
+  BD.kick=m=>{ const x=o.when(m); if(k.textContent!==x) k.textContent=x; if(S.mpU&&S.mpU.kick) S.mpU.kick(m); }; { const d=new Date(); BD.kick(d.getHours()*60+d.getMinutes()); } mpFit();
+  if(sw){ M.animate([{backgroundColor:BD.bg},{backgroundColor:hb}],{duration:360,easing:"ease-out"}); for(const x of M.children) x.animate([{opacity:0,transform:"translate3d(0,10px,0)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.16,1,.3,1)"}); }
+  BD.bg=hb; BD.mpk=o.key; BD.act=false; mpFill(); }
+/* un titre trop long : un peu plus petit, sinon sur deux lignes */
+function mpFit(){ const M=document.querySelector("#dock .mp"); if(!M) return; const b=M.querySelector(".mp-x b"), g=document.createRange(); g.selectNodeContents(b); M.classList.remove("lg");
+  for(const n of [17,16,15.5]){ M.style.setProperty("--mt",n+"px"); if(g.getBoundingClientRect().width<=b.getBoundingClientRect().width) return; } M.classList.add("lg"); }
+function mpOpen(){ if(!BD.mk||S.mpU) return; const U=upSheet("mpPage","La chose du moment",()=>{ S.mpU=null; }), box=el("div",{class:"bd bd-x"}); U.sheet.classList.add("mpx"); U.sheet.append(box); S.mpU={close:U.close,sheet:U.sheet,box,key:BD.o.key}; mpFill(); }
+function mpFill(){ const U=S.mpU; if(!U) return; const o=BD.o&&BD.mk?BD.mk():null; if(!o||o.key!==U.key){ U.close(); return; }
+  const i=el("div",{class:"bd-i","aria-hidden":"true"}), k=el("p",{class:"bd-k"}), h=el("div",{class:"bd-t",role:"heading","aria-level":"2",text:o.t}); i.innerHTML=bandSvg(o); for(const x of [U.sheet,U.box]) x.style.setProperty("--hb",o.ill[1]||(HIL[o.ill[0]]||HIL.cal)[0]); bandLid(U.box,o); U.kick=m=>{ k.textContent=o.when(m); }; { const d=new Date(); U.kick(d.getHours()*60+d.getMinutes()); }
+  /* « Voir », « Changer »… : la feuille se ferme, puis la page ou l'autre feuille s'ouvre */
+  for(const b of o.bs) if(b._fn) b.addEventListener("click",e=>{ e.stopImmediatePropagation(); haptic(5); U.close(); setTimeout(b._fn,340); },true); else if(b.tagName==="A") b.addEventListener("click",()=>U.close());
+  U.box.replaceChildren(i,k,h,...(o.s?[el("p",{class:"bd-s",text:o.s})]:[]),el("div",{class:"bd-b"},...o.bs)); bandFit(h); }
+/* bouton du bandeau ; o.menu = ouvre un petit menu ; o.do = action qui range la chose : le bouton passe au vert, puis la suivante prend la place */
+function bandBt(t,fn,o){ const b=el("button",{type:"button",class:"bd-bt",text:t}); if(!o) b._fn=fn; b.addEventListener("click",async()=>{ if(!o||o.menu){ haptic(5); fn(b); return; } if(!S.db||!needMe()||b.disabled) return;
     const all=[...b.parentNode.children]; all.forEach(x=>{ x.disabled=true; }); if(o.ok){ b.classList.add("ok"); } haptic(12); BD.act=true;
-    try{ if(o.ok) await sleep(320); await fn(b); }catch(er){ BD.act=false; b.classList.remove("ok"); all.forEach(x=>{ x.disabled=false; }); writeErr(er); } }); return b; }
+    try{ if(o.ok) await sleep(320); await fn(b); if(S.mpU) S.mpU.close(); }catch(er){ BD.act=false; b.classList.remove("ok"); all.forEach(x=>{ x.disabled=false; }); writeErr(er); } }); return b; }
 function renderBand(w,me,X){ const {td,nowM,plus,tm,ev,F,TM,AD,past,cur,up,dz,open0,done0,line,rEv,rTask,disc,go,mineT,sub,ttl}=X, rem=e=>!!(e.r&&e.r.rappel);
   const mn=n=>n<60?n+" min":Math.floor(n/60)+" h"+(n%60?" "+String(n%60).padStart(2,"0"):""), dt=T0=>{ T0=parse(td); return T0.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase()); };
   { const d=document.querySelector("#famB .fam-dt"); if(d) d.textContent=dt(); }
   open0.sort(sortOpen); let [H,HT]=bandPick(ev,nowM,open0), hd=td;
-  const D1=plus(1); if(!H&&!HT){ const E=dayEvs(D1,me,true).filter(e=>!e.oth&&!e.b); H=E.find(e=>!e.rp&&!e.allDay)||E.find(e=>!e.rp)||E[0]||null; if(H) hd=D1; }
+  const D1=plus(1); if(!H&&!HT&&!POUCE){ const E=dayEvs(D1,me,true).filter(e=>!e.oth&&!e.b); H=E.find(e=>!e.rp&&!e.allDay)||E.find(e=>!e.rp)||E[0]||null; if(H) hd=D1; }
   const itin=l=>el("a",{class:"bd-bt",href:"https://maps.apple.com/?q="+encodeURIComponent(l),target:"_blank",rel:"noopener",text:"Itinéraire"});
-  let o;
+  const mk=()=>{ let o;
   if(H){ const e=H, dem=hd!==td, bs=[], t0=e.h?tm(e.m):"", hs=x=>x?x.replace(/(\d{1,2})h(\d{2})?/g,(z,a,b)=>a+":"+(b||"00")):""; let s=[], s2="", t=ttl(e);
     if(e.b){ const W=binWho(e.b), q=(e.b.qui||[]).filter(id=>membre(id).nom), nx=W.tour&&q.length>1?q[((e.b.tourIdx||0)+1)%q.length]:null; t=(e.b.nom||"Poubelle").trim(); s=[e.b.veille?"collecte demain matin":"collecte ce matin",W.tour?"c'est ton tour":""];
       bs.push(bandBt("C'est sorti",b=>binDone(e.b,b),{ok:1})); bs.push(nx&&nx!==me?bandBt(membre(nx).nom+" s'en charge",async()=>{ await S.db.collection("poubelles").doc(e.b.id).update({tourIdx:((e.b.tourIdx||0)+1)%q.length}); toast("C'est noté : au tour "+esc(de(membre(nx).nom))+"."); },{}):bandBt("Voir",e.fn)); }
     else if(e.rp){ s=[e.who]; bs.push(bandBt("Ingrédients",()=>openIngSheet(e.rp.plat)),bandBt("Changer",()=>openRepas(hd,e.sl))); }
     else if(e.lo){ const M=(e.lo.x.materiel||[]).map(m=>m.nom).filter(Boolean); s=[e.lieu,e.acct]; s2=M.length?"À prendre : "+M.join(", ").toLowerCase():"";
-      if(!e.lo.acc&&humains().length>1) bs.push(bandBt("Qui y va ?",b=>loOccMenu(b,e.lo))); if(e.lieu) bs.push(itin(e.lieu)); if(e.lo.acc===me&&humains().length>1) bs.push(bandBt("Je ne peux pas",b=>loOccMenu(b,e.lo))); if(bs.length<2) bs.push(bandBt("Voir",e.fn)); }
+      if(!e.lo.acc&&humains().length>1) bs.push(bandBt("Qui y va ?",b=>loOccMenu(b,e.lo),{menu:1})); if(e.lieu) bs.push(itin(e.lieu)); if(e.lo.acc===me&&humains().length>1) bs.push(bandBt("Je ne peux pas",b=>loOccMenu(b,e.lo),{menu:1})); if(bs.length<2) bs.push(bandBt("Voir",e.fn)); }
     else if(rem(e)){ s=[e.m>nowM||dem?"rappel":""]; bs.push(bandBt("C'est fait",()=>S.db.collection("rdv").doc(e.r.id).update({fait:true,faitPar:me,faitLe:Date.now()}),{ok:1}));
       const h2=Math.min(23*60+45,Math.max(nowM,e.m)+60); if(!dem&&e.h) bs.push(bandBt("Dans 1 h",async()=>{ await S.db.collection("rdv").doc(e.r.id).update({heure:String(Math.floor(h2/60)).padStart(2,"0")+":"+String(h2%60).padStart(2,"0")}); toast("Rappel à "+tm(h2)+"."); },{})); else bs.push(bandBt("Voir",e.fn)); }
     else if(e.r){ s=[e.lieu,e.r.heureFin?"jusqu'à "+tm(e.end):""]; if(e.lieu) bs.push(itin(e.lieu)); bs.push(bandBt("Voir",e.fn)); }
@@ -7310,18 +7356,20 @@ function renderBand(w,me,X){ const {td,nowM,plus,tm,ev,F,TM,AD,past,cur,up,dz,op
     o={key:"t"+t.id,ill:[hilTxt(t.titre)||HIL_CAT[t.cat]||"clip"],day:td,when:()=>n>0?"En retard "+(n===1?"d'un jour":"de "+n+" jours"):"À faire aujourd'hui",t:t.titre,s:bandSay([by]),
       bs:[bandBt("C'est fait",async()=>{ await completeTask(t); },{ok:1}),bandBt("Demain",async()=>{ await colFor(t).doc(t.id).update({echeance:iso(dn)}); toast("« "+esc(t.titre)+" » reportée à demain."); },{})]}; }
   else { const had=TM.some(e=>!e.oth)||done0.length; o={key:"vide"+td,sm:true,ill:["clip","#FFE6A8"],t:had?"Plus rien de prévu pour toi aujourd'hui.":"Rien de prévu pour toi aujourd'hui.",bs:[bandBt("＋ Une tâche",()=>openTaskSheet()),bandBt("＋ Un événement",()=>fabAct("agenda"))]}; }
-  const B=bandEl(o); if(BD.kick) BD.kick(nowM); w.append(B,F);
+  return o; }, o=mk(), B=POUCE?null:bandEl(o); if(POUCE){ BD.o=o.sm?null:o; BD.mk=o.sm?null:mk; mpDraw(); w.append(F); } else { if(BD.kick) BD.kick(nowM); w.append(B,F); }
   /* --- le fil d'aujourd'hui, sans la chose du bandeau. put : une donnée bancale ne vide jamais tout l'écran, elle est juste sautée --- */
-  const no=e=>e!==H, put=f=>{ try{ const x=f(); if(x) F.append(x); }catch(er){ console.error(er); } }, pl=(n,t)=>n+" "+t+(n>1?"s":""), rows=()=>F.querySelectorAll(".fl-r").length;
+  const no=e=>POUCE||e!==H, put=f=>{ try{ const x=f(); if(x) F.append(x); }catch(er){ console.error(er); } }, pl=(n,t)=>n+" "+t+(n>1?"s":""), rows=()=>F.querySelectorAll(".fl-r").length;
   const rMore=n=>line({nd:el("i",{class:"fl-dots","aria-hidden":"true",text:"…"}),t:n+" autre"+(n>1?"s":"")+" tâche"+(n>1?"s":""),cls:"more",fn:go("foyer")});
   /* les listes de courses à faire : le jour prévu, sinon « Sans date » */
   const LS=clActives().map(l=>[l,cItemsOf(l.id).filter(i=>!i.fait).length]).filter(x=>x[1]>0);
   const rList=([l,n])=>line({nd:disc("courses"),t:l.titre||"Liste de courses",s:[pl(n,"article")+" à prendre",l.lieu].filter(Boolean).join(" · "),av:l.qui&&l.qui!==me&&membre(l.qui).nom?[l.qui]:null,fn:()=>{ setTab("courses"); window.scrollTo({top:0}); setTimeout(()=>openCList(l.id),120); }});
-  for(const e of AD.filter(no)) put(()=>rEv(e,{}));
+  if(POUCE){ F.append(el("h2",{class:"fl-d",text:"Aujourd'hui"}));
+    if(o.sm&&!AD.some(e=>!e.oth)&&!dz.length&&!LS.some(x=>x[0].date&&x[0].date<=td)) F.append(el("div",{class:"fl-rien"},el("p",{text:o.t}),el("div",{class:"fl-bs"},el("button",{type:"button",class:"fl-bt y",text:"＋ Une tâche",onclick:()=>openTaskSheet()}),el("button",{type:"button",class:"fl-bt",text:"＋ Un événement",onclick:()=>fabAct("agenda")})))); }
+  for(const e of AD.filter(no)) put(()=>rEv(e,{nx:e===H}));
   if(dz.length) put(()=>line({nd:disc("documents"),t:dz.length>1?dz.length+" papiers expirent cette semaine":dz[0].titre+" expire "+dueLabel(dz[0].expire),s:"",fn:dz.length>1?go("documents"):()=>goDoc(dz[0])}));
-  for(const e of cur.filter(no)) put(()=>rEv(e,{on:true})); for(const e of up.filter(no)) put(()=>rEv(e,{tick:true}));
+  for(const e of cur.filter(no)) put(()=>rEv(e,{on:true,nx:e===H})); for(const e of up.filter(no)) put(()=>rEv(e,{tick:true,nx:e===H}));
   for(const x of LS) if(x[0].date&&x[0].date<=td) put(()=>rList(x));
-  { const op=open0.filter(t=>t!==HT), all=op.concat(done0).sort(sortOpen), T=all.length<=8?all:op.slice(0,7), more=op.length-T.filter(t=>!t.fait).length;
+  { const op=open0.filter(t=>POUCE||t!==HT), all=op.concat(done0).sort(sortOpen), T=all.length<=8?all:op.slice(0,7), more=op.length-T.filter(t=>!t.fait).length;
     for(const t of T) put(()=>rTask(t,td)); if(more>0) put(()=>rMore(more)); }
   if(past.length) put(()=>{ const op=!!S.adEarly, ch=el("i",{class:"fl-chev"+(op?" on":""),"aria-hidden":"true"}); ch.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg>';
     return el("button",{type:"button",class:"fl-r fold","aria-expanded":String(op),"aria-label":"Plus tôt : "+past.map(ttl).join(", "),onclick:()=>{ S.adEarly=!S.adEarly; haptic(5); renderToday(); }},el("span",{class:"fl-h"}),el("span",{class:"fl-nd"},ch),el("span",{class:"fl-c"},el("b",{text:op?"Plus tôt":past.map(ttl).join(", ")}))); });
@@ -7341,21 +7389,22 @@ function renderBand(w,me,X){ const {td,nowM,plus,tm,ev,F,TM,AD,past,cur,up,dz,op
   if(!rows()){ const nd=k=>{ const i=el("i",{class:"fl-plus",style:"--sc:"+HUB_SC[k],"aria-hidden":"true"}); i.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>'; return i; }, dm=nowM>=21*60, ds=dm?D1:td;
     for(const [k,t,fn] of [repasOf(ds,"soir")?null:["repas","Choisir le repas de "+(dm?"demain soir":"ce soir"),()=>openRepas(ds,"soir")],["courses","Faire une liste de courses",()=>fabAct("courses")],["budget","Noter une dépense",()=>{ setTab("budget"); window.scrollTo({top:0}); setTimeout(()=>$("bAddDep").click(),160); }]].filter(Boolean)) put(()=>line({nd:nd(k),t,cls:"fl-sug",fn})); }
   if(!F.childElementCount) F.remove();
-  const nx=TM.flatMap(e=>[e.m-180,e.m-90,e.m-60,e.m-20,e.m,e.m+30,e.m+46,e.m+91,e.end||e.m+60]).filter(x=>x>nowM); BD.next=nx.length?Math.min(...nx):1441; BD.day=td; bandRoom(B); bandBar(); if(S.bandWait){ S.bandWait=false; bandIn(); } }
+  const nx=TM.flatMap(e=>[e.m-180,e.m-90,e.m-60,e.m-20,e.m,e.m+30,e.m+46,e.m+91,e.end||e.m+60]).filter(x=>x>nowM); BD.next=nx.length?Math.min(...nx):1441; BD.day=td; if(B) bandRoom(B); bandBar(); if(S.bandWait){ S.bandWait=false; bandIn(); } }
 /* ---------- L'arrivée dans l'app (22 déc., Angel : « le bas s'affiche direct et le haut pop d'un coup, fais une animation jolie ») ----------
    Une fois par lancement, sur le même fond que l'écran de lancement : le bandeau descend du haut comme un rideau pendant que le logo file vers sa place, le dessin rebondit,
    les textes montent l'un après l'autre, puis le fil, et le tiroir monte du bas en même temps. Seulement transform et opacity. Renvoie la fin de tout. */
-function bandIn(){ const B=document.querySelector("#todayCard .bd"), K=$("dock"), R=document.documentElement; S.bandT=performance.now(); if(!B||FX_RM()){ window.__tabsHold=false; dockSync(); return Promise.resolve(); }
+function bandIn(){ const B=document.querySelector(BDQ), K=$("dock"), R=document.documentElement; S.bandT=performance.now(); if(!B||FX_RM()){ window.__tabsHold=false; dockSync(); return Promise.resolve(); }
   const A=[], add=a=>{ if(a) A.push(a); }, E=fxE(), out="cubic-bezier(.16,1,.3,1)", up=(e,y,dl,du)=>{ if(e) add(fxA(e,[{opacity:0,transform:"translate3d(0,"+y+"px,0)"},{opacity:getComputedStyle(e).opacity,transform:"none"}],{duration:du||640,delay:dl,easing:out})); };
   const H=B.getBoundingClientRect().bottom+30; R.classList.add("band-in"); window.__tabsHold=false; dockSync();
-  try{ add(B.animate([{transform:"translate3d(0,-"+H+"px,0)"},{transform:"translate3d(0,0,0)"}],{pseudoElement:"::before",duration:1100,easing:fxSpring(.78,8.6),fill:"backwards"})); }catch(_){ up(B,-40,0); }
+  if(!POUCE) try{ add(B.animate([{transform:"translate3d(0,-"+H+"px,0)"},{transform:"translate3d(0,0,0)"}],{pseudoElement:"::before",duration:1100,easing:fxSpring(.78,8.6),fill:"backwards"})); }catch(_){ up(B,-40,0); }
   const T=document.querySelector(".wrap.on-home>.topbar"); if(T){ up(T.querySelector(".fam-tx"),-12,300,560); T.querySelectorAll(".head-right .bell").forEach((x,i)=>up(x,-12,360+60*i,560)); }
-  add(fxA(B.querySelector(".bd-i"),[{opacity:0,transform:"translate3d(18px,56px,0) scale(.66) rotate(9deg)"},{opacity:1,offset:.22},{opacity:1,transform:"none"}],{duration:1050,delay:330,easing:E.pop}));
+  if(!POUCE) add(fxA(B.querySelector(".bd-i"),[{opacity:0,transform:"translate3d(18px,56px,0) scale(.66) rotate(9deg)"},{opacity:1,offset:.22},{opacity:1,transform:"none"}],{duration:1050,delay:330,easing:E.pop}));
   let d=400; for(const x of B.querySelectorAll(".bd-k,.bd-t,.bd-s,.bd-bt")){ up(x,26,d,680); d+=65; }
-  { const F=document.querySelector("#todayCard .fil"); if(F) try{ add(F.animate([{transform:"scaleY(0)"},{transform:"none"}],{pseudoElement:"::before",duration:900,delay:600,easing:out,fill:"backwards"})); }catch(_){} }
-  d=560; for(const x of document.querySelectorAll("#todayCard .fil>*,#setupCard:not([hidden])")){ if(x.getBoundingClientRect().top>innerHeight) break; up(x,30,d,640); d+=50; }
+  { const F=document.querySelector("#todayCard .fil"); if(F) try{ add(F.animate([{transform:"scaleY(0)"},{transform:"none"}],{pseudoElement:"::before",duration:900,delay:POUCE?320:600,easing:out,fill:"backwards"})); }catch(_){} }
+  d=POUCE?260:560; for(const x of document.querySelectorAll("#todayCard .fil>*,#setupCard:not([hidden])")){ if(x.getBoundingClientRect().top>innerHeight) break; up(x,30,d,640); d+=50; }
   if(K&&K.classList.contains("on")){ add(fxA(K,[{translate:"0 calc(100% + 60px)"},{translate:"0 0px"}],{duration:900,delay:260,easing:fxSpring(.86,8.4)}));
-    d=480; for(const x of [K.querySelector(".dk-ask"),...K.querySelectorAll(".dk-row .hz-t")]){ up(x,22,d,560); d+=40; } }
+    if(POUCE) add(fxA(K.querySelector(".dk-now.on .bd-i"),[{opacity:0,transform:"translate3d(0,26px,0) scale(.6) rotate(-10deg)"},{opacity:1,offset:.25},{opacity:1,transform:"none"}],{duration:950,delay:640,easing:E.pop}));
+    d=480; for(const x of [...K.querySelectorAll(".dk-now.on .mp"),K.querySelector(".dk-ask"),...K.querySelectorAll(".dk-row .hz-t")]){ up(x,22,d,560); d+=40; } }
   return Promise.all(A.map(a=>a.finished.catch(()=>{}))).then(()=>{ R.classList.remove("band-in"); }); }
 /* la barre d'état (heure, batterie) et le haut de page prennent la couleur du bandeau tant qu'il est dessous, puis celle du thème :
    fond de la page tirée vers le bas, theme-color sur le web, plugin NativeTabs dans l'app iPhone */
@@ -7372,8 +7421,8 @@ const DK={open:false};
 function renderDock(){ if(!FIL) return; let K=$("dock"); if(!meId()){ if(K) dockSync(); return; }
   if(!K){ const bg=el("div",{id:"dkBg","aria-hidden":"true",onclick:()=>dockSet(false)});
     const g=el("button",{type:"button",class:"dk-g","aria-label":"Toutes les applications","aria-expanded":"false",onclick:()=>{ haptic(5); if(CB.on){ cbClose(); return; } dockSet(!DK.open); }},el("i"));
-    K=el("nav",{id:"dock","aria-label":"Applications"},el("div",{class:"dk-fade","aria-hidden":"true"}),g,BAND?el("div",{class:"dk-ask"}):null,el("div",{class:"dk-row"}),el("div",{class:"dk-more"})); document.body.append(bg,K); K.querySelector(".dk-more").inert=true; dockDrag(K); cbHost();
-    addEventListener("resize",()=>{ dockMeasure(); const B=BAND&&document.querySelector("#todayCard .bd"), v=SVH_[1]; if(B&&svh()!==v) bandRoom(B); }); document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&DK.open) dockSet(false); }); }
+    K=el("nav",{id:"dock","aria-label":"Applications"},el("div",{class:"dk-fade","aria-hidden":"true"}),g,POUCE?el("div",{class:"dk-now"},el("div",{class:"dk-nw"})):null,BAND?el("div",{class:"dk-ask"}):null,el("div",{class:"dk-row"}),el("div",{class:"dk-more"})); document.body.append(bg,K); K.querySelector(".dk-more").inert=true; dockDrag(K); cbHost(); if(POUCE) mpDraw();
+    addEventListener("resize",()=>{ dockMeasure(); const B=BAND&&document.querySelector("#todayCard .bd"), v=SVH_[1]; if(B&&svh()!==v) bandRoom(B); if(POUCE) mpFit(); }); document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&DK.open) dockSet(false); }); }
   const D=hubData(), I=(()=>{ try{ return secIdent(); }catch(_){ return {}; } })(), src=I.src||((document.querySelector(".brand-logo")||{}).src)||"", sig=JSON.stringify(D.map(d=>[d.v,d.sub,d.o.badge?1:0]))+I.nom+src.length;
   if(K._sig!==sig){ K._sig=sig; const app=d=>{ const b=el("button",{type:"button",class:"hz-t","data-go":d.v,style:"--sc:"+(HUB_SC[d.v]||d.c),"aria-label":d.title+(d.sub?", "+d.sub:"")+(d.o.badge?", "+d.o.badge:""),onclick:()=>{ haptic(5); hubGo(d.v); }}), fi=el("span",{class:"hz-fi","aria-hidden":"true"});
       fi.innerHTML='<svg viewBox="0 0 24 24">'+(HUB_FI[d.v]||"")+'</svg>'; b.append(fi); if(d.o.badge) b.append(el("em",{class:"hz-dot","aria-hidden":"true"})); b.append(el("b",{text:d.title})); return b; };
@@ -7404,7 +7453,7 @@ function cxHold(b){ let tm=0, x0=0, y0=0, fired=false; const stop=()=>{ clearTim
   b.addEventListener("click",e=>{ if(fired){ fired=false; e.preventDefault(); e.stopImmediatePropagation(); } },true);
   b.addEventListener("contextmenu",e=>e.preventDefault()); }
 function renderToday(){ const w=$("todayCard"), C=$("dayCard"), H=$("dayHead"); if(!w||!C) return; w.innerHTML=""; H.innerHTML=""; const me=meId();
-  if(!S.loaded.t||!me){ if(BAND){ document.documentElement.classList.remove("bd-on"); bandBar(); } C.hidden=true; $("daySec").hidden=true; return; } C.hidden=false; $("daySec").hidden=false; if(FIL){ renderFil(w,me); return; }
+  if(!S.loaded.t||!me){ if(BAND){ document.documentElement.classList.remove("bd-on"); if(POUCE&&!me){ BD.o=BD.mk=null; mpDraw(); } bandBar(); } C.hidden=true; $("daySec").hidden=true; return; } C.hidden=false; $("daySec").hidden=false; if(FIL){ renderFil(w,me); return; }
   const td=iso(today()), t0=S.accDay||td;
   dayWeek(t0); const isT=t0===td, N=new Date(), nowM=t0<td?24*60:t0>td?-1:N.getHours()*60+N.getMinutes();
   const go=(tab,sel)=>()=>{ setTab(tab); window.scrollTo({top:0}); if(sel) setTimeout(()=>{ const e=$(sel); if(e) e.scrollIntoView({block:"start",behavior:"smooth"}); },90); };
@@ -14388,8 +14437,8 @@ window.TOUR_ALL=[
 /* (21 déc.) la même visite pour l'accueil « Le fil » */
 if(FIL) window.TOUR_ALL=[
   {sel:"#famB",t:"Ton foyer",d:"Touche « Chez les … » pour voir les membres, inviter quelqu'un ou régler le foyer : son nom, sa photo."},
-  BAND?{sel:"#dayCard",t:"Ta journée",d:"En grand, la chose du moment. Dessous, la suite jusqu'à demain, pour toi et pour les autres. Un rond vide est une chose à faire : touche-le, c'est coché."}:{sel:"#dayCard",t:"Ta journée sur un fil",d:"Événements, repas, poubelles, dans l'ordre, jusqu'à demain. Un rond vide est une chose à faire : touche-le, c'est coché."},
-  {sel:"#dock",t:"Tes applications",d:""+(BAND?"Tâches, Courses, Repas, Calendrier et Budget sont sous ton pouce. Tire vers le haut pour toutes les voir : Papiers, Maison, Activités…":"Tâches, Courses, Repas, Calendrier sont sous ton pouce. Tire vers le haut pour toutes les voir : Budget, Papiers, Maison…")},
+  BAND?{sel:"#dayCard",t:"Ta journée",d:(POUCE?"Tout ce qui est prévu, dans l'ordre, puis les jours suivants, pour toi et pour les autres.":"En grand, la chose du moment. Dessous, la suite jusqu'à demain, pour toi et pour les autres.")+" Un rond vide est une chose à faire : touche-le, c'est coché."}:{sel:"#dayCard",t:"Ta journée sur un fil",d:"Événements, repas, poubelles, dans l'ordre, jusqu'à demain. Un rond vide est une chose à faire : touche-le, c'est coché."},
+  {sel:"#dock",t:POUCE?"Sous ton pouce":"Tes applications",d:""+(POUCE?"La chose du moment avec son bouton, puis %N et tes applications. Tire vers le haut pour toutes les voir : Papiers, Maison, Activités…":BAND?"Tâches, Courses, Repas, Calendrier et Budget sont sous ton pouce. Tire vers le haut pour toutes les voir : Papiers, Maison, Activités…":"Tâches, Courses, Repas, Calendrier sont sous ton pouce. Tire vers le haut pour toutes les voir : Budget, Papiers, Maison…")},
   {sel:BAND?".dk-ask":"#dkCx",opt:true,t:"Voici %N",d:"Une seule barre pour tout. Écris ou dicte comme tu parles : « pain, lait », « dentiste jeudi 15h ». %N range tout au bon endroit, répond à tes questions et retrouve tes papiers."},
   {sel:"#bellBtn",opt:true,t:"La boîte aux lettres",d:"Ce que les autres ont fait dans le foyer, le mur pour laisser un petit mot, et les nouveautés de Cocoon. Le drapeau se lève quand il y a du nouveau."},
   {sel:"#famMe",opt:true,t:"Ton espace",d:"Ton profil, tes papiers, tes tâches perso, Cocoon Plus et les Réglages : apparence, notifications, compte."},
@@ -14829,7 +14878,7 @@ async function bootOutInner(){
   const canFly=!reduced&&!splashOn&&!wiz&&tr&&tr.width>0&&!(S.edit);
   S.entering=true; S.entT=setTimeout(entryDone,4000);
   if(splashOn&&!reduced&&logo&&$("spLogo")){ try{ await flySplash(b,logo); b.remove(); }catch(_){ b.remove(); splashIntro(); } entryDone(); return; }
-  if(!canFly){ await b.animate([{opacity:1},{opacity:0}],{duration:reduced?250:420,easing:"ease-out",fill:"forwards"}).finished; b.remove(); if(BAND&&S.tab==="accueil"&&meId()&&!document.querySelector("#todayCard .bd")) S.bandWait=true; entryDone(); return; }
+  if(!canFly){ await b.animate([{opacity:1},{opacity:0}],{duration:reduced?250:420,easing:"ease-out",fill:"forwards"}).finished; b.remove(); if(BAND&&S.tab==="accueil"&&meId()&&!document.querySelector(BDQ)) S.bandWait=true; entryDone(); return; }
   const wrap=logo.parentElement;
   b.style.pointerEvents="none";
   const fade=[{opacity:1},{opacity:1,offset:.2},{opacity:0}], fo={duration:900,easing:"cubic-bezier(.5,0,.3,1)",fill:"forwards"};
@@ -14839,7 +14888,7 @@ async function bootOutInner(){
   ringsOut(wrap);
   const W=document.querySelector(".wrap");
   /* (22 déc.) accueil avec bandeau : tout arrive ensemble (voir bandIn) */
-  if(BAND&&S.tab==="accueil"&&document.querySelector("#todayCard .bd")){ b.querySelector(".bt-bg").getAnimations().forEach(a=>a.cancel()); b.querySelector(".bt-bg").style.opacity="0"; bandBar();
+  if(BAND&&S.tab==="accueil"&&document.querySelector(BDQ)){ b.querySelector(".bt-bg").getAnimations().forEach(a=>a.cancel()); b.querySelector(".bt-bg").style.opacity="0"; bandBar();
     const fly=flyLogo(logo,target,900), end=bandIn(); await fly; try{ await logo.animate([{opacity:1},{opacity:0}],{duration:200,easing:"ease-out",fill:"forwards"}).finished; }catch(_){}
     b.remove(); bandBar(); end.then(entryDone,entryDone); return; }
   const fly=flyLogo(logo,target,980); W.classList.add("arrive");

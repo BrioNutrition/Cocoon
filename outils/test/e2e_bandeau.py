@@ -1,4 +1,4 @@
-# (22 déc.) accueil « Pastel illustré » : le bandeau montre la chose du moment, ses boutons agissent, la suivante prend la place
+# (22 déc.) accueil « Près du pouce » : la liste en haut, la chose du moment en petite barre au-dessus de Cocoony ; son bouton agit, la suivante prend la place, la toucher l'ouvre en grand
 import asyncio, subprocess, sys, os, time
 from playwright.async_api import async_playwright
 D=os.path.abspath('dist'); MOCK=open('test/mock-supabase.js').read()
@@ -19,40 +19,43 @@ async def main():
     await pg.wait_for_function('window.__fini',timeout=60000)
     await pg.wait_for_timeout(1500); await pg.evaluate("document.querySelector('#tabs .tab[data-tab=accueil]').click()"); await pg.wait_for_timeout(500)
     await pg.evaluate("document.querySelectorAll('.prem-page:not([hidden]) .pp-grab').forEach(x=>x.click())"); await pg.wait_for_timeout(700)
-    chk('bandeau affiché',await pg.is_visible('#todayCard .bd .bd-t')); chk('date sous le nom du foyer',len(await pg.inner_text('#famB .fam-dt'))>8)
-    # une tâche pour aujourd'hui, en retard : elle passe en grand
+    chk('plus de grand bandeau : la liste commence en haut',await pg.locator('#todayCard .bd').count()==0 and await pg.evaluate("document.querySelector('.fil>.fl-d').textContent===\"Aujourd'hui\"&&document.querySelector('.fil>.fl-d').getBoundingClientRect().top<150")); chk('date sous le nom du foyer',len(await pg.inner_text('#famB .fam-dt'))>8)
+    # une tâche pour aujourd'hui : sur la liste, puis dans la barre quand son tour vient
     await pg.evaluate("document.getElementById('navAdd').click()"); await pg.fill('#quickTitle',"Payer la cantine aujourd'hui"); await pg.click('#quickForm button[type=submit]'); await pg.wait_for_timeout(900)
-    t=await pg.inner_text('.bd'); print('   ',t.replace('\n',' / ')); row=await pg.locator('.fl-r.tk:has-text("cantine")').count()
-    chk('la tâche est dans le bandeau ou sur le fil',('cantine' in t)!=(row>0))
-    n=0
-    while 'cantine' not in await pg.inner_text('.bd') and n<6 and await pg.locator('.bd-bt:has-text("C\'est fait")').count(): n+=1; await pg.click('.bd-bt:has-text("C\'est fait")'); await pg.wait_for_timeout(1100)
-    if 'cantine' in await pg.inner_text('.bd'):
-      await pg.click('.bd-bt:has-text("C\'est fait")'); await pg.wait_for_timeout(1300); chk('« C\'est fait » : la suivante prend la place','cantine' not in await pg.inner_text('.bd')); chk('la tâche faite reste barrée sur le fil',await pg.locator('.fl-r.tk.done:has-text("cantine")').count()==1)
-    # la couleur va jusqu'au bord de l'écran (Safari reprend le fond de la page ou d'un élément fixe en haut), le dessous n'est jamais vide
-    chk('couleur du bandeau jusqu\'en haut',await pg.evaluate("(()=>{const T=document.getElementById('bdTop'),c=x=>getComputedStyle(x).backgroundColor;return !!T&&T.getBoundingClientRect().top===0&&c(T)===c(document.body)&&c(T)===c(document.documentElement)})()"))
-    chk('quelque chose sous le bandeau',await pg.locator('.fil .fl-r').count()>0)
+    bar=lambda:pg.inner_text('.dk-now .mp'); t=await bar(); print('   ',t.replace('\n',' / '))
+    chk('la barre est dans le tiroir, au-dessus de Cocoony',await pg.evaluate("(()=>{const m=document.querySelector('#dock .dk-now.on .mp').getBoundingClientRect(),c=document.querySelector('#secAsk').getBoundingClientRect();return m.height>50&&m.bottom<=c.top&&c.top-m.bottom<20})()"))
+    chk('la tâche est sur la liste',await pg.locator('.fl-r.tk:has-text("cantine")').count()==1)
+    n=0; fait='.mp .bd-bt:has-text("C\'est fait")'
+    while 'cantine' not in await bar() and n<6 and await pg.locator(fait).count(): n+=1; await pg.click(fait); await pg.wait_for_timeout(1100)
+    if 'cantine' in await bar():
+      await pg.click('.mp-m'); await pg.wait_for_timeout(600); g=await pg.inner_text('#mpPage'); chk('toucher la barre l\'ouvre en grand, avec ses deux boutons','cantine' in g and "C'est fait" in g and 'Demain' in g)
+      await pg.click('#mpPage .bd-bt:has-text("C\'est fait")'); await pg.wait_for_timeout(1500)
+      chk('« C\'est fait » : la fenêtre se ferme, la suivante prend la place',await pg.locator('#mpPage:not([hidden])').count()==0 and (await pg.locator('.dk-now.on .mp').count()==0 or 'cantine' not in await bar())); chk('la tâche faite reste barrée sur la liste',await pg.locator('.fl-r.tk.done:has-text("cantine")').count()==1)
+    chk('le haut de page garde la couleur du thème',await pg.evaluate("!document.getElementById('bdTop')&&!document.documentElement.classList.contains('bd-top')"))
+    chk('la liste n\'est jamais vide',await pg.locator('.fil .fl-r').count()>0)
+    await pg.evaluate("document.getElementById('navAdd').click()"); await pg.fill('#quickTitle',"Rendre les clés aujourd'hui"); await pg.click('#quickForm button[type=submit]'); await pg.wait_for_timeout(900)
     for w,h in ((393,659),(375,548),(430,932)):
-      await pg.set_viewport_size({'width':w,'height':h}); await pg.wait_for_timeout(500); g=await pg.evaluate("document.querySelector('#dock').getBoundingClientRect().top-document.querySelector('.bd').getBoundingClientRect().bottom"); chk('place pour le fil en %d x %d : %d px'%(w,h,g),g>=75)
+      await pg.set_viewport_size({'width':w,'height':h}); await pg.wait_for_timeout(500); g=await pg.evaluate("document.querySelector('#dock').getBoundingClientRect().top-document.querySelector('.fil').getBoundingClientRect().top"); chk('place pour la liste en %d x %d : %d px'%(w,h,g),g>=190)
     await pg.set_viewport_size({'width':393,'height':852}); await pg.wait_for_timeout(300)
     # le tiroir : 5 applications, le champ de Cocoony
     chk('5 applications dans la rangée',await pg.locator('#dock .dk-row .hz-t').count()==5); 
     # la barre de Cocoony : tout se passe sur place, plus de page à part
-    await pg.click('#secQ'); await pg.wait_for_timeout(450); chk('la barre s\'ouvre sur place, prête à écrire',await pg.evaluate("document.documentElement.classList.contains('cb-on')&&document.activeElement.id==='secQ'") and await pg.is_visible('#dock .cb-pl:has-text("Photo")'))
+    await pg.click('#secQ'); await pg.wait_for_timeout(450); chk('la barre du moment laisse la place à Cocoony',await pg.evaluate("document.querySelector('.dk-now').offsetHeight===0")); chk('la barre s\'ouvre sur place, prête à écrire',await pg.evaluate("document.documentElement.classList.contains('cb-on')&&document.activeElement.id==='secQ'") and await pg.is_visible('#dock .cb-pl:has-text("Photo")'))
     await pg.fill('#secQ','pain, lait'); await pg.wait_for_timeout(200); chk('elle dit ce qu\'elle a compris','Ajouter aux courses' in await pg.inner_text('.cb-r.on'))
     await pg.keyboard.press('Enter'); await pg.wait_for_selector('#secThread .acts .btn:has-text("Voir la liste")'); chk('la réponse est au même endroit',await pg.is_visible('#dock #secThread') and '2 articles' in await pg.inner_text('#secThread'))
     await pg.click('#secThread .acts .btn:has-text("Annuler")'); await pg.wait_for_timeout(500); await pg.fill('#secQ','qui doit quoi ?'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(1300); chk('une question reçoit sa réponse',await pg.locator('#secThread .sec-row.bot').count()==2 and await pg.locator('#secThread .typing').count()==0)
     await pg.click('#cbX'); await pg.wait_for_timeout(450); chk('× la referme',await pg.evaluate("!document.documentElement.classList.contains('cb-on')&&!document.getElementById('secQ').value"))
     await pg.click('#dock .hz-t[data-go=repas]'); await pg.wait_for_timeout(500); chk('la même barre en bas des autres pages',await pg.is_visible('#tabs #secQ')); await pg.fill('#secQ','budget'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(500); chk('« budget » ouvre le budget',await pg.is_visible('section[data-view=budget]'))
-    await pg.evaluate("document.querySelector('#tabs .tab[data-tab=accueil]').click()"); await pg.wait_for_timeout(500); chk('haut de page à la couleur du bandeau',await pg.evaluate("document.documentElement.classList.contains('bd-top')&&document.getElementById('cxTc').content===document.documentElement.style.getPropertyValue('--bdc')"))
+    await pg.evaluate("document.querySelector('#tabs .tab[data-tab=accueil]').click()"); await pg.wait_for_timeout(500); chk('de retour sur l\'accueil : la barre du moment est là',await pg.is_visible('.dk-now.on .mp'))
     await pg.click('#dock .hz-t[data-go=courses]'); await pg.wait_for_timeout(500); chk('ailleurs : couleur du thème',await pg.evaluate("!document.documentElement.classList.contains('bd-top')&&/^#(1D1C29|F6F5FB)$/i.test(document.getElementById('cxTc').content)"))
-    # relance : le logo se pose, le bandeau est là
+    # relance : le logo se pose, tout est là
     if os.environ.get('IMG'):
       await pg.evaluate("document.querySelector('#tabs .tab[data-tab=accueil]').click()"); await pg.wait_for_timeout(300); await pg.screenshot(path=os.environ['IMG']+'/r0.png'); await pg.reload(); T=time.time()
       for i in range(26): await pg.screenshot(path=os.environ['IMG']+'/r%d.png'%(i+1)); print('   %d %.2fs'%(i+1,time.time()-T),end=''); await pg.wait_for_timeout(60)
       print()
     else: await pg.reload(); await pg.wait_for_timeout(4500)
-    chk('arrivée terminée : bandeau, fil et tiroir en place',await pg.evaluate("!document.documentElement.classList.contains('band-in')&&!document.getElementById('boot')&&document.querySelectorAll('.fil .fl-r').length>0&&document.getElementById('dock').classList.contains('on')&&document.querySelector('#dock .dk-row .hz-t').getBoundingClientRect().bottom<=innerHeight&&[...document.querySelectorAll('.bd>*,.fil>.fl-r')].every(x=>+getComputedStyle(x).opacity>.3)"))
-    chk('après relance : bandeau affiché',await pg.is_visible('#todayCard .bd .bd-t')); chk('aucune erreur',not errs); print(errs[:3])
+    chk('arrivée terminée : liste, barre et tiroir en place',await pg.evaluate("!document.documentElement.classList.contains('band-in')&&!document.getElementById('boot')&&document.querySelectorAll('.fil .fl-r').length>0&&document.getElementById('dock').classList.contains('on')&&document.querySelector('#dock .dk-row .hz-t').getBoundingClientRect().bottom<=innerHeight&&[...document.querySelectorAll('.dk-now.on .mp>*,.fil>.fl-r')].every(x=>+getComputedStyle(x).opacity>.3)"))
+    chk('après relance : la barre du moment est là',await pg.is_visible('.dk-now.on .mp-x b')); chk('aucune erreur',not errs); print(errs[:3])
     await b.close()
 try: asyncio.run(main())
 finally: srv.kill()
