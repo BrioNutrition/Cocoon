@@ -28,6 +28,12 @@ async def main():
     while 'cantine' not in await pg.inner_text('.bd') and n<6 and await pg.locator('.bd-bt:has-text("C\'est fait")').count(): n+=1; await pg.click('.bd-bt:has-text("C\'est fait")'); await pg.wait_for_timeout(1100)
     if 'cantine' in await pg.inner_text('.bd'):
       await pg.click('.bd-bt:has-text("C\'est fait")'); await pg.wait_for_timeout(1300); chk('« C\'est fait » : la suivante prend la place','cantine' not in await pg.inner_text('.bd')); chk('la tâche faite reste barrée sur le fil',await pg.locator('.fl-r.tk.done:has-text("cantine")').count()==1)
+    # la couleur va jusqu'au bord de l'écran (Safari reprend le fond de la page ou d'un élément fixe en haut), le dessous n'est jamais vide
+    chk('couleur du bandeau jusqu\'en haut',await pg.evaluate("(()=>{const T=document.getElementById('bdTop'),c=x=>getComputedStyle(x).backgroundColor;return !!T&&T.getBoundingClientRect().top===0&&c(T)===c(document.body)&&c(T)===c(document.documentElement)})()"))
+    chk('quelque chose sous le bandeau',await pg.locator('.fil .fl-r').count()>0)
+    for w,h in ((393,659),(375,548),(430,932)):
+      await pg.set_viewport_size({'width':w,'height':h}); await pg.wait_for_timeout(500); g=await pg.evaluate("document.querySelector('#dock').getBoundingClientRect().top-document.querySelector('.bd').getBoundingClientRect().bottom"); chk('place pour le fil en %d x %d : %d px'%(w,h,g),g>=75)
+    await pg.set_viewport_size({'width':393,'height':852}); await pg.wait_for_timeout(300)
     # le tiroir : 5 applications, le champ de Cocoony
     chk('5 applications dans la rangée',await pg.locator('#dock .dk-row .hz-t').count()==5); 
     # la barre de Cocoony : tout se passe sur place, plus de page à part
@@ -45,6 +51,7 @@ async def main():
       for i in range(26): await pg.screenshot(path=os.environ['IMG']+'/r%d.png'%(i+1)); print('   %d %.2fs'%(i+1,time.time()-T),end=''); await pg.wait_for_timeout(60)
       print()
     else: await pg.reload(); await pg.wait_for_timeout(4500)
+    chk('arrivée terminée : bandeau, fil et tiroir en place',await pg.evaluate("!document.documentElement.classList.contains('band-in')&&!document.getElementById('boot')&&document.querySelectorAll('.fil .fl-r').length>0&&document.getElementById('dock').classList.contains('on')&&document.querySelector('#dock .dk-row .hz-t').getBoundingClientRect().bottom<=innerHeight&&[...document.querySelectorAll('.bd>*,.fil>.fl-r')].every(x=>+getComputedStyle(x).opacity>.3)"))
     chk('après relance : bandeau affiché',await pg.is_visible('#todayCard .bd .bd-t')); chk('aucune erreur',not errs); print(errs[:3])
     await b.close()
 try: asyncio.run(main())

@@ -5137,7 +5137,7 @@ html[data-theme].acc-fil:root body .wrap.on-home .brand,html[data-theme].acc-fil
 html[data-theme].acc-fil:root body .wrap.on-home #dayCard{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin-top:-4px!important;overflow:visible!important}
 html.acc-fil body .wrap.on-home{padding-bottom:calc(168px + env(safe-area-inset-bottom,0px))!important}
 .fil{position:relative;--red:#FF453A}
-.fil:before{content:"";position:absolute;left:58px;top:14px;bottom:14px;width:2px;border-radius:2px;background:var(--sunk)}
+.fil:before{content:"";transform-origin:50% 0;position:absolute;left:58px;top:14px;bottom:14px;width:2px;border-radius:2px;background:var(--sunk)}
 html[data-theme="light"] .fil:before{background:#E0DDEE}
 .fl-r{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:44px 30px minmax(0,1fr);align-items:start;width:100%;margin-bottom:15px}
 .fl-h{font:600 14px/26px var(--f-body);color:var(--muted);font-variant-numeric:tabular-nums}
@@ -5181,7 +5181,7 @@ html[data-theme="light"].acc-fil:root body .wrap.on-home .fl-free{--pk:#fff}
 /* le tiroir */
 #dkBg{position:fixed;inset:0;z-index:21;background:rgba(10,9,18,.55);opacity:var(--p,0);pointer-events:none;transition:opacity .38s cubic-bezier(.2,.8,.2,1)}#dkBg.on{pointer-events:auto}#dkBg.drag{transition:none}
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:22;max-width:736px;margin:0 auto;box-sizing:border-box;padding:0 10px calc(10px + env(safe-area-inset-bottom,0px));touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
-  transform:translate3d(0,calc((1 - var(--p,0)) * var(--dh,172px)),0);translate:0 calc(100% + 60px);visibility:hidden;transition:transform .42s cubic-bezier(.22,1,.3,1),translate .32s cubic-bezier(.4,0,.6,1),visibility 0s .32s}
+  transform:translate3d(0,calc((1 - var(--p,0)) * var(--dh,172px)),0);translate:0 calc(100% + 60px);visibility:hidden;background:var(--surface);border-radius:30px 30px 0 0;transition:transform .42s cubic-bezier(.22,1,.3,1),translate .32s cubic-bezier(.4,0,.6,1),visibility 0s .32s}
 #dock.on{translate:0 calc(-1*var(--kbx,0px));visibility:visible;transition:transform .42s cubic-bezier(.22,1,.3,1),translate .45s cubic-bezier(.2,1,.3,1),visibility 0s}
 #dock.drag{transition:none}
 html.nav-off #dock{translate:0 calc(100% + 60px);pointer-events:none;transition:translate .32s cubic-bezier(.4,0,.6,1)}
@@ -5205,7 +5205,11 @@ html.dk-home .toast{bottom:calc(142px + env(safe-area-inset-bottom,0px));z-index
 .bx-mur .mur-f{background:var(--surface)}
 @media (prefers-reduced-motion:reduce){#dock,#dock.on,#dkBg,.dk-more,.fl-ck,.fl-ck:after,.fl-chev{transition:none}}
 /* ===== (22 déc., style A d'Angel) accueil « Pastel illustré » : grand bandeau pastel = la chose du moment (html.acc-band, voir la constante BAND) ===== */
-html[data-theme].acc-band.bd-top:root{background:var(--bdc)!important}html.acc-band body{margin:0}html.acc-band.bd-top body{min-height:100dvh}
+html.acc-band body{margin:0}html.acc-band.bd-top body{min-height:100dvh}
+/* (22 déc., Angel : « une délimitation en haut ») la couleur du bandeau va jusqu'au bord de l'écran. Safari récent ignore theme-color : il reprend la couleur de fond
+   de la page (body) ou d'un élément fixe collé en haut. body porte donc la couleur du bandeau sous un aplat au fond du thème, et #bdTop (6 px, fixe) la répète tout en haut. */
+html[data-theme].acc-band.bd-top:not(#_):root{background:var(--bdc)!important}html[data-theme].acc-band.bd-top:not(#_):root body{background:linear-gradient(var(--bg),var(--bg)) var(--bdc)!important}
+#bdTop{position:fixed;left:0;right:0;top:0;height:6px;z-index:1;background-color:var(--bdc);transition:background-color .36s cubic-bezier(.3,0,.2,1)}
 @media (min-width:760px){html.acc-band{overflow-x:clip}}
 html[data-theme].acc-band:root body .wrap.on-home>header.head{display:none!important}
 html[data-theme].acc-band:root body .wrap.on-home .topbar{margin-bottom:0!important;position:relative;z-index:2}
@@ -5233,12 +5237,19 @@ html.acc-band.bd-on .wrap.on-home #bellBtn .n,html.acc-band.bd-on .wrap.on-home 
 .bd-bt:first-child{background:#1C1B2E;color:#fff}.bd-bt.ok{background:#1F8F55 var(--ck-ok) center/22px no-repeat!important;color:transparent!important}.bd-bt:disabled{cursor:default}
 .bd-bt:focus-visible{outline:2.5px solid #1C1B2E;outline-offset:3px}
 .bd-sm{padding-top:30px}.bd-sm .bd-t{max-width:12.5em}
+.bd-c{padding:6px 0 22px;margin-bottom:22px}.bd-c .bd-i{position:absolute;z-index:-1;right:-6px;top:4px;width:min(132px,34vw);margin:0}.bd-c .bd-k,.bd-c .bd-t,.bd-c .bd-s{max-width:calc(100% - min(124px,32vw))}.bd-c .bd-b{margin-top:16px}
+/* rien au programme : trois choses à préparer, rond en pointillés = pas encore fait */
+.fl-plus{width:26px;height:26px;border-radius:50%;box-sizing:border-box;border:2px dashed color-mix(in srgb,var(--sc) 75%,transparent);display:grid;place-items:center}.fl-plus svg{width:12px;height:12px;fill:none;stroke:var(--sc);stroke-width:3.4;stroke-linecap:round}
+.fl-r.fl-sug{grid-template-columns:30px minmax(0,1fr)}.fl-sug>.fl-h{display:none}.fil:has(>.fl-sug):before{display:none}.wrap:has(#setupCard.stb:not([hidden])) .fl-sug{display:none}
+@media (max-height:620px){#dock .hz-fi{width:46px;height:46px;border-radius:15px}.dk-ask{margin-bottom:9px}}
 @media (max-width:350px){.bd-bt{padding:0 16px;font-size:15px}}@media (max-height:620px){.bd{padding-top:0}.bd-i{width:17dvh}.bd-b{margin-top:14px}}
 /* le fil sous le bandeau : une photo de la personne concernée à droite */
 .fl-r.wav{grid-template-columns:44px 30px minmax(0,1fr) auto}.fl-av{display:flex;padding-left:10px}.fl-av .av{width:28px;height:28px;font-size:13px;margin-left:-8px;box-shadow:0 0 0 2px var(--bg)}.fl-av .av:first-child{margin-left:0}
 .dk-ask{margin:2px 4px 13px}
 html.acc-band.dk-home .toast{bottom:calc(208px + env(safe-area-inset-bottom,0px))}
 html.native-tabs.bd-top body::after{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* pendant l'arrivée, c'est bandIn qui fait monter le tiroir */
+html.band-in #dock,html.band-in #dock.on{transition:none}
 @media (prefers-reduced-motion:reduce){.bd-sw:before,.bd-sw>*{animation:none}}
 
 /* ---------- La barre de Cocoony (22 déc., Angel : plus de page Cocoony, la barre fait tout sur place) ----------
@@ -7084,12 +7095,12 @@ function adFree(me,mineT,hm,hl){ const t1=iso((T0=>new Date(T0.getFullYear(),T0.
   D.append(el("div",{class:"adf-qa"},el("button",{type:"button",text:"＋ Une tâche",onclick:()=>openTaskSheet()}),el("button",{type:"button",text:"＋ Un événement",onclick:()=>fabAct("agenda")})));
   return D; }
 /* ce qu'il y a dans la journée t0 (événements, repas, poubelles, activités, anniversaires, événements spéciaux), dans l'ordre des heures */
-function dayEvs(t0,me,all){ const av=ids=>(ids||[]).filter(id=>id&&id!==me&&id!=="tous"&&membres().some(m=>m.id===id)); const nm=id=>id&&membre(id).nom?(id===me?"toi":membre(id).nom):null;
+function dayEvs(t0,me,all){ const av=ids=>(Array.isArray(ids)?ids:ids?[ids]:[]).filter(id=>id&&id!==me&&id!=="tous"&&membres().some(m=>m.id===id)); const nm=id=>id&&membre(id).nom?(id===me?"toi":membre(id).nom):null;
   const go=tab=>()=>{ setTab(tab); window.scrollTo({top:0}); };
   const hm=h=>{ const m=/^(\d{1,2}):(\d{2})/.exec(h||""); return m?+m[1]*60+ +m[2]:null; }, hl=m=>Math.floor(m/60)+"h"+(m%60?String(m%60).padStart(2,"0"):"");
   const ev=[];
   for(const r of (S.rdvs||[])) if(r.date===t0&&!r.fait&&(all||!r.pour||!r.pour.length||r.pour.includes(me)||r.pour.includes("tous"))){ const m=hm(r.heure), oth=!(!r.pour||!r.pour.length||r.pour.includes(me)||r.pour.includes("tous"));
-    ev.push({r,oth,av:av(r.pour),lieu:r.lieu||"",k:"rendez-vous",m:m==null?9*60:m,h:m==null?"":hl(m),t:r.titre,s:[r.lieu,r.heureFin?"jusqu'à "+heureTxt(r.heureFin):null].filter(Boolean).join(" · ")||"Événement",c:"#8FB8FF",end:hm(r.heureFin)||(m==null?null:m+60),fn:()=>{ S.agDay=t0; setTab("agenda"); window.scrollTo({top:0}); }}); }
+    ev.push({r,oth,av:av(r.pour),lieu:r.lieu||"",k:"rendez-vous",m:m==null?9*60:m,h:m==null?"":hl(m),t:r.titre||"Événement",s:[r.lieu,r.heureFin?"jusqu'à "+heureTxt(r.heureFin):null].filter(Boolean).join(" · ")||"Événement",c:"#8FB8FF",end:hm(r.heureFin)||(m==null?null:m+60),fn:()=>{ S.agDay=t0; setTab("agenda"); window.scrollTo({top:0}); }}); }
   const MS={matin:[8*60,"Petit-déj","#E9A86B"],midi:[12*60+30,"Déjeuner","#6FA8DC"],soir:[19*60+30,"Repas","#E0B21C"]};
   for(const sl of ["matin","midi","soir"]){ const m=(S.repas||[]).find(r=>r.date===t0&&r.slot===sl&&r.plat); if(!m) continue; const c=nm(m.cuisine), v=nm(m.vaisselle), bits=[];
     if(c) bits.push(c==="toi"?"tu cuisines":c+" cuisine"); if(v) bits.push(v==="toi"?"tu fais la vaisselle":v+" fait la vaisselle");
@@ -7256,15 +7267,21 @@ function bandPick(L,nowM,open){ const rem=e=>!!(e.r&&e.r.rappel), act=e=>!!e.b||
 const bandSay=a=>{ const s=a.filter(Boolean).join(", "); return s.charAt(0).toUpperCase()+s.slice(1); };
 const BD={next:1441,day:"",key:"",bg:"",kick:null};
 /* le bandeau : {key, ill:[dessin, fond, couvercle], when:minute=>texte, t, s, bs:[boutons], sm:petit (rien de prévu)} */
-function bandEl(o){ const K=HIL[o.ill[0]]||HIL.cal, hb=o.ill[1]||K[0], sw=BD.key&&BD.key!==o.key&&BD.act, kick=el("p",{class:"bd-k"}), h=el("div",{class:"bd-t",role:"heading","aria-level":"1",text:o.t});
+function bandEl(o){ const K=HIL[o.ill[0]]||HIL.cal, hb=o.ill[1]||K[0], sw=BD.key&&BD.key!==o.key&&(BD.act||performance.now()-(S.bandT||-1e5)<8000), kick=el("p",{class:"bd-k"}), h=el("div",{class:"bd-t",role:"heading","aria-level":"1",text:o.t});
   const B=el("div",{class:"bd"+(o.sm?" bd-sm":"")+(sw?" bd-sw":"")}); B.style.setProperty("--hb",hb); if(sw) B.style.setProperty("--hb0",BD.bg); { const c=o.ill[2]||(o.ill[0]==="bin"?"#FFC02E":""); if(c) B.style.setProperty("--ic",c); }
   if(!o.sm){ const i=el("div",{class:"bd-i","aria-hidden":"true"}); i.innerHTML='<svg viewBox="0 0 300 260">'+K[1].replace("#J#",String(parse(o.day||iso(today())).getDate()))+'</svg>'; BD.kick=m=>{ kick.textContent=o.when(m); }; B.append(i,kick); } else BD.kick=null;
   B.append(h); if(o.s) B.append(el("p",{class:"bd-s",text:o.s})); if(o.bs&&o.bs.length) B.append(el("div",{class:"bd-b"},...o.bs));
   BD.key=o.key; BD.bg=hb; BD.act=false; document.documentElement.style.setProperty("--bdc",hb); document.documentElement.classList.add("bd-on");
-  if(window.ResizeObserver){ let w0=0; new ResizeObserver(()=>{ const w=h.clientWidth; if(!w||w===w0) return; w0=w; bandFit(h); }).observe(h); } return B; }
+  if(window.ResizeObserver){ let w0=0; new ResizeObserver(()=>{ const w=h.clientWidth; if(!w||w===w0) return; bandRoom(B); w0=h.clientWidth; }).observe(h); } return B; }
 /* le titre sur une ligne si possible (44 → 36), sinon sur deux (36 → 26) */
 function bandFit(h){ const set=n=>{ h.style.fontSize=n+"px"; }, lines=n=>Math.round(h.offsetHeight/(n*1.04)), over=()=>h.scrollWidth>h.clientWidth+1;
   for(const n of [44,41,38,36]){ set(n); if(!over()&&lines(n)<=1) return; } for(const n of [36,34,32,30,28]){ set(n); if(!over()&&lines(n)<=2) return; } set(26); }
+/* de la place pour le fil : si le bandeau et le tiroir laissent moins de trois lignes entre eux (Safari avec ses barres, petits iPhone), le dessin passe à côté du titre.
+   Hauteur = 100svh : elle ne bouge pas quand les barres de Safari se replient, donc le bandeau ne change pas de forme en route. */
+let SVH_=["",0]; const svh=()=>{ const k=innerWidth+"x"+innerHeight; if(SVH_[0]!==k){ const p=el("div",{style:"position:fixed;top:0;height:100vh;height:100svh;visibility:hidden"}); document.body.append(p); SVH_=[k,p.offsetHeight||innerHeight]; p.remove(); } return SVH_[1]; };
+function bandRoom(B){ const h=B.querySelector(".bd-t"); if(!h||!h.clientWidth) return; B.classList.remove("bd-c"); bandFit(h); if(B.classList.contains("bd-sm")) return;
+  const K=$("dock"), kh=K&&K.offsetHeight?K.offsetHeight-(K._dh||0):192; let y=B.offsetHeight; for(let n=B;n;n=n.offsetParent) y+=n.offsetTop;
+  if(svh()-kh-y<128){ B.classList.add("bd-c"); bandFit(h); } }
 /* bouton du bandeau ; o.do = action qui range la chose : le bouton passe au vert, puis la suivante prend la place */
 function bandBt(t,fn,o){ const b=el("button",{type:"button",class:"bd-bt",text:t}); b.addEventListener("click",async()=>{ if(!o){ haptic(5); fn(b); return; } if(!S.db||!needMe()||b.disabled) return;
     const all=[...b.parentNode.children]; all.forEach(x=>{ x.disabled=true; }); if(o.ok){ b.classList.add("ok"); } haptic(12); BD.act=true;
@@ -7293,28 +7310,57 @@ function renderBand(w,me,X){ const {td,nowM,plus,tm,ev,F,TM,AD,past,cur,up,dz,op
     o={key:"t"+t.id,ill:[hilTxt(t.titre)||HIL_CAT[t.cat]||"clip"],day:td,when:()=>n>0?"En retard "+(n===1?"d'un jour":"de "+n+" jours"):"À faire aujourd'hui",t:t.titre,s:bandSay([by]),
       bs:[bandBt("C'est fait",async()=>{ await completeTask(t); },{ok:1}),bandBt("Demain",async()=>{ await colFor(t).doc(t.id).update({echeance:iso(dn)}); toast("« "+esc(t.titre)+" » reportée à demain."); },{})]}; }
   else { const had=TM.some(e=>!e.oth)||done0.length; o={key:"vide"+td,sm:true,ill:["clip","#FFE6A8"],t:had?"Plus rien de prévu pour toi aujourd'hui.":"Rien de prévu pour toi aujourd'hui.",bs:[bandBt("＋ Une tâche",()=>openTaskSheet()),bandBt("＋ Un événement",()=>fabAct("agenda"))]}; }
-  const B=bandEl(o); if(BD.kick) BD.kick(nowM); w.append(B);
-  /* --- le fil d'aujourd'hui, sans la chose du bandeau --- */
-  const no=e=>e!==H;
-  for(const e of AD.filter(no)) F.append(rEv(e,{}));
-  if(dz.length) F.append(line({nd:disc("documents"),t:dz.length>1?dz.length+" papiers expirent cette semaine":dz[0].titre+" expire "+dueLabel(dz[0].expire),s:"",fn:dz.length>1?go("documents"):()=>goDoc(dz[0])}));
-  for(const e of cur.filter(no)) F.append(rEv(e,{on:true})); for(const e of up.filter(no)) F.append(rEv(e,{tick:true}));
+  const B=bandEl(o); if(BD.kick) BD.kick(nowM); w.append(B,F);
+  /* --- le fil d'aujourd'hui, sans la chose du bandeau. put : une donnée bancale ne vide jamais tout l'écran, elle est juste sautée --- */
+  const no=e=>e!==H, put=f=>{ try{ const x=f(); if(x) F.append(x); }catch(er){ console.error(er); } }, pl=(n,t)=>n+" "+t+(n>1?"s":""), rows=()=>F.querySelectorAll(".fl-r").length;
+  const rMore=n=>line({nd:el("i",{class:"fl-dots","aria-hidden":"true",text:"…"}),t:n+" autre"+(n>1?"s":"")+" tâche"+(n>1?"s":""),cls:"more",fn:go("foyer")});
+  /* les listes de courses à faire : le jour prévu, sinon « Sans date » */
+  const LS=clActives().map(l=>[l,cItemsOf(l.id).filter(i=>!i.fait).length]).filter(x=>x[1]>0);
+  const rList=([l,n])=>line({nd:disc("courses"),t:l.titre||"Liste de courses",s:[pl(n,"article")+" à prendre",l.lieu].filter(Boolean).join(" · "),av:l.qui&&l.qui!==me&&membre(l.qui).nom?[l.qui]:null,fn:()=>{ setTab("courses"); window.scrollTo({top:0}); setTimeout(()=>openCList(l.id),120); }});
+  for(const e of AD.filter(no)) put(()=>rEv(e,{}));
+  if(dz.length) put(()=>line({nd:disc("documents"),t:dz.length>1?dz.length+" papiers expirent cette semaine":dz[0].titre+" expire "+dueLabel(dz[0].expire),s:"",fn:dz.length>1?go("documents"):()=>goDoc(dz[0])}));
+  for(const e of cur.filter(no)) put(()=>rEv(e,{on:true})); for(const e of up.filter(no)) put(()=>rEv(e,{tick:true}));
+  for(const x of LS) if(x[0].date&&x[0].date<=td) put(()=>rList(x));
   { const op=open0.filter(t=>t!==HT), all=op.concat(done0).sort(sortOpen), T=all.length<=8?all:op.slice(0,7), more=op.length-T.filter(t=>!t.fait).length;
-    for(const t of T) F.append(rTask(t,td)); if(more>0) F.append(line({nd:el("i",{class:"fl-dots","aria-hidden":"true",text:"…"}),t:more+" autre"+(more>1?"s":"")+" tâche"+(more>1?"s":""),cls:"more",fn:go("foyer")})); }
-  if(past.length){ const op=!!S.adEarly, ch=el("i",{class:"fl-chev"+(op?" on":""),"aria-hidden":"true"}); ch.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg>';
-    F.append(el("button",{type:"button",class:"fl-r fold","aria-expanded":String(op),"aria-label":"Plus tôt : "+past.map(ttl).join(", "),onclick:()=>{ S.adEarly=!S.adEarly; haptic(5); renderToday(); }},el("span",{class:"fl-h"}),el("span",{class:"fl-nd"},ch),el("span",{class:"fl-c"},el("b",{text:op?"Plus tôt":past.map(ttl).join(", ")}))));
-    if(op) for(const e of past) F.append(rEv(e,{past:true,tick:true})); }
-  /* --- demain, sinon le prochain jour de la semaine où il y a quelque chose --- */
-  for(let k=1;k<=7;k++){ const d=plus(k), E=dayEvs(d,me,true).filter(e=>!(H&&hd===d&&ttl(e)===ttl(H)&&e.m===H.m)), T=allTasks().filter(t=>!t.fait&&t.echeance===d&&mineT(t)).sort(sortOpen); if(!E.length&&!T.length) continue;
+    for(const t of T) put(()=>rTask(t,td)); if(more>0) put(()=>rMore(more)); }
+  if(past.length) put(()=>{ const op=!!S.adEarly, ch=el("i",{class:"fl-chev"+(op?" on":""),"aria-hidden":"true"}); ch.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg>';
+    return el("button",{type:"button",class:"fl-r fold","aria-expanded":String(op),"aria-label":"Plus tôt : "+past.map(ttl).join(", "),onclick:()=>{ S.adEarly=!S.adEarly; haptic(5); renderToday(); }},el("span",{class:"fl-h"}),el("span",{class:"fl-nd"},ch),el("span",{class:"fl-c"},el("b",{text:op?"Plus tôt":past.map(ttl).join(", ")}))); });
+  if(past.length&&S.adEarly) for(const e of past) put(()=>rEv(e,{past:true,tick:true}));
+  /* --- la suite (22 déc., Angel : « rien sur l'écran en dessous ») : demain, puis les jours d'après où il y a quelque chose, jusqu'à avoir 6 lignes (4 jours au plus,
+     2 mois devant), les tâches et listes sans date juste après la semaine ; plus loin, seulement ce qui est à part : événements, anniversaires, tâches, listes (plus les repas, poubelles ni activités de chaque semaine) --- */
+  const day=(d,far)=>{ try{ if(far&&!(S.rdvs||[]).some(r=>r.date===d&&!r.fait)&&!(S.evs||[]).some(e=>e.debut===d)&&!annivOn(d).length) return []; return dayEvs(d,me,true).filter(e=>(!e.evt||e.evt.debut===d)&&!(far&&(e.rp||e.b||e.lo))); }catch(er){ console.error(er); return []; } };
+  let nd=0; const days=(a,z)=>{ for(let k=a;k<=z&&nd<4&&(!nd||rows()<6);k++){ const d=plus(k), E=day(d,k>7).filter(e=>!(H&&hd===d&&ttl(e)===ttl(H)&&e.m===H.m)), T=allTasks().filter(t=>!t.fait&&t.echeance===d&&mineT(t)).sort(sortOpen), C=LS.filter(x=>x[0].date===d); if(!E.length&&!T.length&&!C.length) continue; nd++;
     F.append(el("h2",{class:"fl-d",text:k===1?"Demain":parse(d).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase())}));
-    for(const e of E){ if(e.k==="événement"&&k===1) e.s=e.s.replace("Commence aujourd'hui","Commence demain"); F.append(rEv(e,{})); }
-    for(const t of T.slice(0,4)) F.append(rTask(t,d)); if(T.length>4) F.append(line({nd:el("i",{class:"fl-dots","aria-hidden":"true",text:"…"}),t:(T.length-4)+" autre"+(T.length>5?"s":"")+" tâche"+(T.length>5?"s":""),cls:"more",fn:go("foyer")})); break; }
-  if(F.childElementCount) w.append(F);
-  const nx=TM.flatMap(e=>[e.m-180,e.m-90,e.m-60,e.m-20,e.m,e.m+30,e.m+46,e.m+91,e.end||e.m+60]).filter(x=>x>nowM); BD.next=nx.length?Math.min(...nx):1441; BD.day=td; bandBar(); }
+    for(const e of E){ if(e.k==="événement"&&k===1) e.s=e.s.replace("Commence aujourd'hui","Commence demain"); else if(e.k==="événement") e.s=e.s.replace("Commence aujourd'hui · ","").replace("Commence aujourd'hui",""); put(()=>rEv(e,{})); }
+    for(const x of C) put(()=>rList(x)); for(const t of T.slice(0,4)) put(()=>rTask(t,d)); if(T.length>4) put(()=>rMore(T.length-4)); } };
+  days(1,7);
+  { const U=allTasks().filter(t=>!t.fait&&!t.echeance&&mineT(t)).sort((a,b)=>(b.creeLe||0)-(a.creeLe||0)), C=LS.filter(x=>!x[0].date); if(U.length||C.length){ F.append(el("h2",{class:"fl-d",text:"Sans date"}));
+    for(const x of C) put(()=>rList(x)); const n=U.length<=4?U.length:3; for(const t of U.slice(0,n)) put(()=>rTask(t,td)); if(U.length>n) put(()=>rMore(U.length-n)); } }
+  days(8,60);
+  /* vraiment rien nulle part : de quoi préparer la suite (caché tant que « Pour bien démarrer » est là) */
+  if(!rows()){ const nd=k=>{ const i=el("i",{class:"fl-plus",style:"--sc:"+HUB_SC[k],"aria-hidden":"true"}); i.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>'; return i; }, dm=nowM>=21*60, ds=dm?D1:td;
+    for(const [k,t,fn] of [repasOf(ds,"soir")?null:["repas","Choisir le repas de "+(dm?"demain soir":"ce soir"),()=>openRepas(ds,"soir")],["courses","Faire une liste de courses",()=>fabAct("courses")],["budget","Noter une dépense",()=>{ setTab("budget"); window.scrollTo({top:0}); setTimeout(()=>$("bAddDep").click(),160); }]].filter(Boolean)) put(()=>line({nd:nd(k),t,cls:"fl-sug",fn})); }
+  if(!F.childElementCount) F.remove();
+  const nx=TM.flatMap(e=>[e.m-180,e.m-90,e.m-60,e.m-20,e.m,e.m+30,e.m+46,e.m+91,e.end||e.m+60]).filter(x=>x>nowM); BD.next=nx.length?Math.min(...nx):1441; BD.day=td; bandRoom(B); bandBar(); if(S.bandWait){ S.bandWait=false; bandIn(); } }
+/* ---------- L'arrivée dans l'app (22 déc., Angel : « le bas s'affiche direct et le haut pop d'un coup, fais une animation jolie ») ----------
+   Une fois par lancement, sur le même fond que l'écran de lancement : le bandeau descend du haut comme un rideau pendant que le logo file vers sa place, le dessin rebondit,
+   les textes montent l'un après l'autre, puis le fil, et le tiroir monte du bas en même temps. Seulement transform et opacity. Renvoie la fin de tout. */
+function bandIn(){ const B=document.querySelector("#todayCard .bd"), K=$("dock"), R=document.documentElement; S.bandT=performance.now(); if(!B||FX_RM()){ window.__tabsHold=false; dockSync(); return Promise.resolve(); }
+  const A=[], add=a=>{ if(a) A.push(a); }, E=fxE(), out="cubic-bezier(.16,1,.3,1)", up=(e,y,dl,du)=>{ if(e) add(fxA(e,[{opacity:0,transform:"translate3d(0,"+y+"px,0)"},{opacity:getComputedStyle(e).opacity,transform:"none"}],{duration:du||640,delay:dl,easing:out})); };
+  const H=B.getBoundingClientRect().bottom+30; R.classList.add("band-in"); window.__tabsHold=false; dockSync();
+  try{ add(B.animate([{transform:"translate3d(0,-"+H+"px,0)"},{transform:"translate3d(0,0,0)"}],{pseudoElement:"::before",duration:1100,easing:fxSpring(.78,8.6),fill:"backwards"})); }catch(_){ up(B,-40,0); }
+  const T=document.querySelector(".wrap.on-home>.topbar"); if(T){ up(T.querySelector(".fam-tx"),-12,300,560); T.querySelectorAll(".head-right .bell").forEach((x,i)=>up(x,-12,360+60*i,560)); }
+  add(fxA(B.querySelector(".bd-i"),[{opacity:0,transform:"translate3d(18px,56px,0) scale(.66) rotate(9deg)"},{opacity:1,offset:.22},{opacity:1,transform:"none"}],{duration:1050,delay:330,easing:E.pop}));
+  let d=400; for(const x of B.querySelectorAll(".bd-k,.bd-t,.bd-s,.bd-bt")){ up(x,26,d,680); d+=65; }
+  { const F=document.querySelector("#todayCard .fil"); if(F) try{ add(F.animate([{transform:"scaleY(0)"},{transform:"none"}],{pseudoElement:"::before",duration:900,delay:600,easing:out,fill:"backwards"})); }catch(_){} }
+  d=560; for(const x of document.querySelectorAll("#todayCard .fil>*,#setupCard:not([hidden])")){ if(x.getBoundingClientRect().top>innerHeight) break; up(x,30,d,640); d+=50; }
+  if(K&&K.classList.contains("on")){ add(fxA(K,[{translate:"0 calc(100% + 60px)"},{translate:"0 0px"}],{duration:900,delay:260,easing:fxSpring(.86,8.4)}));
+    d=480; for(const x of [K.querySelector(".dk-ask"),...K.querySelectorAll(".dk-row .hz-t")]){ up(x,22,d,560); d+=40; } }
+  return Promise.all(A.map(a=>a.finished.catch(()=>{}))).then(()=>{ R.classList.remove("band-in"); }); }
 /* la barre d'état (heure, batterie) et le haut de page prennent la couleur du bandeau tant qu'il est dessous, puis celle du thème :
    fond de la page tirée vers le bas, theme-color sur le web, plugin NativeTabs dans l'app iPhone */
 function bandBar(){ if(!BAND) return; const R=document.documentElement, b=$("boot"), h=document.querySelector("#todayCard .bd"), home=S.tab==="accueil"&&!!meId()&&!!h&&!(b&&!b._done), top=home&&h.getBoundingClientRect().bottom>30, bar=top&&!R.classList.contains("nav-off")&&!document.hidden?BD.bg:null;
-  if(R.classList.contains("bd-top")!==top) R.classList.toggle("bd-top",top);
+  if(R.classList.contains("bd-top")!==top) R.classList.toggle("bd-top",top); { const T=$("bdTop"); if(top&&!T) document.body.append(el("div",{id:"bdTop","aria-hidden":"true"})); else if(!top&&T) T.remove(); }
   { const m=document.getElementById("cxTc"), c=bar||(R.dataset.theme==="light"?"#F6F5FB":"#1D1C29"); if(m&&m.content!==c) m.content=c; }
   if(window.__bdBar!==bar){ window.__bdBar=bar; try{ window.__ntSync&&window.__ntSync(); }catch(_){} } }
 if(BAND){ let q=0; addEventListener("scroll",()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; bandBar(); }); },{passive:true}); document.addEventListener("visibilitychange",()=>bandBar());
@@ -7327,7 +7373,7 @@ function renderDock(){ if(!FIL) return; let K=$("dock"); if(!meId()){ if(K) dock
   if(!K){ const bg=el("div",{id:"dkBg","aria-hidden":"true",onclick:()=>dockSet(false)});
     const g=el("button",{type:"button",class:"dk-g","aria-label":"Toutes les applications","aria-expanded":"false",onclick:()=>{ haptic(5); if(CB.on){ cbClose(); return; } dockSet(!DK.open); }},el("i"));
     K=el("nav",{id:"dock","aria-label":"Applications"},el("div",{class:"dk-fade","aria-hidden":"true"}),g,BAND?el("div",{class:"dk-ask"}):null,el("div",{class:"dk-row"}),el("div",{class:"dk-more"})); document.body.append(bg,K); K.querySelector(".dk-more").inert=true; dockDrag(K); cbHost();
-    addEventListener("resize",()=>dockMeasure()); document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&DK.open) dockSet(false); }); }
+    addEventListener("resize",()=>{ dockMeasure(); const B=BAND&&document.querySelector("#todayCard .bd"), v=SVH_[1]; if(B&&svh()!==v) bandRoom(B); }); document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&DK.open) dockSet(false); }); }
   const D=hubData(), I=(()=>{ try{ return secIdent(); }catch(_){ return {}; } })(), src=I.src||((document.querySelector(".brand-logo")||{}).src)||"", sig=JSON.stringify(D.map(d=>[d.v,d.sub,d.o.badge?1:0]))+I.nom+src.length;
   if(K._sig!==sig){ K._sig=sig; const app=d=>{ const b=el("button",{type:"button",class:"hz-t","data-go":d.v,style:"--sc:"+(HUB_SC[d.v]||d.c),"aria-label":d.title+(d.sub?", "+d.sub:"")+(d.o.badge?", "+d.o.badge:""),onclick:()=>{ haptic(5); hubGo(d.v); }}), fi=el("span",{class:"hz-fi","aria-hidden":"true"});
       fi.innerHTML='<svg viewBox="0 0 24 24">'+(HUB_FI[d.v]||"")+'</svg>'; b.append(fi); if(d.o.badge) b.append(el("em",{class:"hz-dot","aria-hidden":"true"})); b.append(el("b",{text:d.title})); return b; };
@@ -11233,7 +11279,7 @@ setTab("accueil");
     const el0=id==="back"?bar.querySelector(".hub-back,.pg-back"):id==="sync"?bar.querySelector(".hub-sync"):id==="filt"?bar.querySelector(".hub-filt"):id==="add"?bar.querySelector(".hub-add"):null; if(el0) el0.click(); });
   const safeTop=()=>{ const p=document.createElement("div"); p.style.cssText="position:fixed;top:0;height:env(safe-area-inset-top,0px)"; document.body.append(p); const h=p.offsetHeight; p.remove(); return h; };
   /* thème clair / sombre de l'app → éléments natifs assortis */
-  const ntTheme=()=>{ if(window.__bdBar){ const h=window.__bdBar, c="rgb("+[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join(", ")+")"; if(thDark!==c){ thDark=c; NT.theme({dark:false,bg:c}).catch(()=>{}); } return; } let bc=getComputedStyle(document.body).backgroundColor; if(/rgba\(.*,\s*0\)$/.test(bc)) bc=getComputedStyle(document.documentElement).backgroundColor; if(/rgba\(.*,\s*0\)$/.test(bc)) bc="rgb(246, 245, 251)"; const bg=bc.match(/\d+/g)||[255,255,255], dk=(+bg[0]*.3+ +bg[1]*.59+ +bg[2]*.11)<128; if(bc!==thDark){ thDark=bc; NT.theme({dark:dk,bg:bc}).catch(()=>{}); } };
+  const ntTheme=()=>{ if(window.__bdBar){ const h=window.__bdBar, c="rgb("+[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join(", ")+")"; if(thDark!==c){ thDark=c; NT.theme({dark:false,bg:c}).catch(()=>{}); } return; } let bc=document.documentElement.classList.contains("bd-top")?(document.documentElement.dataset.theme==="light"?"rgb(246, 245, 251)":"rgb(29, 28, 41)"):getComputedStyle(document.body).backgroundColor; if(/rgba\(.*,\s*0\)$/.test(bc)) bc=getComputedStyle(document.documentElement).backgroundColor; if(/rgba\(.*,\s*0\)$/.test(bc)) bc="rgb(246, 245, 251)"; const bg=bc.match(/\d+/g)||[255,255,255], dk=(+bg[0]*.3+ +bg[1]*.59+ +bg[2]*.11)<128; if(bc!==thDark){ thDark=bc; NT.theme({dark:dk,bg:bc}).catch(()=>{}); } };
   const sync=window.__ntSync=()=>{ const tabs=$("tabs"); const gate=document.getElementById("cxGate"); const vis=!!(tabs&&meId()&&!(gate&&!gate.hidden)&&!(document.getElementById("boot")&&!document.getElementById("boot")._done)&&!window.__tabsHold&&!(document.getElementById("wizard")&&!$("wizard").hidden)&&!document.documentElement.classList.contains("nav-off")&&!(FIL&&S.tab==="accueil")); if(FIL&&S.tab==="accueil"&&meId()) ntTheme();
     if(!off){ off=true; NT.hide().catch(()=>{}); }
     if(!vis){ if(tbSig!=="off"){ tbSig="off"; NT.topbar({visible:false}).catch(()=>{}); } return; }
@@ -14695,7 +14741,7 @@ async function autoClaimLegacy(){
   db.collection("coursesLive").onSnapshot(s=>{ const d=s.docs.find(x=>x.id==="session"); const was=cSession(); S.cLive=d?d.data():null; cLiveChanged(was); renderAll(); },()=>{});
   db.collection("rayons").onSnapshot(s=>{ const m={}; s.docs.forEach(d=>{ const x=d.data(); if(x&&x.r) m[d.id]=x.r; }); S.rayonsPerso=m; renderAll(); },()=>{});
   db.collection("repas").onSnapshot(s=>{ S.repas=live(s.docs.map(d=>Object.assign({id:d.id},d.data())),"repas"); S.repasLoaded=true; renderAll(); },()=>{ S.repasLoaded=true; });
-  db.collection("listes").onSnapshot(s=>{ S.listes=s.docs.map(d=>Object.assign({id:d.id},d.data())); if(S.tab==="courses") renderCourses(); if(S.tab==="accueil") renderSetupCard(); },()=>{});
+  db.collection("listes").onSnapshot(s=>{ S.listes=s.docs.map(d=>Object.assign({id:d.id},d.data())); if(S.tab==="courses") renderCourses(); if(S.tab==="accueil") renderAll(); },()=>{});
   db.collection("activite").onSnapshot(s=>{ S.activite=s.docs.map(d=>Object.assign({id:d.id},d.data())); actPrune(); renderBadges(); if(!$("npanel").hidden) renderNotifs(); if(S.tab==="courrier") renderCourrier(); },()=>{});
   db.collection("modeles").onSnapshot(s=>{ S.modeles=s.docs.map(d=>Object.assign({id:d.id},d.data())); },()=>{});
   db.collection("habituels").onSnapshot(s=>{ S.habituels=s.docs.map(d=>Object.assign({id:d.id},d.data())); if(S.tab==="courses") renderHab(); },()=>{});
@@ -14737,7 +14783,9 @@ function bootCheck(){
   const quick=b.classList.contains("quick");
   /* on attend que les premiers dessins de l'accueil soient finis : sinon le logo saccade pendant son envol */
   const calm=performance.now()-(S.lastRender||0)>180||t>3000;
-  if(!ready||!fontsOk||!calm){ setTimeout(bootCheck,40); return; }
+  /* le bandeau et le fil arrivent complets : on attend aussi les événements, repas, activités et listes (2,8 s au plus) */
+  const full=!BAND||!S.db||t>2800||!!(S.rdvsRaw&&S.repasLoaded&&S.evs&&S.loisirs&&S.listes);
+  if(!ready||!fontsOk||!calm||!full){ setTimeout(bootCheck,40); return; }
   /* fin de la vague de points en cours, calculée une seule fois quand tout est prêt
      (recalculée à chaque passage, elle restait toujours dans le futur : l'écran ne partait jamais, par ex. après l'écran de connexion) */
   if(b._minT==null) b._minT=quick?(t<2200?1000:2500+1100*Math.max(1,Math.ceil((t-2500)/1100))):2400;
@@ -14781,15 +14829,19 @@ async function bootOutInner(){
   const canFly=!reduced&&!splashOn&&!wiz&&tr&&tr.width>0&&!(S.edit);
   S.entering=true; S.entT=setTimeout(entryDone,4000);
   if(splashOn&&!reduced&&logo&&$("spLogo")){ try{ await flySplash(b,logo); b.remove(); }catch(_){ b.remove(); splashIntro(); } entryDone(); return; }
-  if(!canFly){ await b.animate([{opacity:1},{opacity:0}],{duration:reduced?250:420,easing:"ease-out",fill:"forwards"}).finished; b.remove(); entryDone(); return; }
+  if(!canFly){ await b.animate([{opacity:1},{opacity:0}],{duration:reduced?250:420,easing:"ease-out",fill:"forwards"}).finished; b.remove(); if(BAND&&S.tab==="accueil"&&meId()&&!document.querySelector("#todayCard .bd")) S.bandWait=true; entryDone(); return; }
   const wrap=logo.parentElement;
   b.style.pointerEvents="none";
   const fade=[{opacity:1},{opacity:1,offset:.2},{opacity:0}], fo={duration:900,easing:"cubic-bezier(.5,0,.3,1)",fill:"forwards"};
   b.querySelector(".bt-bg").animate(fade,fo);
-  b.querySelector(".bt-name").animate([{opacity:1,transform:"none"},{opacity:0,transform:"translateY(14px) scale(.96)"}],{duration:380,easing:"ease-in",fill:"forwards"});
+  b.querySelector(".bt-name").animate([{opacity:1,transform:"none"},{opacity:0,transform:"translateY(14px) scale(.96)"}],{duration:BAND?260:380,easing:"ease-in",fill:"forwards"});
   b.querySelector(".bt-dots").animate([{opacity:1,transform:"none"},{opacity:0,transform:"translateY(14px) scale(.96)"}],{duration:380,easing:"ease-in",fill:"forwards"});
   ringsOut(wrap);
   const W=document.querySelector(".wrap");
+  /* (22 déc.) accueil avec bandeau : tout arrive ensemble (voir bandIn) */
+  if(BAND&&S.tab==="accueil"&&document.querySelector("#todayCard .bd")){ b.querySelector(".bt-bg").getAnimations().forEach(a=>a.cancel()); b.querySelector(".bt-bg").style.opacity="0"; bandBar();
+    const fly=flyLogo(logo,target,900), end=bandIn(); await fly; try{ await logo.animate([{opacity:1},{opacity:0}],{duration:200,easing:"ease-out",fill:"forwards"}).finished; }catch(_){}
+    b.remove(); bandBar(); end.then(entryDone,entryDone); return; }
   const fly=flyLogo(logo,target,980); W.classList.add("arrive");
   /* la barre d'onglets arrive au moment où la carte « Aujourd'hui » apparaît */
   { const go=()=>{ if(!window.__tabsHold) return; window.__tabsHold=false; try{ dockSync(); }catch(_){} try{ window.__ntSync&&window.__ntSync(); }catch(_){} }, dc=$("dayCard");
