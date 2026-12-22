@@ -32,6 +32,7 @@ async def main():
       await pg.click('#mpPage .bd-bt:has-text("C\'est fait")'); await pg.wait_for_timeout(1500)
       chk('« C\'est fait » : la fenêtre se ferme, la suivante prend la place',await pg.locator('#mpPage:not([hidden])').count()==0 and (await pg.locator('.dk-now.on .mp').count()==0 or 'cantine' not in await bar())); chk('la tâche faite reste barrée sur la liste',await pg.locator('.fl-r.tk.done:has-text("cantine")').count()==1)
     chk('le haut de page garde la couleur du thème',await pg.evaluate("!document.getElementById('bdTop')&&!document.documentElement.classList.contains('bd-top')"))
+    chk('même couleur en haut et en bas de l\'écran',await pg.evaluate("getComputedStyle(document.getElementById('dock')).backgroundColor===getComputedStyle(document.body).backgroundColor&&getComputedStyle(document.getElementById('dock'),'::before').backgroundColor===getComputedStyle(document.body).backgroundColor&&getComputedStyle(document.getElementById('tabs'),'::after').opacity==='0'"))
     chk('la liste n\'est jamais vide',await pg.locator('.fil .fl-r').count()>0)
     await pg.evaluate("document.getElementById('navAdd').click()"); await pg.fill('#quickTitle',"Rendre les clés aujourd'hui"); await pg.click('#quickForm button[type=submit]'); await pg.wait_for_timeout(900)
     for w,h in ((393,659),(375,548),(430,932)):
