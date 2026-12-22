@@ -3810,9 +3810,7 @@ html[data-theme] section[data-view="hub"].has-ph .hb-t>b small{color:#6A6785}
 section[data-view="hub"].has-ph .hub-h h2,section[data-view="hub"].has-ph .hub-h h2 small{text-shadow:none!important}
 section[data-view="hub"].has-ph.ph-net .hub-ph{filter:none!important;transform:translateX(-50%)!important}
 section[data-view="hub"].has-ph.ph-net .hub-ph:after{background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 28%)!important}
-.fc-fr{width:100%;border-radius:20px;background:#000 center/cover no-repeat;touch-action:none;cursor:grab;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent);margin:4px 0 14px}
 .fc-zr{display:flex;align-items:center;gap:12px;padding:0 6px;color:var(--muted);font:600 20px var(--f-body)}.fc-z{flex:1;accent-color:var(--y)}
-.fc-tip{color:var(--muted);font-size:14px;line-height:1.4;margin:12px 6px 4px}
 /* Foyer façon app Maison, « tout allumé » (12 nov., choix C d'Angel) : grand titre blanc, pastille en verre pour la photo, tuiles blanches, icône blanche dans un rond de couleur */
 section[data-view="hub"] .hub-h h2.hb-ttl{font:700 34px/1.1 var(--f-display)!important;letter-spacing:-.025em!important}
 section[data-view="hub"] .hub-phb{width:56px!important;height:44px!important;border-radius:22px!important}
@@ -3834,7 +3832,7 @@ section[data-view="hub"] .hub-h h2.hb-ttl{white-space:nowrap;overflow:hidden;tex
 section[data-view="hub"] .hub-phb{width:48px!important}
 section[data-view="hub"] .hub-memb svg{width:24px;height:24px;fill:currentColor;stroke:none}
 section[data-view="hub"].has-ph .hub-memb{background:rgba(30,30,26,.38)!important;-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6);border:1px solid rgba(255,255,255,.18)!important;color:#fff!important}
-#fySetPage .fy-card{display:block!important;margin:4px 0 0;box-shadow:none}
+#fySetPage .fy-card{display:block!important;margin:4px 0 0;box-shadow:none;border:0!important}
 section[data-view="hub"] #hubPhB{display:none!important}
 #fySetPage .fy-card .fy-top{display:none}
 /* Foyer : cartes pleine largeur façon « Découvrir » de Maison (12 nov., Angel) : grande illustration plate, titre gras, phrase grise */
@@ -5252,22 +5250,17 @@ html.native-tabs.bd-top body::after{background:none;-webkit-backdrop-filter:none
 html[data-theme].acc-pouce:root body .wrap.on-home .topbar{margin-bottom:22px!important}
 html.acc-pouce.mp-on body .wrap.on-home{padding-bottom:calc(310px + env(safe-area-inset-bottom,0px))!important}
 html.acc-pouce.mp-on.dk-home .toast{bottom:calc(290px + env(safe-area-inset-bottom,0px))}
-/* (22 déc., choix C d'Angel) en-tête : logo + date, puis la photo du foyer en bande */
+/* (22 déc., Angel) en-tête : le logo, « Chez les … » et la date à côté (la bande photo essayée puis retirée : la photo est en haut des Réglages du foyer) */
 html[data-theme].acc-ent:root body .wrap.on-home #brandHome{display:inline-flex!important;flex:none;cursor:pointer}
 html.acc-ent .wrap.on-home #brandHome .brand-logo{width:46px;height:46px}
 html.acc-ent .wrap.on-home>.topbar{flex-wrap:wrap}html.acc-ent .wrap.on-home>.topbar .head-right{top:23px}
-html.acc-ent #hdDt{margin-left:12px;display:grid;line-height:1.22}html.acc-ent #hdDt[hidden]{display:none}#hdDt b{font:650 17px/1.25 var(--f-body);letter-spacing:-.022em;color:var(--ink)}#hdDt small{font:500 13.5px/1.3 var(--f-body);letter-spacing:-.01em;color:var(--muted)}
-html[data-theme].acc-ent:root body .wrap.on-home #famB:not(.fam-bd){margin-left:12px!important;min-height:46px}html.acc-ent #famB:not(.fam-bd) .fam-nm{max-width:min(calc(100vw - 206px),420px)}
-html[data-theme].acc-ent:root body .wrap.on-home #famB.fam-bd{flex:0 0 100%;width:100%;height:104px;height:clamp(64px,calc(17.6svh - 32px),116px);margin:clamp(12px,2.1svh,18px) 0 0!important;padding:0 18px clamp(11px,1.7svh,15px);box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start;border-radius:26px;background:var(--surface)}
-html[data-theme].acc-ent:root body .wrap.on-home .topbar:has(>.fam-bd){margin-bottom:14px!important}
-.fb-ph{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit}.fb-ph>i{position:absolute;background-repeat:no-repeat}
-.fb-bl{inset:-30px;-webkit-filter:blur(15px);filter:blur(15px)}.fb-bl>i{position:absolute;top:0;bottom:0;background-repeat:no-repeat}.fb-bl>i:first-child{left:0;transform:scaleX(-1)}.fb-bl>i:last-child{right:0} /* le flou : la photo elle-même à droite, son reflet étiré à gauche : pas de coupure à la jonction */
-.fb-im.fd{-webkit-mask-image:linear-gradient(90deg,transparent,#000 min(40%,96px));mask-image:linear-gradient(90deg,transparent,#000 min(40%,96px))}
-.fb-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.66),rgba(0,0,0,0) 58%),linear-gradient(0deg,rgba(0,0,0,.42),rgba(0,0,0,0) 60%)}
-html.acc-ent #famB.fam-bd .fam-nm,.fc-bd>b{position:relative;z-index:1;max-width:100%;font:700 23px/1.15 var(--f-body);letter-spacing:-.03em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.08em}
-@media (max-height:620px){html.acc-ent #famB.fam-bd .fam-nm{font-size:20px}}
-/* « Recadrer la photo » : la bande telle qu'elle sera, puis la photo entière avec le cadre qu'on déplace */
-.fc-bd{position:relative;isolation:isolate;overflow:hidden;height:104px;height:clamp(64px,calc(17.6svh - 32px),116px);margin:4px auto 20px;width:100%;max-width:min(680px,calc(100vw - 40px));padding:0 18px 15px;box-sizing:border-box;border-radius:26px;display:flex;align-items:flex-end;background:var(--surface);touch-action:none;cursor:grab}.fc-bd>b{pointer-events:none}
+html[data-theme].acc-ent:root body .wrap.on-home #famB{margin-left:12px!important;min-height:46px}html.acc-ent #famB .fam-nm{max-width:min(calc(100vw - 206px),420px)}
+/* la photo du foyer, en haut des Réglages du foyer */
+.fy-ph{position:relative;overflow:hidden;margin:4px 0 0;border-radius:26px;aspect-ratio:1.33;background:var(--surface);display:flex;align-items:flex-end;padding:0 74px 15px 18px;box-sizing:border-box}.fy-ph[hidden],#fysAdd[hidden]{display:none}
+.fy-ph>i{position:absolute;inset:0;background-repeat:no-repeat}.fy-ph>i:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.58),rgba(0,0,0,0) 46%)}
+.fy-ph>b{position:relative;min-width:0;font:700 26px/1.15 var(--f-body);letter-spacing:-.03em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.08em}
+.fy-phb{all:unset;box-sizing:border-box;position:absolute;right:13px;bottom:13px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(24,22,34,.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);cursor:pointer;-webkit-tap-highlight-color:transparent}.fy-phb .ap-ic{color:#fff;margin:0!important}.fy-phb:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+/* « Recadrer la photo » : la photo entière avec le cadre qu'on déplace */
 .fc-all{position:relative;margin:0 auto 18px;overflow:hidden;border-radius:18px;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--sunk)}.fc-all img{display:block;width:100%;height:100%;pointer-events:none}
 .fc-w{position:absolute;box-sizing:border-box;border:2.5px solid #fff;border-radius:14px;box-shadow:0 0 0 2000px rgba(10,9,18,.6);pointer-events:none}
 .fc-au{all:unset;box-sizing:border-box;display:block;margin:18px auto 0;padding:11px 20px;border-radius:999px;background:var(--surface);color:var(--ink);font:600 15px var(--f-body);letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent}.fc-au:focus-visible{outline:2px solid var(--y);outline-offset:2px}
@@ -5821,7 +5814,7 @@ const BAND=FIL&&true; document.documentElement.classList.toggle("acc-band",BAND)
 /* (22 déc., choix C d'Angel : « ne plus avoir un aussi gros truc en haut ») « Près du pouce » : plus de grand bandeau, la chose du moment est une petite barre
    dans le tiroir, au-dessus de Cocoony. POUR REVENIR AU GRAND BANDEAU : mettre false ici. */
 const POUCE=BAND&&true, BDQ=POUCE?"#todayCard>.fil":"#todayCard .bd"; document.documentElement.classList.toggle("acc-pouce",POUCE);
-/* (22 déc., choix C d'Angel « La bande photo ») en haut de l'accueil : le logo de l'app et la date, puis la photo du foyer en bande avec « Chez les … » dessus.
+/* (22 déc., Angel) en haut de l'accueil : le logo de l'app, « Chez les … » et la date à côté (la photo du foyer est dans les Réglages du foyer).
    POUR REVENIR À LA PETITE PHOTO À LA PLACE DU LOGO : mettre false ici. */
 const ENT=POUCE&&true; document.documentElement.classList.toggle("acc-ent",ENT);
 function de(w){ w=String(w==null?"":w); return (/^[aeiouyhàâäéèêëîïôöûüœ]/i.test(w)?"d'":"de ")+w; }
@@ -7421,11 +7414,11 @@ function bandIn(){ const B=document.querySelector(BDQ), K=$("dock"), R=document.
   const A=[], add=a=>{ if(a) A.push(a); }, E=fxE(), out="cubic-bezier(.16,1,.3,1)", up=(e,y,dl,du)=>{ if(e) add(fxA(e,[{opacity:0,transform:"translate3d(0,"+y+"px,0)"},{opacity:getComputedStyle(e).opacity,transform:"none"}],{duration:du||640,delay:dl,easing:out})); };
   const H=B.getBoundingClientRect().bottom+30; R.classList.add("band-in"); window.__tabsHold=false; dockSync();
   if(!POUCE) try{ add(B.animate([{transform:"translate3d(0,-"+H+"px,0)"},{transform:"translate3d(0,0,0)"}],{pseudoElement:"::before",duration:1100,easing:fxSpring(.78,8.6),fill:"backwards"})); }catch(_){ up(B,-40,0); }
-  const T=document.querySelector(".wrap.on-home>.topbar"), PH=!!(T&&T.querySelector(".fam-bd")); if(T){ up(T.querySelector(".fam-tx"),-12,300,560); up(T.querySelector("#hdDt"),-12,300,560); const M=T.querySelector(".fam-bd"); if(M){ up(M,24,380,760); up(M.lastChild,16,600,620); add(fxA(M.firstChild,[{transform:"scale(1.16)"},{transform:"none"}],{duration:1500,delay:380,easing:out})); /* dans le sillage du logo */ } T.querySelectorAll(".head-right .bell").forEach((x,i)=>up(x,-12,360+60*i,560)); }
+  const T=document.querySelector(".wrap.on-home>.topbar"); if(T){ up(T.querySelector(".fam-tx"),-12,300,560); T.querySelectorAll(".head-right .bell").forEach((x,i)=>up(x,-12,360+60*i,560)); }
   if(!POUCE) add(fxA(B.querySelector(".bd-i"),[{opacity:0,transform:"translate3d(18px,56px,0) scale(.66) rotate(9deg)"},{opacity:1,offset:.22},{opacity:1,transform:"none"}],{duration:1050,delay:330,easing:E.pop}));
   let d=400; for(const x of B.querySelectorAll(".bd-k,.bd-t,.bd-s,.bd-bt")){ up(x,26,d,680); d+=65; }
-  { const F=document.querySelector("#todayCard .fil"); if(F) try{ add(F.animate([{transform:"scaleY(0)"},{transform:"none"}],{pseudoElement:"::before",duration:900,delay:POUCE?(PH?540:320):600,easing:out,fill:"backwards"})); }catch(_){} }
-  d=POUCE?(PH?480:260):560; for(const x of document.querySelectorAll("#todayCard .fil>*,#setupCard:not([hidden])")){ if(x.getBoundingClientRect().top>innerHeight) break; up(x,30,d,640); d+=50; }
+  { const F=document.querySelector("#todayCard .fil"); if(F) try{ add(F.animate([{transform:"scaleY(0)"},{transform:"none"}],{pseudoElement:"::before",duration:900,delay:POUCE?320:600,easing:out,fill:"backwards"})); }catch(_){} }
+  d=POUCE?260:560; for(const x of document.querySelectorAll("#todayCard .fil>*,#setupCard:not([hidden])")){ if(x.getBoundingClientRect().top>innerHeight) break; up(x,30,d,640); d+=50; }
   if(K&&K.classList.contains("on")){ add(fxA(K,[{translate:"0 calc(100% + 60px)"},{translate:"0 0px"}],{duration:900,delay:260,easing:fxSpring(.86,8.4)}));
     if(POUCE) add(fxA(K.querySelector(".dk-now.on .bd-i"),[{opacity:0,transform:"translate3d(0,26px,0) scale(.6) rotate(-10deg)"},{opacity:1,offset:.25},{opacity:1,transform:"none"}],{duration:950,delay:640,easing:E.pop}));
     d=480; for(const x of [...K.querySelectorAll(".dk-now.on .mp"),K.querySelector(".dk-ask"),...K.querySelectorAll(".dk-row .hz-t")]){ up(x,22,d,560); d+=40; } }
@@ -12063,7 +12056,7 @@ async function fondData(src,max,q){ const bm=await createImageBitmap(src), k=Mat
 function fondSave(){ try{ localStorage.setItem("cocoon.fond",JSON.stringify({ref:FOND.ref,data:FOND.data,A:FOND.A||undefined})); }catch(_){} }
 function fondKeep(ref,data){ FOND.ref=ref; FOND.data=data; FOND.A=null; fondSave(); }
 async function fondCache(ref,url){ if(!ref||FOND.ref===ref||FOND.q===ref) return; FOND.q=ref;
-  try{ const r=await fetch(url); if(!r.ok) throw 0; fondKeep(ref,await fondData(await r.blob(),1400,.85)); hubPhoto(); if(ENT) famBar(); }catch(_){} FOND.q=null; }
+  try{ const r=await fetch(url); if(!r.ok) throw 0; fondKeep(ref,await fondData(await r.blob(),1400,.85)); hubPhoto(); famBar(); fyDraw(); }catch(_){} FOND.q=null; }
 function fondPrefetch(){ if(!FOND) return; const ref=S.config&&S.config.fondFoyer; if(!ref||FOND.ref===ref) return; const u=imgUrl(ref); if(u&&!/^data:/.test(u)) fondCache(ref,u); }
 function accPhoto(){ /* (12 nov., accueil A d'Angel) la photo du foyer, floutée, en fond de l'accueil aussi */
   try{ hubPhoto(); }catch(_){} const L=$("hubPh"), u=L&&L._u; let B=$("accBg"); if(!B){ B=el("div",{id:"accBg","aria-hidden":"true"}); document.body.prepend(B); }
@@ -12080,23 +12073,30 @@ function hubBan(u){ const g=$("hubGrid"); if(!g) return; const sec=g.closest("se
   if(u&&!sec.hidden) requestAnimationFrame(()=>{ const m=$("hubMem"); if(!m||m.hidden) return; sec.style.removeProperty("--hero-gap"); const hb=h.getBoundingClientRect().bottom, gt=g.getBoundingClientRect().top, cur=parseFloat(getComputedStyle(m).marginBottom)||0; if(hb&&gt) sec.style.setProperty("--hero-gap",Math.max(12,Math.round(cur+hb+16-gt))+"px"); }); }
 /* (12 nov., Angel) cadrage de la photo : position (x, y en %) et zoom, gardés dans foyer/config.fondPos */
 const FIT_NAT={};
-function fondFit(box,u,pos){ pos=pos||{x:50,y:35,z:1}; const ap=()=>{ const n=FIT_NAT[u], W=box.clientWidth, H=box.clientHeight;
+const fondOld=p=>p&&p.v?{x:p.cx*100,y:p.cy*100,z:1}:p||{x:50,y:35,z:1}; /* pour l'ancienne page Foyer et l'ancienne petite photo (gardées dans le code) */
+function fondFit(box,u,pos){ pos=fondOld(pos); const ap=()=>{ const n=FIT_NAT[u], W=box.clientWidth, H=box.clientHeight;
     if(!n||!n[0]||!n[1]||!W||!H||(pos.z||1)<=1.001){ box.style.backgroundSize="cover"; } else { const k=Math.max(W/n[0],H/n[1])*(pos.z||1); box.style.backgroundSize=Math.ceil(n[0]*k)+"px "+Math.ceil(n[1]*k)+"px"; }
     box.style.backgroundPosition=(pos.x==null?50:pos.x)+"% "+(pos.y==null?35:pos.y)+"%"; };
   if(FIT_NAT[u]) return ap(); ap(); const im=new Image(); im.onload=()=>{ if(im.naturalWidth) FIT_NAT[u]=[im.naturalWidth,im.naturalHeight]; ap(); }; im.src=u; }
-window.addEventListener("resize",()=>{ const h=$("hubHero"); if(h&&h._u) fondFit(h,h._u,S.config&&S.config.fondPos); if(ENT){ const b=$("famB"); if(b&&b._sig){ b._sig=null; famBar(); } } });
-/* ---------- La photo du foyer en bande (22 déc., Angel : « mieux positionnée et pas zoomée comme là, bien cadrée automatiquement ») ----------
-   un cadrage = {v:2, cx, cy (centre, 0 à 1), f (part de la hauteur de la photo qu'on voit), r (hauteur / largeur)}, gardé dans foyer/config.fondPos ; le même bout de photo sur tous les écrans.
-   Photo pas assez large pour la bande : elle se pose à droite et se fond à gauche dans son propre flou, sous le nom (plus besoin de zoomer pour remplir). */
-const fbLim=c=>{ const r=c.r||1; c.f=Math.max(.0985/r,Math.min(1,1.19/r,c.f)); c.cy=Math.max(c.f/2,Math.min(1-c.f/2,c.cy)); const v=Math.min(1,c.f*r*390/116)/2; c.cx=Math.max(v,Math.min(1-v,c.cx)); return c; }; /* de 3 fois trop grande à un quart de la bande */
-function fbLay(W,H,c){ const r=c.r||1; let w=H/(c.f*r); if(w<W&&w>W*.88) w=W; const h=w*r, full=w>=W-.5; return {w,h,full,x:full?Math.max(W-w,Math.min(0,W/2-c.cx*w)):W-w,y:Math.max(H-h,Math.min(0,H/2-c.cy*h))}; }
-function fbPaint(p,u,mini,c){ const W=p.clientWidth, H=p.clientHeight, bg=a=>a.filter(Boolean).map(x=>'url("'+x+'")').join(","); if(!p.firstChild) p.append(el("i",{class:"fb-bl"},el("i"),el("i")),el("i",{class:"fb-im"})); const [bl,im]=p.children;
-  if(!c||!W||!H){ bl.hidden=true; im.className="fb-im"; Object.assign(im.style,{left:"0px",top:"0px",width:"100%",height:"100%",backgroundSize:"cover",backgroundPosition:"50% 40%"}); } /* pas encore mesurée */
-  else { const o=fbLay(W,H,c); bl.hidden=o.full; if(!o.full){ const [a,z]=bl.children, U=mini||u, y=o.y+30, lw=W-o.w+30; [a,z].forEach(e=>{ if(e._u!==U){ e._u=U; e.style.backgroundImage=bg([U,U]); } }); a.style.width=lw+1+"px"; a.style.backgroundSize=lw+1+"px "+o.h+"px,cover"; a.style.backgroundPosition="0 "+y+"px,center"; z.style.width=o.w+30+"px"; z.style.backgroundSize=o.w+"px "+o.h+"px,cover"; z.style.backgroundPosition="0 "+y+"px,center"; } im.className="fb-im"+(o.full?"":" fd");
-    Object.assign(im.style,{left:(o.full?0:o.x)+"px",top:"0px",width:(o.full?W:o.w)+"px",height:"100%",backgroundSize:o.w+"px "+o.h+"px",backgroundPosition:(o.full?o.x:0)+"px "+o.y+"px"}); }
-  if(im._u!==u||im._m!==mini||!im.style.backgroundImage){ im._u=u; im._m=mini; im.style.backgroundImage=bg([u,mini]); } }
+window.addEventListener("resize",()=>{ const h=$("hubHero"); if(h&&h._u) fondFit(h,h._u,S.config&&S.config.fondPos); });
+/* ---------- La photo du foyer, en haut des Réglages du foyer (22 déc., Angel : la bande de l'accueil « me plaît pas » ; avant : « mieux positionnée et pas zoomée, bien cadrée automatiquement ») ----------
+   un cadrage = {v:3, cx, cy (centre, 0 à 1), f (part de la hauteur de la photo qu'on voit), r (hauteur / largeur)}, gardé dans foyer/config.fondPos ; les cadrages d'avant (sans v:3) ne valent plus.
+   La carte prend la forme de la photo (entre 1,18 et 1,78 fois plus large que haute) : une photo en largeur est montrée entière, une photo en hauteur aux deux tiers. Tout est en % : le même bout de photo sur tous les écrans. */
+const fyAsp=r=>Math.max(1.18,Math.min(1.78,1/(r||1)));
+const fyLim=c=>{ const r=c.r||1, a=fyAsp(r), m=Math.min(1,1/(r*a)); c.f=Math.max(m/3,Math.min(m,c.f)); c.cy=Math.max(c.f/2,Math.min(1-c.f/2,c.cy)); const v=Math.min(1,c.f*r*a)/2; c.cx=Math.max(v,Math.min(1-v,c.cx)); return c; }; /* de « tout ce qui rentre » à 3 fois plus près */
+const fySrc=()=>{ const C=S.config||{}, ref=S.configLoaded?C.fondFoyer:FOND.ref, loc=FOND.tmp||(ref&&FOND.ref===ref&&FOND.data)||"", mini=ref&&!FOND.tmp&&C.fondMini||"", f=ref&&!FOND.tmp?imgUrl(ref)||"":"", L=$("hubPh"); return {has:!!(ref||FOND.tmp),u:f&&L&&L._u===f?f:loc||f,mini,own:loc||mini||(/^data:/.test(f)?f:"")}; }; /* la vraie photo une fois chargée, sinon la copie de l'appareil, la mini-photo floue dessous en attendant */
+function fyDraw(){ const box=$("fysPh"), add=$("fysAdd"); if(!box) return; const q=fySrc(), C=S.config||{}, c=C.fondPos&&C.fondPos.v===3?C.fondPos:fondA(q.own), st=box.firstChild.style; box.hidden=!q.has; if(add) add.hidden=q.has; if(!q.has) return;
+  st.backgroundImage=[q.u,q.mini].filter(Boolean).map(x=>'url("'+x+'")').join(","); if(!c){ st.backgroundSize="cover"; st.backgroundPosition="50% 35%"; return; }
+  const a=fyAsp(c.r), v=Math.min(1,c.f*c.r*a), k=(p,n)=>n>.999?50:(p-n/2)/(1-n)*100; box.style.aspectRatio=a.toFixed(4); st.backgroundSize=100/v+"% "+100/c.f+"%"; st.backgroundPosition=k(c.cx,v)+"% "+k(c.cy,c.f)+"%"; }
+function fyMenu(btn){ const old=document.querySelector(".ev-pop"); if(old){ old._close(); if(old._btn===btn) return; }
+  const pop=el("div",{class:"ev-pop no-tip fy-pop",role:"menu"}); pop._btn=btn; btn.setAttribute("aria-expanded","true");
+  const close=()=>{ if(pop._gone) return; pop._gone=true; btn.setAttribute("aria-expanded","false"); pop.classList.add("out"); document.removeEventListener("pointerdown",away,true); setTimeout(()=>pop.remove(),160); };
+  pop._close=close; const away=e=>{ if(!pop.contains(e.target)&&!btn.contains(e.target)) close(); };
+  pop.append(popItem("📷","Changer la photo",()=>{ close(); fondPick(); }),popItem("✂️","Recadrer la photo",()=>{ close(); fondReframe(); }),el("div",{class:"ev-sep"}),popItem("🗑","Retirer la photo",()=>{ close(); fondSet(null); },"danger"));
+  const r=btn.getBoundingClientRect(); pop.style.position="fixed"; pop.style.zIndex="90"; pop.style.top=(r.bottom+8)+"px"; pop.style.right=(innerWidth-r.right)+"px"; pop.style.left="auto"; pop.style.transformOrigin="top right";
+  document.body.append(pop); requestAnimationFrame(()=>pop.classList.add("in")); setTimeout(()=>document.addEventListener("pointerdown",away,true),0); }
 /* cadrage automatique, sur l'appareil : ce qui se détache des bords de la photo, les détails, les tons de peau, plutôt au centre et en haut ;
-   on garde le plus petit cadre qui contient l'essentiel (jamais plus serré que la bande pleine largeur) */
+   on montre toujours le plus possible de la photo, et on choisit la hauteur qui garde l'essentiel */
 async function fondAuto(u){ const im=new Image(); im.src=u; await im.decode(); const W=im.naturalWidth, H=im.naturalHeight, r=H/W, k=96/Math.max(W,H), w=Math.max(12,Math.round(W*k)), h=Math.max(12,Math.round(H*k)), C=(a,b)=>{ const c=document.createElement("canvas"); c.width=a; c.height=b; return c; };
   const m=C(w*4,h*4), q=C(w,h), g=q.getContext("2d",{willReadFrequently:true}), mg=m.getContext("2d"); mg.imageSmoothingQuality=g.imageSmoothingQuality="high"; mg.drawImage(im,0,0,w*4,h*4); g.drawImage(m,0,0,w,h);
   const D=g.getImageData(0,0,w,h).data, N=w*h, P=[], sk=new Float32Array(N); for(let i=0;i<N;i++){ const R=D[i*4], G=D[i*4+1], B=D[i*4+2], y=.299*R+.587*G+.114*B, cr=.713*(R-y), cb=.564*(B-y); P.push([y*.8,cr*1.6,cb*1.6]); sk[i]=y>45&&cr>9&&cr<46&&cb<-3&&cb>-46&&R>G?1:0; }
@@ -12105,41 +12105,26 @@ async function fondAuto(u){ const im=new Image(); im.src=u; await im.decode(); c
   K=K.filter(z=>z.n>.07); const X=new Float32Array(N); for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const i=y*w+x, p=P[i], a=Math.sqrt(Math.min(...K.map(z=>d2(p,z.c)))), e=Math.abs(p[0]-P[y*w+Math.min(w-1,x+1)][0])+Math.abs(p[0]-P[Math.min(h-1,y+1)*w+x][0]);
       const cx=(x/w-.5)/.42, cy=(y/h-.42)/.5; X[i]=(Math.min(a,90)+Math.min(e,50)*.55)*(1+.8*sk[i])*(.25+.75*Math.exp(-(cx*cx+cy*cy)/1.4)); }
   let mean=0; for(const v of X) mean+=v/N; const Rw=new Float32Array(h), Cl=new Float32Array(w); let T=0; for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const v=Math.max(0,X[y*w+x]-mean*1.1)*(1.2-.55*y/h); Rw[y]+=v; Cl[x]+=v; T+=v; }
-  const c={v:2,cx:.5,cy:.42,f:.5,r}; if(T>0){ let sx=0; Cl.forEach((v,x)=>{ sx+=v*(x+.5)/w; }); c.cx=sx/T; const f1=Math.min(1,116/(390*r)), f2=Math.max(f1,Math.min(1,.78/r)); c.f=f2;
-    for(let t=0;t<=12;t++){ const f=f1+(f2-f1)*t/12, n=Math.max(1,Math.round(f*h)); let a=0, b=0, at=0; let up=0, best=-1e9; for(let y=0;y<h;y++){ a+=Rw[y]; if(y>=n){ a-=Rw[y-n]; up+=Rw[y-n]; } if(y>=n-1&&a-up*1.6>best){ best=a-up*1.6; b=a; at=y-n+1; } } /* couper le haut du sujet (une tête) coûte plus cher que couper le bas */
-      c.f=Math.min(f2,f*1.1); c.cy=(at+n/2)/h-(c.f-f)*.35; if(b/T>.9) break; } }
-  return fbLim(c); }
+  const c=fyLim({v:3,cx:.5,cy:.42,f:1,r}); if(T>0){ let sx=0, a=0, up=0, best=-1e9; Cl.forEach((v,x)=>{ sx+=v*(x+.5)/w; }); c.cx=sx/T; const n=Math.max(1,Math.round(c.f*h));
+    for(let y=0;y<h;y++){ a+=Rw[y]; if(y>=n){ a-=Rw[y-n]; up+=Rw[y-n]; } if(y>=n-1&&a-up*1.6>best){ best=a-up*1.6; c.cy=(y+1-n/2)/h-.02; } } } /* couper le haut du sujet (une tête) coûte plus cher que couper le bas */
+  return fyLim(c); }
 const FAU={}; /* cadrages automatiques déjà calculés (celui de la photo du foyer est gardé sur l'appareil) */
-function fondA(u){ if(!u) return null; if(u===FOND.data&&FOND.A&&FOND.A.v===2) return FOND.A; if(u in FAU) return FAU[u]; FAU[u]=null;
-  fondAuto(u).then(a=>{ FAU[u]=a; if(u===FOND.data){ FOND.A=a; fondSave(); } const b=$("famB"); if(b){ b._sig=null; famBar(); } }).catch(()=>{}); return null; }
-/* (22 déc., Angel) la fenêtre de recadrage : la photo entière avec un cadre clair qu'on déplace du doigt et qu'on agrandit à deux doigts ou au curseur ; la bande au-dessus montre le résultat exact */
-function fondCrop2(u,pos0){ return new Promise(res=>{ let out=null, c=null, A=null; const U=upSheet("fondCropPage","Recadrer la photo",()=>res(out)); U.sheet.classList.add("ev-sheet","ap-sheet"); const inn=el("div",{class:"pp-in ap-in fc-in"}); U.sheet.append(inn);
-  const H=apHead("Recadrer la photo",()=>U.close(),{id:"fcOk",label:"Valider le cadrage",onOk:()=>{ if(c) out=c; U.close(); }}), p=el("span",{class:"fb-ph","aria-hidden":"true"}), bd=el("div",{class:"fc-bd","aria-label":"Aperçu"},p,el("b",{"aria-hidden":"true",text:S.foyerNom?"Chez les "+S.foyerNom:"Mon foyer"}));
-  const win=el("i",{class:"fc-w"}), im=el("img",{src:u,alt:"",draggable:"false"}), all=el("div",{class:"fc-all"},im,win), z=el("input",{type:"range",min:"0",max:"100",step:"0.5","aria-label":"Zoom",class:"fc-z"}), au=el("button",{type:"button",class:"fc-au",text:"Cadrage automatique",onclick:()=>{ haptic(6); if(A){ c=Object.assign({},A); draw(); } }});
-  const lo=()=>Math.log(fbLim({r:c.r,f:1,cx:.5,cy:.5}).f), hi=()=>Math.log(fbLim({r:c.r,f:0,cx:.5,cy:.5}).f);
-  const draw=()=>{ if(!c) return; fbLim(c); fbPaint(p,u,null,c); const o=fbLay(p.clientWidth,p.clientHeight,c), w=all.clientWidth, h=all.clientHeight; win.style.left=(o.full?-o.x/o.w*w:0)+"px"; win.style.width=(o.full?p.clientWidth/o.w*w:w)+"px"; win.style.top=-o.y/o.h*h+"px"; win.style.height=p.clientHeight/o.h*h+"px"; if(document.activeElement!==z||!z._on) z.value=String((Math.log(c.f)-lo())/(hi()-lo())*100); };
-  z.addEventListener("input",()=>{ if(!c) return; z._on=true; c.f=Math.exp(lo()+(hi()-lo())*z.value/100); draw(); z._on=false; });
-  /* un doigt : déplacer ; deux doigts : agrandir. Sur la photo entière on bouge le cadre, sur la bande on bouge la photo */
-  const grab=(box,inv)=>{ const M=new Map(); let d0=0, f0=0; const dist=()=>{ const [a,b]=[...M.values()]; return Math.hypot(a.x-b.x,a.y-b.y)||1; };
-    ["touchstart","touchmove"].forEach(t=>box.addEventListener(t,e=>{ e.stopPropagation(); if(e.cancelable) e.preventDefault(); },{passive:false})); /* sinon la feuille descendait avec le doigt */
-    box.addEventListener("pointerdown",e=>{ e.stopPropagation(); if(!c) return; try{ box.setPointerCapture(e.pointerId); }catch(_){} M.set(e.pointerId,{x:e.clientX,y:e.clientY}); if(M.size===2){ d0=dist(); f0=c.f; } });
-    box.addEventListener("pointermove",e=>{ const m=M.get(e.pointerId); if(!m||!c) return; const o=fbLay(p.clientWidth,p.clientHeight,c), w=inv?o.w:all.clientWidth, h=inv?o.h:all.clientHeight, s=(inv?-1:1)/M.size; c.cx+=s*(e.clientX-m.x)/w; c.cy+=s*(e.clientY-m.y)/h; m.x=e.clientX; m.y=e.clientY; if(M.size===2) c.f=f0*(inv?d0/dist():dist()/d0); draw(); });
-    const up=e=>{ M.delete(e.pointerId); }; box.addEventListener("pointerup",up); box.addEventListener("pointercancel",up); }; grab(all,false); grab(bd,true);
-  inn.append(H.hd,bd,all,el("div",{class:"fc-zr"},el("span",{text:"−"}),z,el("span",{text:"+"})),au);
-  const size=()=>{ const n=im.naturalWidth?im.naturalHeight/im.naturalWidth:1, mw=Math.min(inn.clientWidth-32,560), mh=Math.max(150,innerHeight*.44), w=Math.min(mw,mh/n); all.style.width=w+"px"; all.style.height=w*n+"px"; };
-  im.decode().catch(()=>{}).then(async()=>{ size(); try{ A=await fondAuto(/^(data|blob):/.test(u)?u:FOND.data||(S.config&&S.config.fondMini)||u); A.r=im.naturalHeight/im.naturalWidth||A.r; }catch(_){ A=fbLim({v:2,cx:.5,cy:.42,f:.6,r:im.naturalHeight/im.naturalWidth||1}); } c=Object.assign({},pos0&&pos0.v===2?pos0:A); draw(); }); }); }
-function fondCrop(u,pos0){ if(ENT) return fondCrop2(u,pos0); return new Promise(res=>{ let pos=Object.assign({x:50,y:35,z:1},pos0||{}), out=null;
-  const U=upSheet("fondCropPage","Recadrer la photo",()=>res(out)); U.sheet.classList.add("ev-sheet","ap-sheet"); const inn=el("div",{class:"pp-in ap-in fc-in"}); U.sheet.append(inn);
-  const H=apHead("Recadrer la photo",()=>U.close(),{id:"fcOk",label:"Valider le cadrage",onOk:()=>{ out=pos; U.close(); }});
-  const fr=el("div",{class:"fc-fr",style:'background-image:url("'+u+'");aspect-ratio:'+Math.max(.7,Math.min(1.6,(window.innerWidth||390)/430)).toFixed(3)});
-  const z=el("input",{type:"range",min:"1",max:"3",step:"0.01",value:String(pos.z),"aria-label":"Zoom",class:"fc-z"});
-  const draw=()=>fondFit(fr,u,pos); z.addEventListener("input",()=>{ pos.z=+z.value; draw(); });
-  let d=null; fr.addEventListener("pointerdown",e=>{ d={x:e.clientX,y:e.clientY,p:Object.assign({},pos)}; fr.setPointerCapture(e.pointerId); });
-  fr.addEventListener("pointermove",e=>{ if(!d) return; const n=FIT_NAT[u]; if(!n) return; const W=fr.clientWidth,Hh=fr.clientHeight,k=Math.max(W/n[0],Hh/n[1])*pos.z, ex=n[0]*k-W, ey=n[1]*k-Hh;
-    if(ex>1) pos.x=Math.max(0,Math.min(100,d.p.x-(e.clientX-d.x)/ex*100)); if(ey>1) pos.y=Math.max(0,Math.min(100,d.p.y-(e.clientY-d.y)/ey*100)); draw(); });
-  const up=()=>{ d=null; }; fr.addEventListener("pointerup",up); fr.addEventListener("pointercancel",up);
-  inn.append(H.hd,fr,el("div",{class:"fc-zr"},el("span",{text:"−"}),z,el("span",{text:"+"})),el("p",{class:"fc-tip",text:"Fais glisser la photo pour choisir ce qu'on voit en haut du Foyer. Le bas se fond tout seul."}));
-  requestAnimationFrame(draw); }); }
+function fondA(u){ if(!u) return null; if(u===FOND.data&&FOND.A&&FOND.A.v===3) return FOND.A; if(u in FAU) return FAU[u]; FAU[u]=null;
+  fondAuto(u).then(a=>{ FAU[u]=a; if(u===FOND.data){ FOND.A=a; fondSave(); } fyDraw(); }).catch(()=>{}); return null; }
+/* (22 déc., Angel) la fenêtre de recadrage : la photo entière avec un cadre clair, à la forme de la carte, qu'on déplace du doigt et qu'on resserre à deux doigts ou au curseur */
+function fondCrop(u,pos0){ return new Promise(res=>{ let out=null, c=null, A=null; const U=upSheet("fondCropPage","Recadrer la photo",()=>res(out)); U.sheet.classList.add("ev-sheet","ap-sheet"); const inn=el("div",{class:"pp-in ap-in fc-in"}); U.sheet.append(inn);
+  const H=apHead("Recadrer la photo",()=>U.close(),{id:"fcOk",label:"Valider le cadrage",onOk:()=>{ if(c) out=c; U.close(); }});
+  const win=el("i",{class:"fc-w"}), im=el("img",{src:u,alt:"",draggable:"false"}), all=el("div",{class:"fc-all"},im,win), z=el("input",{type:"range",min:"0",max:"100",step:"0.5",value:"0","aria-label":"Zoom",class:"fc-z"}), au=el("button",{type:"button",class:"fc-au",text:"Cadrage automatique",onclick:()=>{ haptic(6); if(A){ c=Object.assign({},A); draw(); } }});
+  const max=()=>fyLim({r:c.r,f:1,cx:.5,cy:.5}).f, draw=()=>{ if(!c) return; fyLim(c); const v=Math.min(1,c.f*c.r*fyAsp(c.r)), s=win.style, pc=n=>n*100+"%"; s.left=pc(c.cx-v/2); s.width=pc(v); s.top=pc(c.cy-c.f/2); s.height=pc(c.f); if(!z._on) z.value=String(Math.log(max()/c.f)/Math.log(3)*100); };
+  z.addEventListener("input",()=>{ if(!c) return; z._on=true; c.f=max()/Math.pow(3,z.value/100); draw(); z._on=false; });
+  const M=new Map(); let d0=0, f0=0; const dist=()=>{ const [a,b]=[...M.values()]; return Math.hypot(a.x-b.x,a.y-b.y)||1; }; /* un doigt : déplacer ; deux doigts : la taille du cadre */
+  ["touchstart","touchmove"].forEach(t=>all.addEventListener(t,e=>{ e.stopPropagation(); if(e.cancelable) e.preventDefault(); },{passive:false})); /* sinon la feuille descendait avec le doigt */
+  all.addEventListener("pointerdown",e=>{ e.stopPropagation(); if(!c) return; try{ all.setPointerCapture(e.pointerId); }catch(_){} M.set(e.pointerId,{x:e.clientX,y:e.clientY}); if(M.size===2){ d0=dist(); f0=c.f; } });
+  all.addEventListener("pointermove",e=>{ const m=M.get(e.pointerId); if(!m||!c) return; c.cx+=(e.clientX-m.x)/all.clientWidth/M.size; c.cy+=(e.clientY-m.y)/all.clientHeight/M.size; m.x=e.clientX; m.y=e.clientY; if(M.size===2) c.f=f0*dist()/d0; draw(); });
+  ["pointerup","pointercancel"].forEach(t=>all.addEventListener(t,e=>{ M.delete(e.pointerId); }));
+  inn.append(H.hd,all,el("div",{class:"fc-zr"},el("span",{text:"−"}),z,el("span",{text:"+"})),au);
+  const size=()=>{ const n=im.naturalWidth?im.naturalHeight/im.naturalWidth:1, w=Math.min(inn.clientWidth-32,560,Math.max(170,innerHeight*.52)/n); all.style.width=w+"px"; all.style.height=w*n+"px"; };
+  im.decode().catch(()=>{}).then(async()=>{ size(); try{ A=await fondAuto(/^(data|blob):/.test(u)?u:FOND.data||(S.config&&S.config.fondMini)||u); A.r=im.naturalHeight/im.naturalWidth||A.r; }catch(_){ A=fyLim({v:3,cx:.5,cy:.42,f:1,r:im.naturalHeight/im.naturalWidth||1}); } c=Object.assign({},pos0&&pos0.v===3?pos0:A); draw(); }); }); }
 function hubMembers(){ const g=$("hubGrid"); if(!g) return; let r=$("hubMem"); if(!r){ r=el("div",{id:"hubMem",class:"hub-mem"}); g.parentNode.insertBefore(r,g); }
   const n=membres().filter(m=>m&&m.id).length; r.hidden=!n; /* (12 nov., Angel) plus de bulles : juste le nombre de membres (toucher = Réglages du foyer) */
   r.replaceChildren(el("button",{type:"button",class:"hm-n",onclick:()=>openFoyerSettings(),text:n+" membre"+(n>1?"s":"")})); }
@@ -12151,18 +12136,18 @@ function hubPhoto(){ const L=$("hubPh"), B=$("hubPhB"); if(!L||!FOND) return; co
   L.classList.toggle("ph-mini",blur); sec.classList.toggle("ph-net",!!(S.config&&S.config.fondFlou===false));
   sec.classList.toggle("has-ph",false); /* (12 nov., Angel) fond classique du thème : la photo n'est plus en fond */ if(u&&!sec.hidden){ const y=Math.round(sec.getBoundingClientRect().top+window.scrollY); if(y>0) sec.style.setProperty("--hph-top",y+"px"); } if(u){ const css='url("'+u+'")'; if(L._u!==u){ L._u=u; L.style.backgroundImage=css; } } else { L._u=null; L.style.backgroundImage=""; } hubBan(u&&!blur?L._u:u);
   /* (12 nov., Angel : « floue de base ») la photo en pleine qualité remplace la copie de l'appareil dès qu'elle est chargée */
-  { const r=ref&&imgUrl(ref); if(r&&!/^data:/.test(r)&&L._u!==r&&L._fq!==r){ L._fq=r; const im=new Image(); im.onload=()=>{ const cur=S.configLoaded?(S.config&&S.config.fondFoyer):FOND.ref; if(cur===ref){ L._u=r; L.classList.remove("ph-mini"); L.style.backgroundImage='url("'+r+'")'; hubBan(r); if(ENT) famBar(); } }; im.onerror=()=>{ L._fq=null; }; im.src=r; } }
+  { const r=ref&&imgUrl(ref); if(r&&!/^data:/.test(r)&&L._u!==r&&L._fq!==r&&(S.tab==="hub"||$("fysPh"))){ L._fq=r; const im=new Image(); im.onload=()=>{ const cur=S.configLoaded?(S.config&&S.config.fondFoyer):FOND.ref; if(cur===ref){ L._u=r; L.classList.remove("ph-mini"); L.style.backgroundImage='url("'+r+'")'; hubBan(r); fyDraw(); } }; im.onerror=()=>{ L._fq=null; }; im.src=r; } }
   if(B) B.hidden=!(isAdmin()&&!S.readOnly&&S.assets); }
 async function fondSet(ref,mini,flou,pos){ if(!S.db) return; S.config=Object.assign({},S.config||{},{fondFoyer:ref||null,fondMini:ref?mini||null:null},flou===undefined?{}:{fondFlou:!!flou},pos===undefined?{}:{fondPos:pos||null});
-  try{ await S.db.doc("foyer/config").set(S.config); }catch(e){ writeErr(e); } hubPhoto(); accPhoto(); if(ENT) famBar(); }
+  try{ await S.db.doc("foyer/config").set(S.config); }catch(e){ writeErr(e); } hubPhoto(); accPhoto(); famBar(); fyDraw(); }
 function fondPick(){ const inp=el("input",{type:"file",accept:"image/*",hidden:true}); document.body.append(inp);
   inp.addEventListener("change",async()=>{ const f=inp.files[0]; inp.remove(); if(!f) return; let big=null, mini=null; try{ try{ [big,mini]=await Promise.all([fondData(f,1400,.85),fondData(f,48,.6)]); }catch(_){}
     const up=uploadImg(f,2560); /* (12 nov., Angel) pleine qualité */ up.catch(()=>{}); const flou=false; /* (12 nov., Angel) toujours nette, plus de question ; on propose de la recadrer */ let pos=null; if(big){ pos=await fondCrop(big,null); }
     if(big) S.config=Object.assign({},S.config||{},{fondPos:pos}); /* S.config peut être gelé (base de l'artefact) : on le remplace, jamais modifié */ const L=$("hubPh"); if(big&&L){ const sec=L.closest("section"); sec.classList.toggle("ph-net",true); L.classList.remove("ph-mini"); L._u=big; L.style.backgroundImage='url("'+big+'")'; hubBan(big); }
-    if(big){ const h=$("hubHero"); if(h){ h._u=null; } hubBan(big); if(ENT){ FOND.tmp=big; famBar(); } } toast("Envoi de la photo…");
-    try{ const ref=await up; if(big) fondKeep(ref,big); FOND.tmp=null; await fondSet(ref,mini,flou,pos); toast("Photo du foyer changée."); }catch(e){ FOND.tmp=null; imgErr(e); hubPhoto(); if(ENT) famBar(); }
+    if(big){ const h=$("hubHero"); if(h){ h._u=null; } hubBan(big); FOND.tmp=big; fyDraw(); } toast("Envoi de la photo…");
+    try{ const ref=await up; if(big) fondKeep(ref,big); FOND.tmp=null; await fondSet(ref,mini,flou,pos); toast("Photo du foyer changée."); }catch(e){ FOND.tmp=null; imgErr(e); hubPhoto(); fyDraw(); }
     }catch(e){ console.error(e); toast("Photo : "+((e&&e.message)||e||"erreur")); try{ hubPhoto(); }catch(_){} } },{once:true}); inp.click(); }
-async function fondReframe(){ const h=$("hubHero"), b=ENT&&$("famB"), u=(b&&b._u)||(h&&h._u); if(!u||!S.config) return; const pos=await fondCrop(u,S.config.fondPos); if(!pos) return; S.config=Object.assign({},S.config,{fondPos:pos}); if(ENT) famBar(); else fondFit(h,u,pos); await fondSet(S.config.fondFoyer,S.config.fondMini,false,pos); }
+async function fondReframe(){ const u=fySrc().u; if(!u||!S.config) return; const pos=await fondCrop(u,S.config.fondPos); if(!pos) return; S.config=Object.assign({},S.config,{fondPos:pos}); fyDraw(); await fondSet(S.config.fondFoyer,S.config.fondMini,false,pos); }
 function fondMenu(){ if(!(S.config&&S.config.fondFoyer)){ fondPick(); return; }
   let done=false; const close=()=>{ if(done) return; done=true; ov.classList.add("out"); setTimeout(()=>ov.remove(),180); };
   const o=(e,l,fn,cls)=>el("button",{type:"button",class:"clp-o dg-mo"+(cls?" "+cls:""),onclick:()=>{ close(); fn(); }},el("b",{"aria-hidden":"true",text:e}),el("span",{text:l}));
@@ -12179,13 +12164,14 @@ function openFoyerSettings(){ const card=document.querySelector(".fy-card"), hom
   const save=async()=>{ const v=inp.value.trim(); U.close(); if(!adm||v===nom0.trim()||!S.db) return; S.config=Object.assign({},S.config||{},{nom:v}); S.foyerNom=v; renderAll(); try{ await S.db.doc("foyer/config").set(S.config); toast("Nom du foyer enregistré."); }catch(e){ writeErr(e); } };
   inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); save(); } });
   const H=apHead("Réglages du foyer",()=>U.close(),{id:"fysOk",label:"Enregistrer",onOk:save});
-  inn.append(H.hd,apSec("Nom du foyer"),apCard(apIn("home","Chez les",inp)));
+  /* (22 déc., Angel) la photo du foyer en grand, en haut ; l'appareil photo = changer, recadrer, retirer */
+  const can=adm&&S.assets, nmb=el("b",{"aria-hidden":"true"}), nmT=()=>{ const v=inp.value.trim(); nmb.textContent=v?"Chez les "+v:"Mon foyer"; }; nmT(); inp.addEventListener("input",nmT);
+  const phb=can?el("button",{type:"button",class:"fy-phb",id:"fysPhB","aria-label":"Modifier la photo du foyer","aria-haspopup":"menu","aria-expanded":"false",onclick:e=>{ haptic(5); fyMenu(e.currentTarget); }},apIc("cam")):null;
+  const add=can?apCard(apGo("cam","Ajouter une photo du foyer",null,fondPick)):null; if(add) add.id="fysAdd";
+  inn.append(H.hd,el("div",{id:"fysPh",class:"fy-ph",hidden:true},el("i",{role:"img","aria-label":"Photo du foyer"}),nmb,phb)); if(add) inn.append(add);
+  inn.append(apSec("Nom du foyer"),apCard(apIn("home","Chez les",inp))); fyDraw(); hubPhoto();
   if(card){ inn.append(apSec("Les membres")); inn.append(card); card.addEventListener("click",function f(e){ if(e.target.closest("button")){ card.removeEventListener("click",f); setTimeout(U.close,0); } }); }
-  if(adm&&S.assets){ const ref=S.config&&S.config.fondFoyer, mini=S.config&&S.config.fondMini, flou=!(S.config&&S.config.fondFlou===false);
-    inn.append(apSec("Photo du foyer"),apCard(apGo("cam",ref?"Changer la photo":"Choisir une photo",null,()=>{ U.close(); setTimeout(fondPick,340); }),
-      ref?apGo("eye","Recadrer la photo",null,()=>{ U.close(); setTimeout(fondReframe,340); }):null,
-      ref?apGo(null,"Retirer la photo",null,()=>{ U.close(); fondSet(null); },"ap-del"):null)); }
-  if(adm) setTimeout(()=>{},0); }
+}
 $("hubMemB").addEventListener("click",e=>{ haptic(5); hubMenu(e.currentTarget); });
 /* (12 nov., Angel) les « ··· » ouvrent une petite bulle iOS « Réglages du foyer » */
 function hubMenu(btn){ const old=document.querySelector(".ev-pop"); if(old){ old._close(); if(old._btn===btn) return; }
@@ -12200,24 +12186,15 @@ window.addEventListener("resize",()=>{ if(S.tab==="hub") hubPhoto(); });
 /* Mini-fiche d'un membre (toucher une bulle de l'accueil) */
 /* (13 nov., Angel) en haut de l'accueil : plus de logo ni de « Cocoon », une bulle avec les têtes de la famille qui ouvre un petit menu */
 function famBar(){ const bh=$("brandHome"); if(!bh) return; let b=$("famB"); if(!b){ b=el("button",{type:"button",id:"famB",class:"fam-b","aria-haspopup":"menu","aria-expanded":"false",onclick:e=>{ haptic(5); famMenu(e.currentTarget); }}); bh.after(b); }
-  famRow(); if(ENT){ famEnt(b,bh); return; }
+  famRow(); if(ENT){ famEnt(b); return; }
   /* (13 nov., Angel) logo seul à gauche, puis la bulle : rond avec la photo du foyer + « Chez les … » */
-  const ref=S.config&&S.config.fondFoyer, u=ref?((FOND&&FOND.ref===ref&&FOND.data)||imgUrl(ref)||(S.config&&S.config.fondMini)||""):"", nm=(S.foyerNom||(S.config&&S.config.nom)||"").trim(), ttl=nm?"Chez les "+nm:"Mon foyer", pos=(S.config&&S.config.fondPos)||{x:50,y:35,z:1}, sig=u+"|"+ttl+"|"+JSON.stringify(pos);
+  const ref=S.config&&S.config.fondFoyer, u=ref?((FOND&&FOND.ref===ref&&FOND.data)||imgUrl(ref)||(S.config&&S.config.fondMini)||""):"", nm=(S.foyerNom||(S.config&&S.config.nom)||"").trim(), ttl=nm?"Chez les "+nm:"Mon foyer", pos=fondOld(S.config&&S.config.fondPos), sig=u+"|"+ttl+"|"+JSON.stringify(pos);
   if(b._sig===sig) return; b._sig=sig; b.setAttribute("aria-label",ttl+" : membres et réglages");
   const ph=el("span",{class:"fam-ph"+(u?"":" none"),"aria-hidden":"true"}); if(u){ ph.style.backgroundImage='url("'+u+'")'; ph.style.backgroundPosition=(pos.x==null?50:pos.x)+"% "+(pos.y==null?35:pos.y)+"%"; ph.style.backgroundSize=(pos.z&&pos.z>1.001)?Math.round(pos.z*100)+"% auto":"cover"; } /* (13 nov., Angel) même cadrage que la photo du Foyer */ else ph.textContent=(nm||"🏠").charAt(0).toUpperCase();
   b.replaceChildren(ph,BAND?el("span",{class:"fam-tx"},el("span",{class:"fam-nm",text:ttl}),el("span",{class:"fam-dt",text:today().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase())})):el("span",{class:"fam-nm",text:ttl})); }
-/* (22 déc., choix C d'Angel « La bande photo ») le logo et la date sur la première ligne, la photo du foyer en bande dessous (toucher = membres et réglages) ;
-   foyer sans photo : pas de bande vide, « Chez les … » et la date restent à côté du logo. La mini-photo floue est peinte dessous en attendant la vraie. */
-function entDate(){ const t=today().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase()), i=t.indexOf(" "), put=(q,v)=>{ const e=document.querySelector(q); if(e&&e.textContent!==v) e.textContent=v; };
-  put("#famB .fam-dt",t); put("#hdDt b",t.slice(0,i)); put("#hdDt small",t.slice(i+1)); }
-function famEnt(b,bh){ const T=bh.parentNode, C=S.config||{}, ref=S.configLoaded?C.fondFoyer:FOND.ref, nm=(S.foyerNom||C.nom||"").trim(), ttl=nm?"Chez les "+nm:"Mon foyer", c0=C.fondPos&&C.fondPos.v===2?C.fondPos:null; /* un cadrage d'avant (photo presque carrée) ne vaut plus : cadrage automatique */
-  let u=FOND.tmp||(ref&&FOND.ref===ref&&FOND.data)||null; if(ref&&!FOND.tmp){ const f=imgUrl(ref), L=$("hubPh"); if(f&&(!u||(c0&&c0.f*c0.r<.2&&L&&L._u===f))) u=f; } /* zoomée : la pleine qualité dès qu'elle est chargée */
-  const has=!!(ref||FOND.tmp), mini=has&&!FOND.tmp&&C.fondMini||"", own=FOND.tmp||(ref&&FOND.ref===ref&&FOND.data)||mini||(u&&/^data:/.test(u)?u:""), c=c0||(has?fondA(own):null), sig=[has,u,mini,ttl,JSON.stringify(c),innerWidth].join("|"); if(b._sig===sig) return; b._sig=sig; b._u=u;
-  let d=$("hdDt"); if(!d){ d=el("div",{id:"hdDt"},el("b"),el("small")); bh.after(d); } d.hidden=!has; b.classList.toggle("fam-bd",has); b.setAttribute("aria-label",ttl+" : membres et réglages");
-  if(has){ if(b!==T.lastElementChild) T.append(b); let p=b.querySelector(".fb-ph"); if(!p){ p=el("span",{class:"fb-ph","aria-hidden":"true"}); b.replaceChildren(p,el("span",{class:"fam-nm"})); }
-    b.lastChild.textContent=ttl; fbPaint(p,u,mini,c); if(!p.clientWidth) b._sig=null; /* pas encore à l'écran : à refaire une fois mesurée */ }
-  else { if(d.nextElementSibling!==b) d.after(b); b.replaceChildren(el("span",{class:"fam-tx"},el("span",{class:"fam-nm",text:ttl}),el("span",{class:"fam-dt"}))); }
-  entDate(); }
+/* (22 déc., Angel) à côté du logo : « Chez les … » et la date ; toucher = membres et réglages. La photo du foyer en bande dessous a été essayée puis retirée (« me plaît pas ») */
+function entDate(){ const e=document.querySelector("#famB .fam-dt"), t=today().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase()); if(e&&e.textContent!==t) e.textContent=t; }
+function famEnt(b){ const nm=(S.foyerNom||(S.config&&S.config.nom)||"").trim(), ttl=nm?"Chez les "+nm:"Mon foyer"; if(b._sig!==ttl){ b._sig=ttl; b.setAttribute("aria-label",ttl+" : membres et réglages"); b.replaceChildren(el("span",{class:"fam-tx"},el("span",{class:"fam-nm",text:ttl}),el("span",{class:"fam-dt"}))); } entDate(); }
 /* (14 déc., Angel : choix A) mon rond de profil tout à droite, après la boîte aux lettres ; toucher = mon profil */
 function famRow(){ const hr=document.querySelector(".wrap>.topbar .head-right"); if(!hr) return; let b=$("famMe");
   if(!b){ b=el("button",{type:"button",id:"famMe",class:"bell fam-me","aria-label":"Mon espace",onclick:()=>{ haptic(5); const t=document.querySelector('#tabs .tab[data-tab="moi"]'); if(t) t.click(); else setTab("moi"); }}); hr.append(b); }
@@ -12232,8 +12209,6 @@ function famMenu(btn){ const old=document.querySelector(".ev-pop"); if(old){ old
   pop._close=close; const away=e=>{ if(!pop.contains(e.target)&&!btn.contains(e.target)) close(); }; const me=meId();
   [...humains(),...membres().filter(m=>typeOf(m)==="animal")].filter(m=>m&&m.id).forEach(m=>pop.append(el("button",{type:"button",role:"menuitem",class:"ev-pi fam-pi",onclick:()=>{ close(); openProfile(m.id); }},avatar(m.id,28),el("span",{text:m.id===me?m.nom+" (moi)":m.nom}))));
   pop.append(el("div",{class:"ev-sep"}),popItem("🏠","Réglages du foyer",()=>{ close(); openFoyerSettings(); }));
-  if(ENT&&isAdmin()&&!S.readOnly&&S.assets&&!(S.config&&S.config.fondFoyer)) pop.append(popItem("📷","Ajouter une photo",()=>{ close(); fondPick(); }));
-  if(ENT&&isAdmin()&&!S.readOnly&&S.assets&&S.config&&S.config.fondFoyer) pop.append(popItem("✂️","Recadrer la photo",()=>{ close(); fondReframe(); }));
   if(isAdmin()&&!S.readOnly) pop.append(popItem("➕","Inviter quelqu'un",()=>{ close(); openInvite(); }));
   const r=btn.getBoundingClientRect(); pop.style.position="fixed"; pop.style.zIndex="90"; pop.style.top=(r.bottom+8)+"px"; pop.style.left=r.left+"px"; pop.style.right="auto"; pop.style.transformOrigin="top left";
   document.body.append(pop); requestAnimationFrame(()=>pop.classList.add("in")); setTimeout(()=>document.addEventListener("pointerdown",away,true),0); }

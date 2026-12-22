@@ -42,21 +42,22 @@ async def main():
     for w,h in ((393,659),(375,548),(430,932)):
       await pg.set_viewport_size({'width':w,'height':h}); await pg.wait_for_timeout(500); g=await pg.evaluate("document.querySelector('#dock').getBoundingClientRect().top-document.querySelector('.fil').getBoundingClientRect().top"); chk('place pour la liste en %d x %d : %d px'%(w,h,g),g>=190)
     await pg.set_viewport_size({'width':393,'height':852}); await pg.wait_for_timeout(300)
-    # la photo du foyer : ajoutée depuis le menu « Chez les … », recadrée, en bande sous le logo ; la place qui reste pour la liste ; retirée
+    # la photo du foyer : ajoutée dans les Réglages du foyer, recadrée, en grand en haut de cette fenêtre ; plus rien sur l'accueil
     import base64; svg=await pg.evaluate("(()=>{const c=document.createElement('canvas');c.width=900;c.height=1200;const x=c.getContext('2d');for(let i=0;i<12;i++){x.fillStyle=`hsl(${i*30} 60% 50%)`;x.fillRect(0,i*100,900,100)}return c.toDataURL('image/jpeg',.9).split(',')[1]})()")
-    await pg.click('#famB'); await pg.wait_for_timeout(300)
-    async with pg.expect_file_chooser() as fc: await pg.click('.fam-pop .ev-pi:has-text("Ajouter une photo")')
+    await pg.click('#famB'); await pg.wait_for_timeout(300); await pg.click('.fam-pop .ev-pi:has-text("Réglages du foyer")'); await pg.wait_for_timeout(700); chk('foyer sans photo : juste « Ajouter une photo »',await pg.is_visible('#fysAdd') and not await pg.is_visible('#fysPh'))
+    async with pg.expect_file_chooser() as fc: await pg.click('#fysAdd button')
     await (await fc.value).set_files({'name':'foyer.jpg','mimeType':'image/jpeg','buffer':base64.b64decode(svg)}); await pg.wait_for_selector('#fcOk',state='visible'); await pg.wait_for_timeout(500)
     G="(()=>{const a=document.querySelector('.fc-all').getBoundingClientRect(),w=document.querySelector('.fc-w').getBoundingClientRect();return [(w.top-a.top)/a.height,w.height/a.height,a.left+a.width/2,w.top+w.height/2,a.height]})()"
     k=await pg.evaluate(G); chk('cadrage automatique : une bonne part de la photo (%d %%)'%(k[1]*100),.4<k[1]<.95)
-    await pg.evaluate("(()=>{const z=document.querySelector('.fc-z');z.value=0;z.dispatchEvent(new Event('input'))})()"); chk('on peut dézoomer',(await pg.evaluate(G))[1]>.8)
+    await pg.evaluate("(()=>{const z=document.querySelector('.fc-z');z.value=0;z.dispatchEvent(new Event('input'))})()"); chk('au plus large : toute la largeur de la photo',await pg.evaluate("document.querySelector('.fc-all').getBoundingClientRect().width-document.querySelector('.fc-w').getBoundingClientRect().width<2"))
     await pg.evaluate("(()=>{const z=document.querySelector('.fc-z');z.value=50;z.dispatchEvent(new Event('input'))})()"); a=await pg.evaluate(G); await pg.mouse.move(a[2],a[3]); await pg.mouse.down(); await pg.mouse.move(a[2],a[3]-40,steps=5); await pg.mouse.up(); y0=await pg.evaluate(G); chk('le cadre suit le doigt',abs((a[0]-y0[0])*a[4]-40)<4)
     await pg.click('#fcOk'); await pg.wait_for_timeout(1500)
-    chk('la photo en bande sous le logo, comme on l\'a cadrée',await pg.evaluate("y=>{const b=document.querySelector('#famB.fam-bd').getBoundingClientRect(),l=document.querySelector('.brand-logo').getBoundingClientRect(),p=document.querySelector('#famB .fb-im').style,n=(s,i)=>parseFloat(s.split(' ')[i]);return b.top>l.bottom&&b.width>340&&b.height>=60&&b.height<=117&&p.backgroundImage.includes('url')&&Math.abs(-n(p.backgroundPosition,1)/n(p.backgroundSize,1)-y[0])<.03}",y0))
-    chk('le nom sur la photo, la date à côté du logo',(await pg.inner_text('#famB .fam-nm')).startswith('Chez les') and len(await pg.inner_text('#hdDt'))>8)
-    for w,h,m in ((393,659,180),(375,548,115),(430,932,370)):
-      await pg.set_viewport_size({'width':w,'height':h}); await pg.wait_for_timeout(500); g=await pg.evaluate("document.querySelector('#dock').getBoundingClientRect().top-document.querySelector('.fil').getBoundingClientRect().top"); chk('avec la photo, place pour la liste en %d x %d : %d px'%(w,h,g),g>=m)
-    await pg.set_viewport_size({'width':393,'height':852}); await pg.wait_for_timeout(300)
+    P="(()=>{const b=document.querySelector('#fysPh'),i=b.firstChild,s=getComputedStyle(i),r=b.getBoundingClientRect(),z=parseFloat(i.style.backgroundSize.split(' ')[1])/100,y=parseFloat(i.style.backgroundPosition.split(' ')[1])/100;return [r.width,r.height,s.backgroundImage.includes('url')?1:0,y*(1-1/z),1/z]})()"
+    p=await pg.evaluate(P); chk('la photo en grand en haut des Réglages du foyer, comme on l\'a cadrée',await pg.is_visible('#fysPh') and p[0]>330 and p[1]>200 and p[2]==1 and abs(p[3]-y0[0])<.02 and abs(p[4]-y0[1])<.02)
+    await pg.fill('#fysNom','Test'); chk('le nom sur la photo suit ce qu\'on tape',await pg.inner_text('#fysPh>b')=='Chez les Test')
+    await pg.click('#fysPhB'); await pg.wait_for_timeout(300); chk('l\'appareil photo : changer, recadrer, retirer',(await pg.inner_text('.fy-pop')).split()[::3]==['Changer','Recadrer','Retirer'])
+    await pg.click('#fysPhB'); await pg.wait_for_timeout(300); await pg.click('#fySetPage button[aria-label="Fermer"]'); await pg.wait_for_timeout(700)
+    chk('pas de photo sur l\'accueil : la liste juste sous le logo',await pg.evaluate("!document.querySelector('.wrap.on-home>.topbar [style*=\"url(\"]')&&document.querySelector('.fil>.fl-d').getBoundingClientRect().top<150"))
     # le tiroir : 5 applications, le champ de Cocoony
     chk('5 applications dans la rangée',await pg.locator('#dock .dk-row .hz-t').count()==5); 
     # la barre de Cocoony : tout se passe sur place, plus de page à part
@@ -74,7 +75,7 @@ async def main():
       for i in range(26): await pg.screenshot(path=os.environ['IMG']+'/r%d.png'%(i+1)); print('   %d %.2fs'%(i+1,time.time()-T),end=''); await pg.wait_for_timeout(60)
       print()
     else: await pg.reload(); await pg.wait_for_timeout(4500)
-    chk('après relance : la photo est là, le logo posé à sa place',await pg.is_visible('#famB.fam-bd .fb-ph') and await pg.evaluate("(()=>{const l=document.querySelector('.brand-logo');return getComputedStyle(l).visibility==='visible'&&l.getBoundingClientRect().width===46})()"))
+    chk('après relance : le logo posé à sa place, le nom et la date à côté',await pg.is_visible('#famB .fam-dt') and await pg.evaluate("(()=>{const l=document.querySelector('.brand-logo');return getComputedStyle(l).visibility==='visible'&&l.getBoundingClientRect().width===46})()"))
     chk('arrivée terminée : liste, barre et tiroir en place',await pg.evaluate("!document.documentElement.classList.contains('band-in')&&!document.getElementById('boot')&&document.querySelectorAll('.fil .fl-r').length>0&&document.getElementById('dock').classList.contains('on')&&document.querySelector('#dock .dk-row .hz-t').getBoundingClientRect().bottom<=innerHeight&&[...document.querySelectorAll('.dk-now.on .mp>*,.fil>.fl-r')].every(x=>+getComputedStyle(x).opacity>.3)"))
     chk('après relance : la barre du moment est là',await pg.is_visible('.dk-now.on .mp-x b')); chk('aucune erreur',not errs); print(errs[:3])
     await b.close()
