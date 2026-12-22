@@ -29,7 +29,14 @@ async def main():
     if 'cantine' in await pg.inner_text('.bd'):
       await pg.click('.bd-bt:has-text("C\'est fait")'); await pg.wait_for_timeout(1300); chk('« C\'est fait » : la suivante prend la place','cantine' not in await pg.inner_text('.bd')); chk('la tâche faite reste barrée sur le fil',await pg.locator('.fl-r.tk.done:has-text("cantine")').count()==1)
     # le tiroir : 5 applications, le champ de Cocoony
-    chk('5 applications dans la rangée',await pg.locator('#dock .dk-row .hz-t').count()==5); await pg.click('.dk-ty'); await pg.wait_for_timeout(400); chk('le champ ouvre Cocoony, prêt à écrire',await pg.evaluate("document.activeElement.id")=='secQ')
+    chk('5 applications dans la rangée',await pg.locator('#dock .dk-row .hz-t').count()==5); 
+    # la barre de Cocoony : tout se passe sur place, plus de page à part
+    await pg.click('#secQ'); await pg.wait_for_timeout(450); chk('la barre s\'ouvre sur place, prête à écrire',await pg.evaluate("document.documentElement.classList.contains('cb-on')&&document.activeElement.id==='secQ'") and await pg.is_visible('#dock .cb-pl:has-text("Photo")'))
+    await pg.fill('#secQ','pain, lait'); await pg.wait_for_timeout(200); chk('elle dit ce qu\'elle a compris','Ajouter aux courses' in await pg.inner_text('.cb-r.on'))
+    await pg.keyboard.press('Enter'); await pg.wait_for_selector('#secThread .acts .btn:has-text("Voir la liste")'); chk('la réponse est au même endroit',await pg.is_visible('#dock #secThread') and '2 articles' in await pg.inner_text('#secThread'))
+    await pg.click('#secThread .acts .btn:has-text("Annuler")'); await pg.wait_for_timeout(500); await pg.fill('#secQ','qui doit quoi ?'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(1300); chk('une question reçoit sa réponse',await pg.locator('#secThread .sec-row.bot').count()==2 and await pg.locator('#secThread .typing').count()==0)
+    await pg.click('#cbX'); await pg.wait_for_timeout(450); chk('× la referme',await pg.evaluate("!document.documentElement.classList.contains('cb-on')&&!document.getElementById('secQ').value"))
+    await pg.click('#dock .hz-t[data-go=repas]'); await pg.wait_for_timeout(500); chk('la même barre en bas des autres pages',await pg.is_visible('#tabs #secQ')); await pg.fill('#secQ','budget'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(500); chk('« budget » ouvre le budget',await pg.is_visible('section[data-view=budget]'))
     await pg.evaluate("document.querySelector('#tabs .tab[data-tab=accueil]').click()"); await pg.wait_for_timeout(500); chk('haut de page à la couleur du bandeau',await pg.evaluate("document.documentElement.classList.contains('bd-top')&&document.getElementById('cxTc').content===document.documentElement.style.getPropertyValue('--bdc')"))
     await pg.click('#dock .hz-t[data-go=courses]'); await pg.wait_for_timeout(500); chk('ailleurs : couleur du thème',await pg.evaluate("!document.documentElement.classList.contains('bd-top')&&/^#(1D1C29|F6F5FB)$/i.test(document.getElementById('cxTc').content)"))
     # relance : le logo se pose, le bandeau est là

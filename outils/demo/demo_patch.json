@@ -53,7 +53,7 @@
   "new": [
    "(async()=>{ try{ if(window.claude&&claude.use){ S.downloads=await claude.use(\"downloads\").catch(()=>null); } }catch(_){ S.downloads=null; } })();"
   ],
-  "after": "(async()=>{ try{ if(window.claude&&claude.use){ S.sample=await claude.use(\"sample\"); if(S.sample){ S.sampleLimits=await S.sample.limits().catch(()=>null); renderSecChips(); renderDocAI(); } } }catch(_){ S.sample=null; } })();"
+  "after": "(async()=>{ try{ if(window.claude&&claude.use){ S.sample=await claude.use(\"sample\"); if(S.sample){ S.sampleLimits=await S.sample.limits().catch(()=>null); renderDocAI(); } } }catch(_){ S.sample=null; } })();"
  },
  {
   "before": "const BULLES=[[\"encre\",\"Foncées\"],[\"theme\",\"Couleur du thème\"],[\"douce\",\"Pastel\"]];",

@@ -24,12 +24,13 @@ async def main():
     await pg.evaluate("document.documentElement.dataset.theme='light'")
     await pg.add_script_tag(path=HERE+'/ios.js')   # habillage iPhone : barre d'onglets Liquid Glass, boutons ronds en verre
     tab=lambda t: pg.evaluate("document.querySelector('#tabs .tab[data-tab=%s]').click()"%t)
-    async def shot(n,w=1500,on=1): await pg.wait_for_timeout(w); await pg.evaluate('window.scrollTo(0,0)'); await pg.wait_for_timeout(300); await pg.evaluate('__ios(%d)'%on); await pg.wait_for_timeout(200); await pg.screenshot(path=OUT+'/'+n+'.png')
-    await tab('accueil'); await shot('01-accueil',2500,0)
+    async def shot(n,w=1500): await pg.wait_for_timeout(w); await pg.evaluate('window.scrollTo(0,0)'); await pg.wait_for_timeout(300); await pg.evaluate('__ios()'); await pg.wait_for_timeout(200); await pg.screenshot(path=OUT+'/'+n+'.png')
+    await tab('accueil'); await shot('01-accueil',2500)
     # (17 déc.) plus d'onglet Foyer : les rubriques s'ouvrent depuis les tuiles « Applications » de l'accueil
     for go,n in [('foyer','03-taches'),('courses','04-courses'),('repas','05-repas'),('agenda','06-agenda'),('budget','07-budget'),('documents','08-papiers'),('maison','11-maison')]:
       await tab('accueil'); await pg.wait_for_timeout(600); await pg.evaluate("document.querySelector('.hz-t[data-go=%s]').click()"%go); await shot(n,1800)
-    await tab('cocoony'); await shot('09-cocoony',2500,2)
+    # (22 déc.) la barre de Cocoony répond sur place, au-dessus du tiroir
+    await tab('accueil'); await pg.wait_for_timeout(600); await pg.click('#cbX'); await pg.fill('#secQ','Pain, lait et œufs'); await pg.click('#secAsk .sec-go'); await pg.wait_for_timeout(1200); await pg.fill('#secQ','Dentiste jeudi 15h'); await pg.click('#secAsk .sec-go'); await shot('09-cocoony',1500); await pg.keyboard.press('Escape'); await pg.wait_for_timeout(500)
     await tab('accueil'); await pg.wait_for_timeout(600); await pg.evaluate("document.querySelector('#famMe').click()"); await pg.wait_for_timeout(800)
     await pg.evaluate("document.querySelector('.mo-plus').click()"); await shot('10-plus',1500)
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(600)

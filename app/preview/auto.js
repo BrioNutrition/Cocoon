@@ -34,7 +34,9 @@
   back(); await wait(1500);
   app("documents"); await wait(4000); back(); await wait(1500);
   const me = $("#famMe"); if (me) me.click(); await wait(5000);   // Moi
-  tab("cocoony"); await wait(5000);
   tab("accueil"); await wait(3000);
+  // la barre de Cocoony (22 déc.) : tout se passe sur place
+  $("#cbX").click(); await wait(1500); const q = $("#secQ"); q.value = "Pain, lait, œufs"; q.dispatchEvent(new Event("input")); await wait(2000); $("#secAsk .sec-go").click(); await wait(5000);
+  $("#cbX").click(); await wait(1500);
   document.documentElement.dataset.theme = "light"; await wait(5000);
 })();
