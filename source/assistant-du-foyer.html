@@ -5252,6 +5252,19 @@ html.native-tabs.bd-top body::after{background:none;-webkit-backdrop-filter:none
 html[data-theme].acc-pouce:root body .wrap.on-home .topbar{margin-bottom:22px!important}
 html.acc-pouce.mp-on body .wrap.on-home{padding-bottom:calc(310px + env(safe-area-inset-bottom,0px))!important}
 html.acc-pouce.mp-on.dk-home .toast{bottom:calc(290px + env(safe-area-inset-bottom,0px))}
+/* (22 déc., choix C d'Angel) en-tête : logo + date, puis la photo du foyer en bande */
+html[data-theme].acc-ent:root body .wrap.on-home #brandHome{display:inline-flex!important;flex:none;cursor:pointer}
+html.acc-ent .wrap.on-home #brandHome .brand-logo{width:46px;height:46px}
+html.acc-ent .wrap.on-home>.topbar{flex-wrap:wrap}html.acc-ent .wrap.on-home>.topbar .head-right{top:23px}
+html.acc-ent #hdDt{margin-left:12px;display:grid;line-height:1.22}html.acc-ent #hdDt[hidden]{display:none}#hdDt b{font:650 17px/1.25 var(--f-body);letter-spacing:-.022em;color:var(--ink)}#hdDt small{font:500 13.5px/1.3 var(--f-body);letter-spacing:-.01em;color:var(--muted)}
+html[data-theme].acc-ent:root body .wrap.on-home #famB:not(.fam-bd){margin-left:12px!important;min-height:46px}html.acc-ent #famB:not(.fam-bd) .fam-nm{max-width:min(calc(100vw - 206px),420px)}
+html[data-theme].acc-ent:root body .wrap.on-home #famB.fam-bd{flex:0 0 100%;width:100%;height:104px;height:clamp(64px,calc(17.6svh - 32px),116px);margin:clamp(12px,2.1svh,18px) 0 0!important;padding:0 18px clamp(11px,1.7svh,15px);box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start;border-radius:26px;background:var(--surface)}
+html[data-theme].acc-ent:root body .wrap.on-home .topbar:has(>.fam-bd){margin-bottom:14px!important}
+.fb-ph{position:absolute;inset:0;z-index:-1;background:center 40%/cover no-repeat}
+.fb-ph:after,.fc-bd:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.66),rgba(0,0,0,0) 58%),linear-gradient(0deg,rgba(0,0,0,.42),rgba(0,0,0,0) 60%)}
+html.acc-ent #famB.fam-bd .fam-nm,.fc-bd>b{position:relative;z-index:1;max-width:100%;font:700 23px/1.15 var(--f-body);letter-spacing:-.03em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.08em}
+@media (max-height:620px){html.acc-ent #famB.fam-bd .fam-nm{font-size:20px}}
+html.acc-ent .fc-fr.fc-bd{position:relative;overflow:hidden;border-radius:26px;-webkit-mask-image:none;mask-image:none;display:flex;align-items:flex-end;padding:0 18px 15px;box-sizing:border-box}.fc-bd>b{pointer-events:none}
 .fl-r.nx .fl-h{color:var(--yt)}
 .fl-rien{position:relative;background:var(--bg);padding:0 0 26px}.fl-rien p{margin:0;font:550 17px/1.35 var(--f-body);letter-spacing:-.014em;color:var(--ink)}.fl-rien+.fl-d{margin-top:0!important}.fl-d:has(+.fl-rien){margin-bottom:0!important;padding-bottom:16px}
 .dk-now{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .36s cubic-bezier(.22,1,.3,1),opacity .2s,visibility 0s .36s}
@@ -5802,6 +5815,9 @@ const BAND=FIL&&true; document.documentElement.classList.toggle("acc-band",BAND)
 /* (22 déc., choix C d'Angel : « ne plus avoir un aussi gros truc en haut ») « Près du pouce » : plus de grand bandeau, la chose du moment est une petite barre
    dans le tiroir, au-dessus de Cocoony. POUR REVENIR AU GRAND BANDEAU : mettre false ici. */
 const POUCE=BAND&&true, BDQ=POUCE?"#todayCard>.fil":"#todayCard .bd"; document.documentElement.classList.toggle("acc-pouce",POUCE);
+/* (22 déc., choix C d'Angel « La bande photo ») en haut de l'accueil : le logo de l'app et la date, puis la photo du foyer en bande avec « Chez les … » dessus.
+   POUR REVENIR À LA PETITE PHOTO À LA PLACE DU LOGO : mettre false ici. */
+const ENT=POUCE&&true; document.documentElement.classList.toggle("acc-ent",ENT);
 function de(w){ w=String(w==null?"":w); return (/^[aeiouyhàâäéèêëîïôöûüœ]/i.test(w)?"d'":"de ")+w; }
 const el=(tag,attrs={},...kids)=>{ const e=document.createElement(tag); for(const [k,v] of Object.entries(attrs)){ if(v==null||v===false) continue; if(k==="class") e.className=v; else if(k==="text") e.textContent=v; else if(k.startsWith("on")) e.addEventListener(k.slice(2),v); else e.setAttribute(k,v===true?"":v); } for(const k of kids){ if(k!=null) e.append(k); } return e; };
 const membres=()=>S.membres.length?S.membres:(S.membresLoaded?[]:DEFAULT_MEMBRES);
@@ -7336,7 +7352,7 @@ function bandBt(t,fn,o){ const b=el("button",{type:"button",class:"bd-bt",text:t
     try{ if(o.ok) await sleep(320); await fn(b); if(S.mpU) S.mpU.close(); }catch(er){ BD.act=false; b.classList.remove("ok"); all.forEach(x=>{ x.disabled=false; }); writeErr(er); } }); return b; }
 function renderBand(w,me,X){ const {td,nowM,plus,tm,ev,F,TM,AD,past,cur,up,dz,open0,done0,line,rEv,rTask,disc,go,mineT,sub,ttl}=X, rem=e=>!!(e.r&&e.r.rappel);
   const mn=n=>n<60?n+" min":Math.floor(n/60)+" h"+(n%60?" "+String(n%60).padStart(2,"0"):""), dt=T0=>{ T0=parse(td); return T0.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase()); };
-  { const d=document.querySelector("#famB .fam-dt"); if(d) d.textContent=dt(); }
+  entDate();
   open0.sort(sortOpen); let [H,HT]=bandPick(ev,nowM,open0), hd=td;
   const D1=plus(1); if(!H&&!HT&&!POUCE){ const E=dayEvs(D1,me,true).filter(e=>!e.oth&&!e.b); H=E.find(e=>!e.rp&&!e.allDay)||E.find(e=>!e.rp)||E[0]||null; if(H) hd=D1; }
   const itin=l=>el("a",{class:"bd-bt",href:"https://maps.apple.com/?q="+encodeURIComponent(l),target:"_blank",rel:"noopener",text:"Itinéraire"});
@@ -7399,11 +7415,11 @@ function bandIn(){ const B=document.querySelector(BDQ), K=$("dock"), R=document.
   const A=[], add=a=>{ if(a) A.push(a); }, E=fxE(), out="cubic-bezier(.16,1,.3,1)", up=(e,y,dl,du)=>{ if(e) add(fxA(e,[{opacity:0,transform:"translate3d(0,"+y+"px,0)"},{opacity:getComputedStyle(e).opacity,transform:"none"}],{duration:du||640,delay:dl,easing:out})); };
   const H=B.getBoundingClientRect().bottom+30; R.classList.add("band-in"); window.__tabsHold=false; dockSync();
   if(!POUCE) try{ add(B.animate([{transform:"translate3d(0,-"+H+"px,0)"},{transform:"translate3d(0,0,0)"}],{pseudoElement:"::before",duration:1100,easing:fxSpring(.78,8.6),fill:"backwards"})); }catch(_){ up(B,-40,0); }
-  const T=document.querySelector(".wrap.on-home>.topbar"); if(T){ up(T.querySelector(".fam-tx"),-12,300,560); T.querySelectorAll(".head-right .bell").forEach((x,i)=>up(x,-12,360+60*i,560)); }
+  const T=document.querySelector(".wrap.on-home>.topbar"), PH=!!(T&&T.querySelector(".fam-bd")); if(T){ up(T.querySelector(".fam-tx"),-12,300,560); up(T.querySelector("#hdDt"),-12,300,560); const M=T.querySelector(".fam-bd"); if(M){ up(M,24,380,760); up(M.lastChild,16,600,620); add(fxA(M.firstChild,[{transform:"scale(1.16)"},{transform:"none"}],{duration:1500,delay:380,easing:out})); /* dans le sillage du logo */ } T.querySelectorAll(".head-right .bell").forEach((x,i)=>up(x,-12,360+60*i,560)); }
   if(!POUCE) add(fxA(B.querySelector(".bd-i"),[{opacity:0,transform:"translate3d(18px,56px,0) scale(.66) rotate(9deg)"},{opacity:1,offset:.22},{opacity:1,transform:"none"}],{duration:1050,delay:330,easing:E.pop}));
   let d=400; for(const x of B.querySelectorAll(".bd-k,.bd-t,.bd-s,.bd-bt")){ up(x,26,d,680); d+=65; }
-  { const F=document.querySelector("#todayCard .fil"); if(F) try{ add(F.animate([{transform:"scaleY(0)"},{transform:"none"}],{pseudoElement:"::before",duration:900,delay:POUCE?320:600,easing:out,fill:"backwards"})); }catch(_){} }
-  d=POUCE?260:560; for(const x of document.querySelectorAll("#todayCard .fil>*,#setupCard:not([hidden])")){ if(x.getBoundingClientRect().top>innerHeight) break; up(x,30,d,640); d+=50; }
+  { const F=document.querySelector("#todayCard .fil"); if(F) try{ add(F.animate([{transform:"scaleY(0)"},{transform:"none"}],{pseudoElement:"::before",duration:900,delay:POUCE?(PH?540:320):600,easing:out,fill:"backwards"})); }catch(_){} }
+  d=POUCE?(PH?480:260):560; for(const x of document.querySelectorAll("#todayCard .fil>*,#setupCard:not([hidden])")){ if(x.getBoundingClientRect().top>innerHeight) break; up(x,30,d,640); d+=50; }
   if(K&&K.classList.contains("on")){ add(fxA(K,[{translate:"0 calc(100% + 60px)"},{translate:"0 0px"}],{duration:900,delay:260,easing:fxSpring(.86,8.4)}));
     if(POUCE) add(fxA(K.querySelector(".dk-now.on .bd-i"),[{opacity:0,transform:"translate3d(0,26px,0) scale(.6) rotate(-10deg)"},{opacity:1,offset:.25},{opacity:1,transform:"none"}],{duration:950,delay:640,easing:E.pop}));
     d=480; for(const x of [...K.querySelectorAll(".dk-now.on .mp"),K.querySelector(".dk-ask"),...K.querySelectorAll(".dk-row .hz-t")]){ up(x,22,d,560); d+=40; } }
@@ -12039,7 +12055,7 @@ async function fondData(src,max,q){ const bm=await createImageBitmap(src), k=Mat
   c.width=Math.max(1,Math.round(bm.width*k)); c.height=Math.max(1,Math.round(bm.height*k)); c.getContext("2d").drawImage(bm,0,0,c.width,c.height); return c.toDataURL("image/jpeg",q); }
 function fondKeep(ref,data){ FOND.ref=ref; FOND.data=data; try{ localStorage.setItem("cocoon.fond",JSON.stringify({ref,data})); }catch(_){} }
 async function fondCache(ref,url){ if(!ref||FOND.ref===ref||FOND.q===ref) return; FOND.q=ref;
-  try{ const r=await fetch(url); if(!r.ok) throw 0; fondKeep(ref,await fondData(await r.blob(),1400,.85)); hubPhoto(); }catch(_){} FOND.q=null; }
+  try{ const r=await fetch(url); if(!r.ok) throw 0; fondKeep(ref,await fondData(await r.blob(),1400,.85)); hubPhoto(); if(ENT) famBar(); }catch(_){} FOND.q=null; }
 function fondPrefetch(){ if(!FOND) return; const ref=S.config&&S.config.fondFoyer; if(!ref||FOND.ref===ref) return; const u=imgUrl(ref); if(u&&!/^data:/.test(u)) fondCache(ref,u); }
 function accPhoto(){ /* (12 nov., accueil A d'Angel) la photo du foyer, floutée, en fond de l'accueil aussi */
   try{ hubPhoto(); }catch(_){} const L=$("hubPh"), u=L&&L._u; let B=$("accBg"); if(!B){ B=el("div",{id:"accBg","aria-hidden":"true"}); document.body.prepend(B); }
@@ -12056,22 +12072,27 @@ function hubBan(u){ const g=$("hubGrid"); if(!g) return; const sec=g.closest("se
   if(u&&!sec.hidden) requestAnimationFrame(()=>{ const m=$("hubMem"); if(!m||m.hidden) return; sec.style.removeProperty("--hero-gap"); const hb=h.getBoundingClientRect().bottom, gt=g.getBoundingClientRect().top, cur=parseFloat(getComputedStyle(m).marginBottom)||0; if(hb&&gt) sec.style.setProperty("--hero-gap",Math.max(12,Math.round(cur+hb+16-gt))+"px"); }); }
 /* (12 nov., Angel) cadrage de la photo : position (x, y en %) et zoom, gardés dans foyer/config.fondPos */
 const FIT_NAT={};
-function fondFit(box,u,pos){ pos=pos||{x:50,y:35,z:1}; const ap=()=>{ const n=FIT_NAT[u], W=box.clientWidth, H=box.clientHeight;
+/* (22 déc.) cadrage fait pour l'ancienne photo presque carrée → la bande : même endroit de la photo au milieu, un peu au-dessus (les visages) ; b:1 = déjà cadré pour la bande */
+function fondBd(n,pos,W,H){ pos=Object.assign({x:50,y:35,z:1},pos||{}); if(pos.b) return pos; const z=pos.z||1, c=(v)=>Math.max(0,Math.min(100,v)), k=Math.max(.9/n[0],1/n[1])*z, K=Math.max(W/n[0],H/n[1])*z,
+    cx=(pos.x/100*(n[0]*k-.9)+.45)/(n[0]*k), cy=(pos.y/100*(n[1]*k-1)+.42)/(n[1]*k), ex=n[0]*K-W, ey=n[1]*K-H;
+  return {x:ex>1?c((cx*n[0]*K-W/2)/ex*100):50,y:ey>1?c((cy*n[1]*K-H/2)/ey*100):50,z,b:1}; }
+function fondFit(box,u,pos0,bd){ let pos=pos0||{x:50,y:35,z:1}; const ap=()=>{ const n=FIT_NAT[u], W=box.clientWidth, H=box.clientHeight; if(bd&&n&&n[0]&&n[1]&&W&&H) pos=fondBd(n,pos0,W,H);
     if(!n||!n[0]||!n[1]||!W||!H||(pos.z||1)<=1.001){ box.style.backgroundSize="cover"; } else { const k=Math.max(W/n[0],H/n[1])*(pos.z||1); box.style.backgroundSize=Math.ceil(n[0]*k)+"px "+Math.ceil(n[1]*k)+"px"; }
     box.style.backgroundPosition=(pos.x==null?50:pos.x)+"% "+(pos.y==null?35:pos.y)+"%"; };
   if(FIT_NAT[u]) return ap(); ap(); const im=new Image(); im.onload=()=>{ if(im.naturalWidth) FIT_NAT[u]=[im.naturalWidth,im.naturalHeight]; ap(); }; im.src=u; }
-window.addEventListener("resize",()=>{ const h=$("hubHero"); if(h&&h._u) fondFit(h,h._u,S.config&&S.config.fondPos); });
+window.addEventListener("resize",()=>{ const h=$("hubHero"); if(h&&h._u) fondFit(h,h._u,S.config&&S.config.fondPos); if(ENT){ const b=$("famB"); if(b&&b._sig){ b._sig=null; famBar(); } } });
 function fondCrop(u,pos0){ return new Promise(res=>{ let pos=Object.assign({x:50,y:35,z:1},pos0||{}), out=null;
   const U=upSheet("fondCropPage","Recadrer la photo",()=>res(out)); U.sheet.classList.add("ev-sheet","ap-sheet"); const inn=el("div",{class:"pp-in ap-in fc-in"}); U.sheet.append(inn);
-  const H=apHead("Recadrer la photo",()=>U.close(),{id:"fcOk",label:"Valider le cadrage",onOk:()=>{ out=pos; U.close(); }});
-  const fr=el("div",{class:"fc-fr",style:'background-image:url("'+u+'");aspect-ratio:'+Math.max(.7,Math.min(1.6,(window.innerWidth||390)/430)).toFixed(3)});
+  const H=apHead("Recadrer la photo",()=>U.close(),{id:"fcOk",label:"Valider le cadrage",onOk:()=>{ toBd(); out=pos; U.close(); }});
+  const fr=el("div",{class:"fc-fr"+(ENT?" fc-bd":""),style:'background-image:url("'+u+'");aspect-ratio:'+(ENT?(Math.min(innerWidth||390,720)-40)/116:Math.max(.7,Math.min(1.6,(window.innerWidth||390)/430))).toFixed(3)},ENT?el("b",{"aria-hidden":"true",text:S.foyerNom?"Chez les "+S.foyerNom:"Mon foyer"}):null);
+  const toBd=()=>{ const n=FIT_NAT[u]; if(ENT&&!pos.b&&n&&fr.clientWidth) pos=fondBd(n,pos,fr.clientWidth,fr.clientHeight); };
   const z=el("input",{type:"range",min:"1",max:"3",step:"0.01",value:String(pos.z),"aria-label":"Zoom",class:"fc-z"});
-  const draw=()=>fondFit(fr,u,pos); z.addEventListener("input",()=>{ pos.z=+z.value; draw(); });
-  let d=null; fr.addEventListener("pointerdown",e=>{ d={x:e.clientX,y:e.clientY,p:Object.assign({},pos)}; fr.setPointerCapture(e.pointerId); });
+  const draw=()=>fondFit(fr,u,pos,ENT); z.addEventListener("input",()=>{ toBd(); pos.z=+z.value; draw(); });
+  let d=null; fr.addEventListener("pointerdown",e=>{ toBd(); d={x:e.clientX,y:e.clientY,p:Object.assign({},pos)}; fr.setPointerCapture(e.pointerId); });
   fr.addEventListener("pointermove",e=>{ if(!d) return; const n=FIT_NAT[u]; if(!n) return; const W=fr.clientWidth,Hh=fr.clientHeight,k=Math.max(W/n[0],Hh/n[1])*pos.z, ex=n[0]*k-W, ey=n[1]*k-Hh;
     if(ex>1) pos.x=Math.max(0,Math.min(100,d.p.x-(e.clientX-d.x)/ex*100)); if(ey>1) pos.y=Math.max(0,Math.min(100,d.p.y-(e.clientY-d.y)/ey*100)); draw(); });
   const up=()=>{ d=null; }; fr.addEventListener("pointerup",up); fr.addEventListener("pointercancel",up);
-  inn.append(H.hd,fr,el("div",{class:"fc-zr"},el("span",{text:"−"}),z,el("span",{text:"+"})),el("p",{class:"fc-tip",text:"Fais glisser la photo pour choisir ce qu'on voit en haut du Foyer. Le bas se fond tout seul."}));
+  inn.append(H.hd,fr,el("div",{class:"fc-zr"},el("span",{text:"−"}),z,el("span",{text:"+"})),el("p",{class:"fc-tip",text:ENT?"Fais glisser la photo pour la placer.":"Fais glisser la photo pour choisir ce qu'on voit en haut du Foyer. Le bas se fond tout seul."}));
   requestAnimationFrame(draw); }); }
 function hubMembers(){ const g=$("hubGrid"); if(!g) return; let r=$("hubMem"); if(!r){ r=el("div",{id:"hubMem",class:"hub-mem"}); g.parentNode.insertBefore(r,g); }
   const n=membres().filter(m=>m&&m.id).length; r.hidden=!n; /* (12 nov., Angel) plus de bulles : juste le nombre de membres (toucher = Réglages du foyer) */
@@ -12084,18 +12105,18 @@ function hubPhoto(){ const L=$("hubPh"), B=$("hubPhB"); if(!L||!FOND) return; co
   L.classList.toggle("ph-mini",blur); sec.classList.toggle("ph-net",!!(S.config&&S.config.fondFlou===false));
   sec.classList.toggle("has-ph",false); /* (12 nov., Angel) fond classique du thème : la photo n'est plus en fond */ if(u&&!sec.hidden){ const y=Math.round(sec.getBoundingClientRect().top+window.scrollY); if(y>0) sec.style.setProperty("--hph-top",y+"px"); } if(u){ const css='url("'+u+'")'; if(L._u!==u){ L._u=u; L.style.backgroundImage=css; } } else { L._u=null; L.style.backgroundImage=""; } hubBan(u&&!blur?L._u:u);
   /* (12 nov., Angel : « floue de base ») la photo en pleine qualité remplace la copie de l'appareil dès qu'elle est chargée */
-  { const r=ref&&imgUrl(ref); if(r&&!/^data:/.test(r)&&L._u!==r&&L._fq!==r){ L._fq=r; const im=new Image(); im.onload=()=>{ const cur=S.configLoaded?(S.config&&S.config.fondFoyer):FOND.ref; if(cur===ref){ L._u=r; L.classList.remove("ph-mini"); L.style.backgroundImage='url("'+r+'")'; hubBan(r); } }; im.onerror=()=>{ L._fq=null; }; im.src=r; } }
+  { const r=ref&&imgUrl(ref); if(r&&!/^data:/.test(r)&&L._u!==r&&L._fq!==r){ L._fq=r; const im=new Image(); im.onload=()=>{ const cur=S.configLoaded?(S.config&&S.config.fondFoyer):FOND.ref; if(cur===ref){ L._u=r; L.classList.remove("ph-mini"); L.style.backgroundImage='url("'+r+'")'; hubBan(r); if(ENT) famBar(); } }; im.onerror=()=>{ L._fq=null; }; im.src=r; } }
   if(B) B.hidden=!(isAdmin()&&!S.readOnly&&S.assets); }
 async function fondSet(ref,mini,flou,pos){ if(!S.db) return; S.config=Object.assign({},S.config||{},{fondFoyer:ref||null,fondMini:ref?mini||null:null},flou===undefined?{}:{fondFlou:!!flou},pos===undefined?{}:{fondPos:pos||null});
-  try{ await S.db.doc("foyer/config").set(S.config); }catch(e){ writeErr(e); } hubPhoto(); accPhoto(); }
+  try{ await S.db.doc("foyer/config").set(S.config); }catch(e){ writeErr(e); } hubPhoto(); accPhoto(); if(ENT) famBar(); }
 function fondPick(){ const inp=el("input",{type:"file",accept:"image/*",hidden:true}); document.body.append(inp);
   inp.addEventListener("change",async()=>{ const f=inp.files[0]; inp.remove(); if(!f) return; let big=null, mini=null; try{ try{ [big,mini]=await Promise.all([fondData(f,1400,.85),fondData(f,48,.6)]); }catch(_){}
     const up=uploadImg(f,2560); /* (12 nov., Angel) pleine qualité */ up.catch(()=>{}); const flou=false; /* (12 nov., Angel) toujours nette, plus de question ; on propose de la recadrer */ let pos=null; if(big){ pos=await fondCrop(big,null); }
     if(big) S.config=Object.assign({},S.config||{},{fondPos:pos}); /* S.config peut être gelé (base de l'artefact) : on le remplace, jamais modifié */ const L=$("hubPh"); if(big&&L){ const sec=L.closest("section"); sec.classList.toggle("ph-net",true); L.classList.remove("ph-mini"); L._u=big; L.style.backgroundImage='url("'+big+'")'; hubBan(big); }
-    if(big){ const h=$("hubHero"); if(h){ h._u=null; } hubBan(big); } toast("Envoi de la photo…");
-    try{ const ref=await up; if(big) fondKeep(ref,big); await fondSet(ref,mini,flou,pos); toast("Photo du foyer changée."); }catch(e){ imgErr(e); hubPhoto(); }
+    if(big){ const h=$("hubHero"); if(h){ h._u=null; } hubBan(big); if(ENT){ FOND.tmp=big; famBar(); } } toast("Envoi de la photo…");
+    try{ const ref=await up; if(big) fondKeep(ref,big); FOND.tmp=null; await fondSet(ref,mini,flou,pos); toast("Photo du foyer changée."); }catch(e){ FOND.tmp=null; imgErr(e); hubPhoto(); if(ENT) famBar(); }
     }catch(e){ console.error(e); toast("Photo : "+((e&&e.message)||e||"erreur")); try{ hubPhoto(); }catch(_){} } },{once:true}); inp.click(); }
-async function fondReframe(){ const h=$("hubHero"), u=h&&h._u; if(!u||!S.config) return; const pos=await fondCrop(u,S.config.fondPos); if(!pos) return; S.config=Object.assign({},S.config,{fondPos:pos}); fondFit(h,u,pos); await fondSet(S.config.fondFoyer,S.config.fondMini,false,pos); }
+async function fondReframe(){ const h=$("hubHero"), b=ENT&&$("famB"), u=(b&&b._u)||(h&&h._u); if(!u||!S.config) return; const pos=await fondCrop(u,S.config.fondPos); if(!pos) return; S.config=Object.assign({},S.config,{fondPos:pos}); if(ENT) famBar(); else fondFit(h,u,pos); await fondSet(S.config.fondFoyer,S.config.fondMini,false,pos); }
 function fondMenu(){ if(!(S.config&&S.config.fondFoyer)){ fondPick(); return; }
   let done=false; const close=()=>{ if(done) return; done=true; ov.classList.add("out"); setTimeout(()=>ov.remove(),180); };
   const o=(e,l,fn,cls)=>el("button",{type:"button",class:"clp-o dg-mo"+(cls?" "+cls:""),onclick:()=>{ close(); fn(); }},el("b",{"aria-hidden":"true",text:e}),el("span",{text:l}));
@@ -12133,12 +12154,24 @@ window.addEventListener("resize",()=>{ if(S.tab==="hub") hubPhoto(); });
 /* Mini-fiche d'un membre (toucher une bulle de l'accueil) */
 /* (13 nov., Angel) en haut de l'accueil : plus de logo ni de « Cocoon », une bulle avec les têtes de la famille qui ouvre un petit menu */
 function famBar(){ const bh=$("brandHome"); if(!bh) return; let b=$("famB"); if(!b){ b=el("button",{type:"button",id:"famB",class:"fam-b","aria-haspopup":"menu","aria-expanded":"false",onclick:e=>{ haptic(5); famMenu(e.currentTarget); }}); bh.after(b); }
-  famRow();
+  famRow(); if(ENT){ famEnt(b,bh); return; }
   /* (13 nov., Angel) logo seul à gauche, puis la bulle : rond avec la photo du foyer + « Chez les … » */
   const ref=S.config&&S.config.fondFoyer, u=ref?((FOND&&FOND.ref===ref&&FOND.data)||imgUrl(ref)||(S.config&&S.config.fondMini)||""):"", nm=(S.foyerNom||(S.config&&S.config.nom)||"").trim(), ttl=nm?"Chez les "+nm:"Mon foyer", pos=(S.config&&S.config.fondPos)||{x:50,y:35,z:1}, sig=u+"|"+ttl+"|"+JSON.stringify(pos);
   if(b._sig===sig) return; b._sig=sig; b.setAttribute("aria-label",ttl+" : membres et réglages");
   const ph=el("span",{class:"fam-ph"+(u?"":" none"),"aria-hidden":"true"}); if(u){ ph.style.backgroundImage='url("'+u+'")'; ph.style.backgroundPosition=(pos.x==null?50:pos.x)+"% "+(pos.y==null?35:pos.y)+"%"; ph.style.backgroundSize=(pos.z&&pos.z>1.001)?Math.round(pos.z*100)+"% auto":"cover"; } /* (13 nov., Angel) même cadrage que la photo du Foyer */ else ph.textContent=(nm||"🏠").charAt(0).toUpperCase();
   b.replaceChildren(ph,BAND?el("span",{class:"fam-tx"},el("span",{class:"fam-nm",text:ttl}),el("span",{class:"fam-dt",text:today().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase())})):el("span",{class:"fam-nm",text:ttl})); }
+/* (22 déc., choix C d'Angel « La bande photo ») le logo et la date sur la première ligne, la photo du foyer en bande dessous (toucher = membres et réglages) ;
+   foyer sans photo : pas de bande vide, « Chez les … » et la date restent à côté du logo. La mini-photo floue est peinte dessous en attendant la vraie. */
+function entDate(){ const t=today().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase()), i=t.indexOf(" "), put=(q,v)=>{ const e=document.querySelector(q); if(e&&e.textContent!==v) e.textContent=v; };
+  put("#famB .fam-dt",t); put("#hdDt b",t.slice(0,i)); put("#hdDt small",t.slice(i+1)); }
+function famEnt(b,bh){ const T=bh.parentNode, C=S.config||{}, ref=S.configLoaded?C.fondFoyer:FOND.ref, nm=(S.foyerNom||C.nom||"").trim(), ttl=nm?"Chez les "+nm:"Mon foyer", pos=C.fondPos||null;
+  let u=FOND.tmp||(ref&&FOND.ref===ref&&FOND.data)||null; if(ref&&!FOND.tmp){ const f=imgUrl(ref), L=$("hubPh"); if(f&&(!u||(pos&&pos.z>1.2&&L&&L._u===f))) u=f; } /* zoomée : la pleine qualité dès qu'elle est chargée */
+  const has=!!(ref||FOND.tmp), mini=has&&!FOND.tmp&&C.fondMini||"", sig=[has,u,mini,ttl,JSON.stringify(pos)].join("|"); if(b._sig===sig) return; b._sig=sig; b._u=u;
+  let d=$("hdDt"); if(!d){ d=el("div",{id:"hdDt"},el("b"),el("small")); bh.after(d); } d.hidden=!has; b.classList.toggle("fam-bd",has); b.setAttribute("aria-label",ttl+" : membres et réglages");
+  if(has){ if(b!==T.lastElementChild) T.append(b); let p=b.querySelector(".fb-ph"); if(!p){ p=el("span",{class:"fb-ph","aria-hidden":"true"}); b.replaceChildren(p,el("span",{class:"fam-nm"})); }
+    b.lastChild.textContent=ttl; p.style.backgroundImage=[u,mini].filter(Boolean).map(x=>'url("'+x+'")').join(","); fondFit(p,u||mini,pos,true); }
+  else { if(d.nextElementSibling!==b) d.after(b); b.replaceChildren(el("span",{class:"fam-tx"},el("span",{class:"fam-nm",text:ttl}),el("span",{class:"fam-dt"}))); }
+  entDate(); }
 /* (14 déc., Angel : choix A) mon rond de profil tout à droite, après la boîte aux lettres ; toucher = mon profil */
 function famRow(){ const hr=document.querySelector(".wrap>.topbar .head-right"); if(!hr) return; let b=$("famMe");
   if(!b){ b=el("button",{type:"button",id:"famMe",class:"bell fam-me","aria-label":"Mon espace",onclick:()=>{ haptic(5); const t=document.querySelector('#tabs .tab[data-tab="moi"]'); if(t) t.click(); else setTab("moi"); }}); hr.append(b); }
@@ -12153,6 +12186,7 @@ function famMenu(btn){ const old=document.querySelector(".ev-pop"); if(old){ old
   pop._close=close; const away=e=>{ if(!pop.contains(e.target)&&!btn.contains(e.target)) close(); }; const me=meId();
   [...humains(),...membres().filter(m=>typeOf(m)==="animal")].filter(m=>m&&m.id).forEach(m=>pop.append(el("button",{type:"button",role:"menuitem",class:"ev-pi fam-pi",onclick:()=>{ close(); openProfile(m.id); }},avatar(m.id,28),el("span",{text:m.id===me?m.nom+" (moi)":m.nom}))));
   pop.append(el("div",{class:"ev-sep"}),popItem("🏠","Réglages du foyer",()=>{ close(); openFoyerSettings(); }));
+  if(ENT&&isAdmin()&&!S.readOnly&&S.assets&&!(S.config&&S.config.fondFoyer)) pop.append(popItem("📷","Ajouter une photo",()=>{ close(); fondPick(); }));
   if(isAdmin()&&!S.readOnly) pop.append(popItem("➕","Inviter quelqu'un",()=>{ close(); openInvite(); }));
   const r=btn.getBoundingClientRect(); pop.style.position="fixed"; pop.style.zIndex="90"; pop.style.top=(r.bottom+8)+"px"; pop.style.left=r.left+"px"; pop.style.right="auto"; pop.style.transformOrigin="top left";
   document.body.append(pop); requestAnimationFrame(()=>pop.classList.add("in")); setTimeout(()=>document.addEventListener("pointerdown",away,true),0); }
@@ -14876,7 +14910,7 @@ async function bootOutInner(){
   const b=$("boot"), logo=$("bootLogo"), reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   const sp=$("splash"), splashOn=sp&&!sp.hidden, wiz=$("wizard")&&!$("wizard").hidden;
   window.scrollTo({top:0});
-  const target=(FIL&&document.querySelector("#famB .fam-ph"))||document.querySelector(".brand-logo"), tr=target?target.getBoundingClientRect():null;
+  const target=(FIL&&!ENT&&document.querySelector("#famB .fam-ph"))||document.querySelector(".brand-logo"), tr=target?target.getBoundingClientRect():null;
   const canFly=!reduced&&!splashOn&&!wiz&&tr&&tr.width>0&&!(S.edit);
   S.entering=true; S.entT=setTimeout(entryDone,4000);
   if(splashOn&&!reduced&&logo&&$("spLogo")){ try{ await flySplash(b,logo); b.remove(); }catch(_){ b.remove(); splashIntro(); } entryDone(); return; }
@@ -14891,7 +14925,7 @@ async function bootOutInner(){
   const W=document.querySelector(".wrap");
   /* (22 déc.) accueil avec bandeau : tout arrive ensemble (voir bandIn) */
   if(BAND&&S.tab==="accueil"&&document.querySelector(BDQ)){ b.querySelector(".bt-bg").getAnimations().forEach(a=>a.cancel()); b.querySelector(".bt-bg").style.opacity="0"; bandBar();
-    const fly=flyLogo(logo,target,900), end=bandIn(); await fly; try{ await logo.animate([{opacity:1},{opacity:0}],{duration:200,easing:"ease-out",fill:"forwards"}).finished; }catch(_){}
+    const fly=flyLogo(logo,target,900), end=bandIn(); await fly; if(!ENT) try{ await logo.animate([{opacity:1},{opacity:0}],{duration:200,easing:"ease-out",fill:"forwards"}).finished; }catch(_){}
     b.remove(); bandBar(); end.then(entryDone,entryDone); return; }
   const fly=flyLogo(logo,target,980); W.classList.add("arrive");
   /* la barre d'onglets arrive au moment où la carte « Aujourd'hui » apparaît */
@@ -14899,7 +14933,7 @@ async function bootOutInner(){
     if(dc&&!dc.hidden&&dc.offsetParent){ dc.addEventListener("animationstart",go,{once:true}); setTimeout(go,1600); } else setTimeout(go,580); }
   /* l'accueil se dévoile en fondu de gauche à droite pendant que le logo rejoint sa place */
   try{ const cl=BAND?"-50vw":"0", cr=BAND?"-50vw":"0%", sw=W.animate([{opacity:0,clipPath:"inset(0 100% 0 "+cl+")"},{opacity:.35,clipPath:"inset(0 55% 0 "+cl+")",offset:.35},{opacity:1,clipPath:"inset(0 "+cr+" 0 "+cl+")"}],{duration:1000,delay:80,easing:"cubic-bezier(.3,.7,.25,1)",fill:"backwards"}); sw.finished.then(()=>{ try{ sw.cancel(); }catch(_){} }).catch(()=>{}); }catch(_){}
-  await fly; if(FIL) try{ await logo.animate([{opacity:1},{opacity:0}],{duration:200,easing:"ease-out",fill:"forwards"}).finished; }catch(_){}
+  await fly; if(FIL&&!ENT) try{ await logo.animate([{opacity:1},{opacity:0}],{duration:200,easing:"ease-out",fill:"forwards"}).finished; }catch(_){}
   b.remove(); endArrive(W);
 }
 if($("boot")){ bootLock(true); setTimeout(()=>{ if(!$("boot")) bootLock(false); },9000); }
