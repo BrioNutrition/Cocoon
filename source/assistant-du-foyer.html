@@ -7455,13 +7455,15 @@ function dockSet(open){ const K=$("dock"), bg=$("dkBg"); if(!K) return; DK.open=
   K.querySelector(".dk-more").inert=!open; K.querySelector(".dk-g").setAttribute("aria-expanded",String(open)); }
 /* le tiroir suit le doigt ; au lâcher : ouvert ou fermé selon l'élan, sinon selon la moitié du chemin */
 function dockDrag(K){ let id=null, x0=0, y0=0, p0=0, p=0, mode=0, ly=0, lt=0, vy=0, ate=false; const bg=()=>$("dkBg");
-  K.addEventListener("pointerdown",e=>{ if(e.pointerType==="mouse"&&(e.button!==0||e.target.id==="secQ")) return; ate=false; if(CB.on) return; id=e.pointerId; x0=e.clientX; y0=ly=e.clientY; lt=e.timeStamp; vy=0; mode=0; ate=false; p=p0=DK.open?1:0; });
+  K.addEventListener("pointerdown",e=>{ if(e.pointerType==="mouse"&&(e.button!==0||e.target.id==="secQ")) return; ate=false; if(CB.on||(e.pointerType==="touch"&&e.clientY>innerHeight-(parseFloat(getComputedStyle(K).paddingBottom)-10))) return; /* tout en bas (zone du trait d'iOS) : c'est le geste qui ferme l'app, pas le tiroir */ id=e.pointerId; x0=e.clientX; y0=ly=e.clientY; lt=e.timeStamp; vy=0; mode=0; ate=false; p=p0=DK.open?1:0; });
   K.addEventListener("pointermove",e=>{ if(e.pointerId!==id) return; const dy=e.clientY-y0;
     if(!mode){ if(Math.hypot(dy,e.clientX-x0)<7) return; if(Math.abs(dy)<Math.abs(e.clientX-x0)){ id=null; return; } mode=1; ate=true; y0=e.clientY; dockMeasure(); K.classList.add("drag"); bg().classList.add("drag"); try{ K.setPointerCapture(id); }catch(_){} return; }
     p=p0-dy/(K._dh||1); { const h=K._dh||1, o=(p>1?p-1:p<0?-p:0)*h, e=30*(1-1/(o*.5/30+1))/h; p=p>1?1+e:p<0?-e:p; } /* élastique : 30 px au plus */ dockP(p); const dt=e.timeStamp-lt; if(dt>0) vy=.7*((e.clientY-ly)/dt)+.3*vy; ly=e.clientY; lt=e.timeStamp; });
-  const end=e=>{ if(e.pointerId!==id) return; id=null; if(!mode) return; if(e.timeStamp-lt>90) vy=0; const o=vy<-.3?true:vy>.3?false:p>.5; if(o!==DK.open) haptic(5); void K.offsetWidth; dockSet(o); };
-  ["pointerup","pointercancel","lostpointercapture"].forEach(t=>K.addEventListener(t,end)); /* le doigt perdu en route (capture d'écran, geste du téléphone, appel) : le tiroir se range quand même */
-  const lost=()=>{ if(id!==null) end({pointerId:id,timeStamp:1e15}); }; addEventListener("blur",lost); document.addEventListener("visibilitychange",()=>{ if(document.hidden) lost(); });
+  const back=()=>{ if(id===null) return; id=null; if(mode){ void K.offsetWidth; dockSet(DK.open); } }; /* le doigt repris par le téléphone (fermer l'app, capture d'écran, appel) : le tiroir revient comme il était, jamais d'élan */
+  K.addEventListener("pointerup",e=>{ if(e.pointerId!==id) return; id=null; if(!mode) return; if(e.timeStamp-lt>90) vy=0; const o=vy<-.3?true:vy>.3?false:p>.5; if(o!==DK.open) haptic(5); void K.offsetWidth; dockSet(o); });
+  K.addEventListener("pointercancel",e=>{ if(e.pointerId===id) back(); });
+  K.addEventListener("lostpointercapture",e=>{ if(e.pointerId===id&&e.target===K) back(); }); /* au doigt, l'icône touchée au départ « perd » elle aussi le doigt quand le tiroir le prend : ne compter que le tiroir */
+  addEventListener("blur",back); document.addEventListener("visibilitychange",()=>{ if(document.hidden) back(); });
   K.addEventListener("click",e=>{ if(ate){ ate=false; e.stopPropagation(); e.preventDefault(); } },true); }
 /* rester appuyé sur Cocoony = les raccourcis (comme sur l'onglet) */
 function cxHold(b){ let tm=0, x0=0, y0=0, fired=false; const stop=()=>{ clearTimeout(tm); tm=0; };

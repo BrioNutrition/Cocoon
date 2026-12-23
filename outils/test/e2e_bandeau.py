@@ -35,8 +35,8 @@ async def main():
     chk('le tiroir se détache de la page (sa couleur à lui)',await pg.evaluate("(()=>{const c=(s,p)=>getComputedStyle(document.querySelector(s),p),d=c('#dock').backgroundColor;return d!==c('body').backgroundColor&&d===c('#dock','::before').backgroundColor&&c('#tabs','::after').opacity==='0'})()"))
     q=await pg.evaluate("(()=>{const r=document.querySelector('.dk-g').getBoundingClientRect();return [r.left+r.width/2,r.top+12,document.querySelector('.dk-more').offsetHeight]})()"); await pg.mouse.move(q[0],q[1]); await pg.mouse.down(); await pg.mouse.move(q[0],q[1]-150,steps=6); await pg.mouse.move(q[0],20,steps=8); await pg.wait_for_timeout(120)
     z=await pg.evaluate("(()=>{const K=document.querySelector('#dock'),r=K.getBoundingClientRect(),b=getComputedStyle(K,'::before');return [innerHeight-r.bottom,-parseFloat(b.bottom)]})()"); chk('tiré trop haut : 30 px au plus, rien ne se voit dessous (%d px)'%z[0],0<=z[0]<=31 and z[1]>z[0]+100)
-    await pg.evaluate("window.dispatchEvent(new Event('blur'))"); await pg.wait_for_timeout(600); chk('doigt perdu en route : le tiroir se remet en place',await pg.evaluate("Math.abs(document.querySelector('#dock').getBoundingClientRect().bottom-innerHeight)<1.5&&!document.querySelector('#dock').classList.contains('drag')"))
-    await pg.mouse.up(); await pg.mouse.click(196,60); await pg.wait_for_timeout(600)
+    await pg.evaluate("window.dispatchEvent(new Event('blur'))"); await pg.wait_for_timeout(600); chk('doigt perdu en route : le tiroir revient comme il était (fermé), sans jour dessous',await pg.evaluate("(()=>{const K=document.querySelector('#dock');return +K.style.getPropertyValue('--p')===0&&!K.classList.contains('drag')&&K.getBoundingClientRect().bottom>=innerHeight-1.5&&+getComputedStyle(document.querySelector('#dkBg')).opacity===0})()"))
+    await pg.mouse.up(); await pg.wait_for_timeout(600)
     chk('la liste n\'est jamais vide',await pg.locator('.fil .fl-r').count()>0)
     await pg.evaluate("document.getElementById('navAdd').click()"); await pg.fill('#quickTitle',"Rendre les clés aujourd'hui"); await pg.click('#quickForm button[type=submit]'); await pg.wait_for_timeout(900)
     for w,h in ((393,659),(375,548),(430,932)):
@@ -58,6 +58,18 @@ async def main():
     await pg.click('#fysPhB'); await pg.wait_for_timeout(300); chk('l\'appareil photo : changer, recadrer, retirer',(await pg.inner_text('.fy-pop')).split()[::3]==['Changer','Recadrer','Retirer'])
     await pg.click('#fysPhB'); await pg.wait_for_timeout(300); await pg.click('#fySetPage button[aria-label="Fermer"]'); await pg.wait_for_timeout(700)
     chk('pas de photo sur l\'accueil : la liste juste sous le logo',await pg.evaluate("!document.querySelector('.wrap.on-home>.topbar [style*=\"url(\"]')&&document.querySelector('.fil>.fl-d').getBoundingClientRect().top<150"))
+    # le tiroir au doigt (vrais touchers, pas la souris : l'ordre des événements n'est pas le même)
+    tc=await pg.context.new_cdp_session(pg); await tc.send('Emulation.setSafeAreaInsetsOverride',{'insets':{'bottom':34,'bottomMax':34}}); await pg.wait_for_timeout(300)
+    async def doigt(y0,y1,fin='touchEnd',n=6):
+      await tc.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':196,'y':y0,'id':1}]})
+      for i in range(1,n+1): await tc.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':196,'y':y0+(y1-y0)*i/n,'id':1}]}); await pg.wait_for_timeout(16)
+      await tc.send('Input.dispatchTouchEvent',{'type':fin,'touchPoints':[]}); await pg.wait_for_timeout(600); return await pg.evaluate("+document.querySelector('#dock').style.getPropertyValue('--p')||0")
+    dt="document.querySelector('#dock').getBoundingClientRect().top"; y=await pg.evaluate(dt); ic=await pg.evaluate("document.querySelector('#dock .dk-row .hz-fi').getBoundingClientRect().top+20")
+    chk('glisser vers le haut ouvre le tiroir',await doigt(y+12,y-140)==1); y=await pg.evaluate(dt); chk('glisser vers le bas le referme',await doigt(y+12,y+170)==0)
+    chk('un petit coup sur les icônes l\'ouvre',await doigt(ic,ic-70,n=4)==1); y=await pg.evaluate(dt); await doigt(y+12,y+170)
+    chk('fermer l\'app (geste depuis le bord bas) ne l\'ouvre pas',await doigt(845,770,'touchCancel',4)==0 and await pg.evaluate("+getComputedStyle(document.querySelector('#dkBg')).opacity")==0)
+    chk('doigt repris par le téléphone : il revient comme il était',await doigt(ic,ic-90,'touchCancel',4)==0)
+    await tc.send('Emulation.setSafeAreaInsetsOverride',{'insets':{}}); await pg.wait_for_timeout(300)
     # le tiroir : 5 applications, le champ de Cocoony
     chk('5 applications dans la rangée',await pg.locator('#dock .dk-row .hz-t').count()==5); 
     # la barre de Cocoony : tout se passe sur place, plus de page à part
