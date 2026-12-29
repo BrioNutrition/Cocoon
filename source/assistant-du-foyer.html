@@ -5284,6 +5284,32 @@ html.cb-on .dk-now.on{grid-template-rows:0fr;opacity:0;visibility:hidden;transit
 @media (max-height:620px){.mp.lg .mp-x b{font-size:14px;line-height:1.14}.mp.lg .mp-x small{font-size:13px;line-height:1.24}.mp-m{height:56px}.mp .bd-i{width:46px}.mp .bd-bt{height:40px}.mp{border-radius:20px;margin-bottom:9px}}
 @media (max-width:350px){.mp .bd-i{width:46px}.mp .bd-bt{padding:0 13px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.dk-now,.dk-now.on,html.cb-on .dk-now.on{transition:none}}
+/* ===== (29 déc., choix C d'Angel) accueil « La molette » (html.acc-mol, voir la constante MOL et MO) ===== */
+html[data-theme].acc-mol:root body .wrap.on-home .topbar{margin-bottom:-24px!important}
+html[data-theme].acc-mol:root body .wrap.on-home #dayCard{margin-top:0!important}
+html.acc-mol body .wrap.on-home{padding-bottom:0!important}html.acc-mol .dk-fade{display:none}
+.mlt{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.mlt.drag{cursor:grabbing}
+.mlt-see{position:absolute;inset:18px 6px 72px;pointer-events:none} /* le trou de la visite guidée */
+.mlt-d,.mlt-x,.mlt-dl,.mlt-rg,.mlt-mk,.mlt-dg{position:absolute;top:0}.mlt-dl,.mlt-rg,.mlt-mk,.mlt-dg{will-change:transform}
+.mlt-d{left:0;width:var(--ds);height:var(--ds);border-radius:50%;display:grid;place-items:center;background:var(--hb);visibility:hidden;cursor:pointer}
+.mlt-d>svg{grid-area:1/1;width:70%;overflow:visible;pointer-events:none}.mlt-d>svg .h{fill:rgba(70,30,80,.13)}.mlt-d>svg .b{fill:var(--hb)}
+.mlt-ck{position:absolute;inset:0;border-radius:50%;background:#3CC37A;display:grid;place-items:center;visibility:hidden}.mlt-ck svg{width:46%}.mlt-ck path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16 20;stroke-dashoffset:17}
+.mlt-av{position:absolute;right:1%;bottom:1%;display:flex}.mlt-av .av{width:40px;height:40px;font-size:17px;box-shadow:0 0 0 4px var(--bg);margin-left:-10px}.mlt-av .av:first-child{margin-left:0}.mlt.md .mlt-av .av{width:32px;height:32px;font-size:14px;box-shadow:0 0 0 3px var(--bg)}
+.mlt-x{left:max(16px,50% - 230px);right:max(16px,50% - 230px);text-align:center;visibility:hidden;opacity:0}
+.mlt-x h2{margin:0;font:inherit}.mlt-o{all:unset;box-sizing:border-box;display:block;font:750 34px/1.1 var(--f-body);letter-spacing:-.027em;color:var(--ink);text-wrap:balance;overflow-wrap:anywhere;width:100%;text-align:center;max-height:2.34em;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em;-webkit-tap-highlight-color:transparent}button.mlt-o{cursor:inherit}
+.mlt-x.cut .mlt-o{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;padding-bottom:0;margin-bottom:0}
+.mlt-x p{margin:5px 0 0;font:450 16px/1.32 var(--f-body);letter-spacing:-.012em;color:var(--muted);text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.mlt-x.one p{-webkit-line-clamp:1}.mlt-x.np p{display:none}
+.mlt-b{display:flex;justify-content:center;gap:9px;margin-top:14px}.mlt.sm .mlt-b{margin-top:11px}
+.mlt-bt{all:unset;box-sizing:border-box;min-width:0;height:46px;padding:0 20px;border-radius:23px;background:var(--sunk);color:var(--ink);font:650 16px/46px var(--f-body);letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;-webkit-tap-highlight-color:transparent}.mlt-bt:first-child:not(.sec){flex:none;background:var(--y);color:#1C1B2E}.mlt.sm .mlt-bt{height:42px;line-height:42px;padding:0 17px;font-size:15px}
+.mlt button:focus-visible,.mlt a:focus-visible{outline:2.5px solid var(--y);outline-offset:3px;border-radius:14px}.mlt-bt:focus-visible{border-radius:23px!important}
+.mlt .sr-only:focus-visible{width:auto;height:auto;clip:auto;left:16px;top:4px;z-index:3;padding:8px 14px;background:var(--surface);color:var(--ink);border:0;font:600 14px var(--f-body)}
+.mlt-dl{border-radius:50%;background:color-mix(in srgb,var(--surface) 62%,var(--bg))}html[data-theme="light"] .mlt-dl{background:var(--surface)}
+.mlt-rg{overflow:visible;pointer-events:none}.mlt-rg line{stroke:var(--ink);stroke-width:2;stroke-linecap:round;opacity:.26}
+.mlt-mk{left:50%;width:4px;height:15px;margin-left:-2px;border-radius:2px;background:var(--y)}
+.mlt-dg{left:0;right:0;text-align:center;pointer-events:none}.mlt-dg b{display:block;font:740 34px/1 var(--f-body);letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--ink)}.mlt-dg b.lg{font-size:26px;line-height:34px;letter-spacing:-.03em}
+.mlt-dg small{display:block;margin-top:6px;font:650 15.5px/1.15 var(--f-body);letter-spacing:-.015em;color:var(--y);font-variant-numeric:tabular-nums}html[data-theme="light"] .mlt-dg small{color:var(--yt)}.mlt-dg small.late{color:#FF7A6E}html[data-theme="light"] .mlt-dg small.late{color:#C2281C}
+.mlt.xs .mlt-b{margin-top:8px}.mlt.xs .mlt-bt{height:38px;line-height:38px}.mlt.xs .mlt-dg b{font-size:26px}.mlt.xs .mlt-dg b.lg{font-size:21px;line-height:26px}.mlt.xs .mlt-dg small{margin-top:3px;font-size:14px}
+html.acc-mol.dk-home:not(.cb-on) .toast{bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}html.acc-mol.dk-home .toast:not(:has(.undo)){pointer-events:none} /* sur la barre de Cocoony, pas sur l'heure ; le doigt passe au travers */
 /* pendant l'arrivée, c'est bandIn qui fait monter le tiroir */
 html.band-in #dock,html.band-in #dock.on{transition:none}
 @media (prefers-reduced-motion:reduce){.bd-sw:before,.bd-sw>*{animation:none}}
@@ -5813,7 +5839,9 @@ const CB={on:false,talk:false,at:0,y:0,ph:0}; /* la barre de Cocoony (22 déc.) 
 const BAND=FIL&&true; document.documentElement.classList.toggle("acc-band",BAND);
 /* (22 déc., choix C d'Angel : « ne plus avoir un aussi gros truc en haut ») « Près du pouce » : plus de grand bandeau, la chose du moment est une petite barre
    dans le tiroir, au-dessus de Cocoony. POUR REVENIR AU GRAND BANDEAU : mettre false ici. */
-const POUCE=BAND&&true, BDQ=POUCE?"#todayCard>.fil":"#todayCard .bd"; document.documentElement.classList.toggle("acc-pouce",POUCE);
+/* (29 déc., choix C d'Angel) « La molette » : la journée tourne comme une roue, une chose à la fois en grand au centre, l'heure sur un cadran au-dessus du tiroir (voir MO).
+   POUR REVENIR À « PRÈS DU POUCE » (la liste et la petite barre) : mettre MOL à false ici. */
+const POUCE=BAND&&true, MOL=POUCE&&true, BDQ=MOL?"#todayCard>.mlt":POUCE?"#todayCard>.fil":"#todayCard .bd"; document.documentElement.classList.toggle("acc-mol",MOL); document.documentElement.classList.toggle("acc-pouce",POUCE);
 /* (22 déc., Angel) en haut de l'accueil : le logo de l'app, « Chez les … » et la date à côté (la photo du foyer est dans les Réglages du foyer).
    POUR REVENIR À LA PETITE PHOTO À LA PLACE DU LOGO : mettre false ici. */
 const ENT=POUCE&&true; document.documentElement.classList.toggle("acc-ent",ENT);
@@ -7329,7 +7357,7 @@ function bandRoom(B){ const h=B.querySelector(".bd-t"); if(!h||!h.clientWidth) r
   if(svh()-kh-y<128){ B.classList.add("bd-c"); bandFit(h); } }
 /* ---------- La petite barre « Près du pouce » (22 déc., choix C d'Angel) : dessin, titre, « Dans 38 min » et un bouton, dans le tiroir au-dessus de Cocoony ----------
    BD.o = la chose du moment (null : rien, la barre se replie), BD.mk = la refabrique (boutons neufs) pour l'ouvrir en grand (mpOpen). */
-function mpDraw(){ const K=$("dock"), N=K&&K.querySelector(".dk-now"), o=meId()?BD.o:null, R=document.documentElement; R.classList.toggle("mp-on",!!o); if(!N) return; N.classList.toggle("on",!!o); N.inert=!o;
+function mpDraw(){ if(MOL) return; const K=$("dock"), N=K&&K.querySelector(".dk-now"), o=meId()?BD.o:null, R=document.documentElement; R.classList.toggle("mp-on",!!o); if(!N) return; N.classList.toggle("on",!!o); N.inert=!o;
   if(!o){ BD.kick=null; BD.mpk=""; mpFill(); return; }
   const hb=o.ill[1]||(HIL[o.ill[0]]||HIL.cal)[0], sw=BD.mpk&&BD.mpk!==o.key&&!FX_RM(), M=el("div",{class:"mp"}), i=el("span",{class:"bd-i","aria-hidden":"true"}), b=el("b",{text:o.t}), k=el("small"), a=o.bs[0]; M.style.setProperty("--hb",hb); bandLid(M,o); i.innerHTML=bandSvg(o);
   M.append(el("button",{type:"button",class:"mp-m","aria-haspopup":"dialog",onclick:()=>{ haptic(5); mpOpen(); }},i,el("span",{class:"mp-x"},b,k)),...(a?[a]:[])); N.firstElementChild.replaceChildren(M);
@@ -7354,26 +7382,29 @@ function renderBand(w,me,X){ const {td,nowM,plus,tm,ev,F,TM,AD,past,cur,up,dz,op
   entDate();
   open0.sort(sortOpen); let [H,HT]=bandPick(ev,nowM,open0), hd=td;
   const D1=plus(1); if(!H&&!HT&&!POUCE){ const E=dayEvs(D1,me,true).filter(e=>!e.oth&&!e.b); H=E.find(e=>!e.rp&&!e.allDay)||E.find(e=>!e.rp)||E[0]||null; if(H) hd=D1; }
-  const itin=l=>el("a",{class:"bd-bt",href:"https://maps.apple.com/?q="+encodeURIComponent(l),target:"_blank",rel:"noopener",text:"Itinéraire"});
-  const mk=()=>{ let o;
-  if(H){ const e=H, dem=hd!==td, bs=[], t0=e.h?tm(e.m):"", hs=x=>x?x.replace(/(\d{1,2})h(\d{2})?/g,(z,a,b)=>a+":"+(b||"00")):""; let s=[], s2="", t=ttl(e);
-    if(e.b){ const W=binWho(e.b), q=(e.b.qui||[]).filter(id=>membre(id).nom), nx=W.tour&&q.length>1?q[((e.b.tourIdx||0)+1)%q.length]:null; t=(e.b.nom||"Poubelle").trim(); s=[e.b.veille?"collecte demain matin":"collecte ce matin",W.tour?"c'est ton tour":""];
-      bs.push(bandBt("C'est sorti",b=>binDone(e.b,b),{ok:1})); bs.push(nx&&nx!==me?bandBt(membre(nx).nom+" s'en charge",async()=>{ await S.db.collection("poubelles").doc(e.b.id).update({tourIdx:((e.b.tourIdx||0)+1)%q.length}); toast("C'est noté : au tour "+esc(de(membre(nx).nom))+"."); },{}):bandBt("Voir",e.fn)); }
-    else if(e.rp){ s=[e.who]; bs.push(bandBt("Ingrédients",()=>openIngSheet(e.rp.plat)),bandBt("Changer",()=>openRepas(hd,e.sl))); }
+  /* bt = la fabrique des boutons (bandBt pour le bandeau et la barre, moBt pour la molette) */
+  const itin=(l,bt)=>{ const href="https://maps.apple.com/?q="+encodeURIComponent(l); return bt===bandBt?el("a",{class:"bd-bt",href,target:"_blank",rel:"noopener",text:"Itinéraire"}):bt("Itinéraire",null,{href}); };
+  const oEv=(e,hd,bt)=>{ const dem=hd!==td, bs=[], t0=e.h?tm(e.m):"", hs=x=>x?x.replace(/(\d{1,2})h(\d{2})?/g,(z,a,b)=>a+":"+(b||"00")):""; let s=[], s2="", t=ttl(e);
+    if(e.b){ const W=binWho(e.b), q=(e.b.qui||[]).filter(id=>membre(id).nom), nx=W.tour&&q.length>1?q[((e.b.tourIdx||0)+1)%q.length]:null; t=(e.b.nom||"Poubelle").trim(); s=[e.b.veille?(dem?"collecte le lendemain matin":"collecte demain matin"):dem?"collecte le matin":"collecte ce matin",W.tour?(e.oth?W.label.replace(/^T/,"t"):"c'est ton tour"):""];
+      if(!dem) bs.push(bt("C'est sorti",b=>binDone(e.b,b),{ok:1})); bs.push(!dem&&!e.oth&&nx&&nx!==me?bt(membre(nx).nom+" s'en charge",async()=>{ await S.db.collection("poubelles").doc(e.b.id).update({tourIdx:((e.b.tourIdx||0)+1)%q.length}); toast("C'est noté : au tour "+esc(de(membre(nx).nom))+"."); },{}):bt("Voir",e.fn)); }
+    else if(e.rp){ s=[e.who]; bs.push(bt("Ingrédients",()=>openIngSheet(e.rp.plat)),bt("Changer",()=>openRepas(hd,e.sl))); }
     else if(e.lo){ const M=(e.lo.x.materiel||[]).map(m=>m.nom).filter(Boolean); s=[e.lieu,e.acct]; s2=M.length?"À prendre : "+M.join(", ").toLowerCase():"";
-      if(!e.lo.acc&&humains().length>1) bs.push(bandBt("Qui y va ?",b=>loOccMenu(b,e.lo),{menu:1})); if(e.lieu) bs.push(itin(e.lieu)); if(e.lo.acc===me&&humains().length>1) bs.push(bandBt("Je ne peux pas",b=>loOccMenu(b,e.lo),{menu:1})); if(bs.length<2) bs.push(bandBt("Voir",e.fn)); }
-    else if(rem(e)){ s=[e.m>nowM||dem?"rappel":""]; bs.push(bandBt("C'est fait",()=>S.db.collection("rdv").doc(e.r.id).update({fait:true,faitPar:me,faitLe:Date.now()}),{ok:1}));
-      const h2=Math.min(23*60+45,Math.max(nowM,e.m)+60); if(!dem&&e.h) bs.push(bandBt("Dans 1 h",async()=>{ await S.db.collection("rdv").doc(e.r.id).update({heure:String(Math.floor(h2/60)).padStart(2,"0")+":"+String(h2%60).padStart(2,"0")}); toast("Rappel à "+tm(h2)+"."); },{})); else bs.push(bandBt("Voir",e.fn)); }
-    else if(e.r){ s=[e.lieu,e.r.heureFin?"jusqu'à "+tm(e.end):""]; if(e.lieu) bs.push(itin(e.lieu)); bs.push(bandBt("Voir",e.fn)); }
-    else { const x=t.split(" · "); if(e.k==="anniversaire"&&x[1]){ t=x[0]; s=[x[1]]; } else s=[e.evt?e.s.replace(/ · /g,", "):""]; bs.push(bandBt("Voir",e.fn)); }
+      if(!e.lo.acc&&humains().length>1) bs.push(bt("Qui y va ?",b=>loOccMenu(b,e.lo),{menu:1})); if(e.lieu) bs.push(itin(e.lieu,bt)); if(e.lo.acc===me&&humains().length>1) bs.push(bt("Je ne peux pas",b=>loOccMenu(b,e.lo),{menu:1}));
+      if(MOL&&e.lo.acc&&e.lo.acc!==me&&!e.lo.pour.includes(me)&&typeOf(meM()||{})!=="enfant") bs.push(bt("J'y vais",()=>S.db.collection("loisirs").doc(e.lo.x.id).update({acc:Object.assign({},e.lo.x.acc||{},{[e.lo.date]:me})}),{})); if(bs.length<2) bs.push(bt("Voir",e.fn)); }
+    else if(rem(e)){ s=[e.m>nowM||dem?"rappel":""]; bs.push(bt("C'est fait",()=>S.db.collection("rdv").doc(e.r.id).update({fait:true,faitPar:me,faitLe:Date.now()}),{ok:1}));
+      const h2=Math.min(23*60+45,Math.max(nowM,e.m)+60); if(!dem&&e.h) bs.push(bt("Dans 1 h",async()=>{ await S.db.collection("rdv").doc(e.r.id).update({heure:String(Math.floor(h2/60)).padStart(2,"0")+":"+String(h2%60).padStart(2,"0")}); toast("Rappel à "+tm(h2)+"."); },{})); else bs.push(bt("Voir",e.fn)); }
+    else if(e.r){ s=[e.lieu,e.r.heureFin?"jusqu'à "+tm(e.end):""]; if(e.lieu) bs.push(itin(e.lieu,bt)); bs.push(bt("Voir",e.fn)); }
+    else { const x=t.split(" · "); if(e.k==="anniversaire"&&x[1]){ t=x[0]; s=[x[1]]; } else s=[e.evt?e.s.replace(/ · /g,", "):""]; bs.push(bt("Voir",e.fn)); }
     const when=dem?()=>"Demain"+(t0?" à "+t0:""):e.b?()=>e.b.veille?"À sortir ce soir":"À sortir ce matin":e.allDay?()=>"Aujourd'hui":m=>{ const n=e.m-m; return n>180?"Aujourd'hui à "+t0:n>0?"Dans "+mn(n):rem(e)?(e.h?"Prévu à "+t0:"Aujourd'hui"):e.rp&&n>-30?"À table":n>-10?"C'est maintenant":"En cours"; };
-    if(!dem&&!e.b&&!e.allDay&&t0&&e.m-nowM<=180&&!(rem(e)&&e.m<=nowM)) s.unshift(t0);
-    o={key:(e.b?"b"+e.b.id:e.r?"r"+e.r.id:e.lo?"l"+e.lo.x.id:e.rp?"p"+e.sl:e.evt?"e"+e.evt.id:"a"+t)+hd,ill:hilEv(e),day:hd,when,t,s:hs(bandSay(s))+(s2?"\n"+s2:""),bs}; }
-  else if(HT){ const t=HT, n=t.echeance<td?-daysTo(t.echeance):0, by=t.creePar&&t.creePar!==me&&membre(t.creePar).nom?"noté par "+membre(t.creePar).nom:"", dn=parse(td); dn.setDate(dn.getDate()+1);
-    o={key:"t"+t.id,ill:[hilTxt(t.titre)||HIL_CAT[t.cat]||"clip"],day:td,when:()=>n>0?"En retard "+(n===1?"d'un jour":"de "+n+" jours"):"À faire aujourd'hui",t:t.titre,s:bandSay([by]),
-      bs:[bandBt("C'est fait",async()=>{ await completeTask(t); },{ok:1}),bandBt("Demain",async()=>{ await colFor(t).doc(t.id).update({echeance:iso(dn)}); toast("« "+esc(t.titre)+" » reportée à demain."); },{})]}; }
-  else { const had=TM.some(e=>!e.oth)||done0.length; o={key:"vide"+td,sm:true,ill:["clip","#FFE6A8"],t:had?"Plus rien de prévu pour toi aujourd'hui.":"Rien de prévu pour toi aujourd'hui.",bs:[bandBt("＋ Une tâche",()=>openTaskSheet()),bandBt("＋ Un événement",()=>fabAct("agenda"))]}; }
-  return o; }, o=mk(), B=POUCE?null:bandEl(o); if(POUCE){ BD.o=o.sm?null:o; BD.mk=o.sm?null:mk; mpDraw(); w.append(F); } else { if(BD.kick) BD.kick(nowM); w.append(B,F); }
+    if(!MOL&&!dem&&!e.b&&!e.allDay&&t0&&e.m-nowM<=180&&!(rem(e)&&e.m<=nowM)) s.unshift(t0);
+    return {key:(e.b?"b"+e.b.id:e.r?"r"+e.r.id:e.lo?"l"+e.lo.x.id:e.rp?"p"+e.sl:e.evt?"e"+e.evt.id:"a"+t)+hd,ill:hilEv(e),day:hd,when,t,s:hs(bandSay(s))+(s2?"\n"+s2:""),bs}; };
+  const oTk=(t,bt)=>{ const n=t.echeance<td?-daysTo(t.echeance):0, by=t.creePar&&t.creePar!==me&&membre(t.creePar).nom?"noté par "+membre(t.creePar).nom:"", dn=parse(td); dn.setDate(dn.getDate()+1);
+    return {key:"t"+t.id,ill:[hilTxt(t.titre)||HIL_CAT[t.cat]||"clip"],day:td,when:()=>n>0?"En retard "+(n===1?"d'un jour":"de "+n+" jours"):"À faire aujourd'hui",t:t.titre,s:bandSay([by]),
+      bs:[bt("C'est fait",async()=>{ await completeTask(t); },{ok:1}),bt("Demain",async()=>{ await colFor(t).doc(t.id).update({echeance:iso(dn)}); toast("« "+esc(t.titre)+" » reportée à demain."); },{go:1})]}; };
+  const oVide=bt=>{ const had=TM.some(e=>!e.oth)||done0.length; return {key:"vide"+td,sm:true,ill:["clip","#FFE6A8"],t:had?"Plus rien de prévu pour toi aujourd'hui.":"Rien de prévu pour toi aujourd'hui.",bs:[bt("＋ Une tâche",()=>openTaskSheet()),bt("＋ Un événement",()=>fabAct("agenda"))]}; };
+  const mk=()=>H?oEv(H,hd,bandBt):HT?oTk(HT,bandBt):oVide(bandBt);
+  if(MOL){ moDay(X,{me,H,HT,oEv,oTk,oVide,rem}); return; }
+  const o=mk(), B=POUCE?null:bandEl(o); if(POUCE){ BD.o=o.sm?null:o; BD.mk=o.sm?null:mk; mpDraw(); w.append(F); } else { if(BD.kick) BD.kick(nowM); w.append(B,F); }
   /* --- le fil d'aujourd'hui, sans la chose du bandeau. put : une donnée bancale ne vide jamais tout l'écran, elle est juste sautée --- */
   const no=e=>POUCE||e!==H, put=f=>{ try{ const x=f(); if(x) F.append(x); }catch(er){ console.error(er); } }, pl=(n,t)=>n+" "+t+(n>1?"s":""), rows=()=>F.querySelectorAll(".fl-r").length;
   const rMore=n=>line({nd:el("i",{class:"fl-dots","aria-hidden":"true",text:"…"}),t:n+" autre"+(n>1?"s":"")+" tâche"+(n>1?"s":""),cls:"more",fn:go("foyer")});
@@ -7407,12 +7438,172 @@ function renderBand(w,me,X){ const {td,nowM,plus,tm,ev,F,TM,AD,past,cur,up,dz,op
     for(const [k,t,fn] of [repasOf(ds,"soir")?null:["repas","Choisir le repas de "+(dm?"demain soir":"ce soir"),()=>openRepas(ds,"soir")],["courses","Faire une liste de courses",()=>fabAct("courses")],["budget","Noter une dépense",()=>{ setTab("budget"); window.scrollTo({top:0}); setTimeout(()=>$("bAddDep").click(),160); }]].filter(Boolean)) put(()=>line({nd:nd(k),t,cls:"fl-sug",fn})); }
   if(!F.childElementCount) F.remove();
   const nx=TM.flatMap(e=>[e.m-180,e.m-90,e.m-60,e.m-20,e.m,e.m+30,e.m+46,e.m+91,e.end||e.m+60]).filter(x=>x>nowM); BD.next=nx.length?Math.min(...nx):1441; BD.day=td; if(B) bandRoom(B); bandBar(); if(S.bandWait){ S.bandWait=false; bandIn(); } }
+/* la journée, puis les jours suivants, en choses pour la molette : {key, big et sm (le cadran), t, s, bs (boutons), ill (dessin), dn (jour), abs (minutes, pour faire défiler l'heure), c (point), ok, av, open}.
+   Ordre : ce qui est passé, ce qui est en cours ou arrive dans les 3 heures, ce qui dure toute la journée, papiers, listes, tâches, le reste de la journée, puis demain, la suite, ce qui n'a pas de date. */
+const moBt=(t,fn,opt)=>({t,fn,opt:opt||null});
+function moDay(X,Y){ const {td,nowM,plus,tm,TM,AD,dz,open0,done0,go,mineT}=X, {me,H,HT,oEv,oTk,oVide,rem}=Y, D=[], seen=new Set(), d0=new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()).getTime();
+  const KI=e=>e.k==="rendez-vous"?"agenda":e.k==="bac"?"maison":e.k==="événement"||e.k==="anniversaire"?"evenements":e.k==="activité"?"activites":"repas", endOf=e=>e.end||e.m+60, pl=(n,t)=>n+" "+t+(n>1?"s":""), neu=(who,at)=>who===me&&Date.now()-(at||0)<15e3;
+  const put=(f,at)=>{ try{ const x=f(); if(!x||seen.has(x.key)) return; seen.add(x.key); if(at==null) D.push(x); else D.splice(at,0,x); }catch(er){ console.error(er); } }; /* une donnée bancale est sautée, elle ne vide pas l'écran */
+  const ev=(e,k)=>{ const d=plus(k), o=oEv(e,d,moBt), J=e.allDay||!e.h, past=!k&&!e.done&&endOf(e)<=nowM; o.s=(o.s||"").split("\n")[0];
+    if(e.done) o.bs=rem(e)?[moBt("Remettre à faire",()=>S.db.collection("rdv").doc(e.r.id).update({fait:false,faitPar:null,faitLe:null}),{undo:1})]:[moBt("Voir",e.fn)]; else if(past&&!e.b&&!rem(e)) o.bs=[moBt("Voir",e.fn)];
+    if(e.evt&&e.evt.debut===d) o.s=o.s.replace(/^(Commence aujourd'hui|Événement spécial)(, )?/,"").replace(/^./,c=>c.toUpperCase());
+    return Object.assign(o,{dn:k,abs:J?null:k*1440+e.m,big:J?(k?MO.dayL(k):"Aujourd'hui"):tm(e.m),c:HUB_SC[KI(e)]||e.c,av:e.av,ok:!!e.done,open:e.fn,late:!!e.late,neu:!!e.r&&neu(e.r.par,e.r.le),
+      sm:J?(e.allDay?"Toute la journée":"Dans la journée"):k?MO.dayL(k):e.b?(past?"À sortir":e.b.veille?"À sortir ce soir":"À sortir ce matin"):m=>{ const n=e.m-m; return n>0?"Dans "+MO.mn(n):endOf(e)<=m?"Plus tôt":n>-10?"C'est maintenant":rem(e)?"En retard":e.rp&&n>-30?"À table":"En cours"; }}); };
+  const tk=(t,k)=>{ const o=oTk(t,moBt), n=k===0&&t.echeance&&t.echeance<td?-daysTo(t.echeance):0; if(t.fait) o.bs=[moBt("Remettre à faire",()=>toggleDone(t),{undo:1})]; else if(k>0) o.bs[1]=moBt("Modifier",()=>openTaskEdit(t));
+    return Object.assign(o,{dn:k==null?99:k,abs:null,big:"À faire",sm:t.fait?(k?MO.dayL(k):"Aujourd'hui"):n>0?"En retard "+(n===1?"d'un jour":"de "+n+" jours"):k==null?"Sans date":k?MO.dayL(k):"Aujourd'hui",late:n>0&&!t.fait,c:HUB_SC.foyer,ok:!!t.fait,open:()=>openTaskEdit(t),neu:neu(t.creePar,t.creeLe)}); };
+  const LS=clActives().map(l=>[l,cItemsOf(l.id).filter(i=>!i.fait).length]).filter(x=>x[1]>0), nmOf=id=>id===me?"tu y vas":membre(id).nom?membre(id).nom+" y va":"";
+  const li=([l,n],k)=>{ const op=()=>{ setTab("courses"); window.scrollTo({top:0}); setTimeout(()=>openCList(l.id),120); }; return {key:"c"+l.id,ill:["cart"],day:td,t:l.titre||"Liste de courses",s:[pl(n,"article"),l.lieu,l.qui?nmOf(l.qui):""].filter(Boolean).join(", "),bs:[moBt("Voir la liste",op)],dn:k==null?99:k,abs:null,big:k==null?"Sans date":k?MO.dayL(k):"Aujourd'hui",sm:"Courses",c:HUB_SC.courses,av:l.qui&&l.qui!==me&&membre(l.qui).nom?[l.qui]:null,open:op}; };
+  const plusT=(n,k)=>({key:"plus"+k,ill:["clip"],day:td,t:n+" autre"+(n>1?"s":"")+" tâche"+(n>1?"s":""),s:"",bs:[moBt("Voir",go("foyer"))],dn:k==null?99:k,abs:null,big:"À faire",sm:k==null?"Sans date":k?MO.dayL(k):"Aujourd'hui",c:HUB_SC.foyer,open:go("foyer")});
+  const doc=d=>{ const x=dueLabel(d.expire); return {key:"d"+d.id,ill:[hilTxt(d.titre)||"mail"],day:td,t:d.titre,s:"",bs:[moBt("C'est renouvelé",()=>docRenew(d)),moBt("Voir",()=>goDoc(d))],dn:0,abs:null,big:x.charAt(0).toUpperCase()+x.slice(1),sm:"Expire",c:HUB_SC.documents,open:()=>goDoc(d)}; };
+  const doneT=t=>!t.fait||t.faitLe>=d0; /* une tâche faite aujourd'hui garde sa place, en vert */
+  /* --- aujourd'hui --- */
+  const past=TM.filter(e=>endOf(e)<=nowM), rest=TM.filter(e=>endOf(e)>nowM), soon=e=>e===H||e.m-nowM<=180;
+  for(const e of past) put(()=>ev(e,0)); for(const e of rest.filter(soon)) put(()=>ev(e,0)); for(const e of AD) put(()=>ev(e,0)); for(const d of dz.slice(0,4)) put(()=>doc(d)); for(const x of LS) if(x[0].date&&x[0].date<=td) put(()=>li(x,0));
+  { const op=open0.length>9?open0.slice(0,8):open0, dn=done0.slice().sort((a,b)=>(b.faitLe||0)-(a.faitLe||0)).slice(0,6); for(const t of op.concat(dn).sort(sortOpen)) put(()=>tk(t,0)); if(open0.length>op.length) put(()=>plusT(open0.length-op.length,0)); }
+  for(const e of rest.filter(e=>!soon(e))) put(()=>ev(e,0));
+  /* la chose du moment ; rien pour moi aujourd'hui = « Rien de prévu… » et ses deux boutons, juste après ce qui est passé */
+  let pk=H?oEv(H,td,moBt).key:HT?"t"+HT.id:""; if(!pk||!seen.has(pk)){ const a=AD.find(e=>!e.oth), l=LS.find(x=>x[0].date&&x[0].date<=td); pk=a?oEv(a,td,moBt).key:dz[0]?"d"+dz[0].id:l?"c"+l[0].id:""; }
+  if(!pk||!seen.has(pk)){ const v=Object.assign(oVide(moBt),{vide:true,dn:0,abs:nowM,big:tm(nowM),sm:"Maintenant",c:"transparent"}); pk=v.key; put(()=>v,past.length?D.findIndex(x=>x.key===oEv(past[past.length-1],td,moBt).key)+1:0); }
+  /* un foyer tout neuf : les premiers pas, juste à droite de la chose du moment */
+  { let at=D.findIndex(x=>x.key===pk)+1; const ask=setupAsk(me), st=ask?null:startSteps(me), one=(key,ill,t,s,bs,big,sm,fn)=>put(()=>({key,ill:[ill],day:td,t,s,bs,dn:0,abs:null,big,sm,c:"var(--y)",open:fn}),at++);
+    if(ask) one("ask"+ask.m,"home",ask.m==="foyer"?"Personnalise ton foyer":ask.t,ask.m==="foyer"?"Logement, animaux, véhicules : une minute":"Deux questions, c'est tout",[moBt("C'est parti",()=>openWizard(ask.m))],"1 min","Pour bien démarrer",()=>openWizard(ask.m));
+    if(st) st.forEach((x,i)=>{ if(!x.ok) one("pas"+x.k,{courses:"cart",invite:"fete",tache:"clip",papier:"mail"}[x.k],x.t,x.s,[moBt({courses:"Créer la liste",invite:"Inviter",tache:"Ajouter",papier:"Ajouter"}[x.k],x.go),moBt("Plus tard",async()=>{ startOff(); renderToday(); },{go:1})],(i+1)+" sur "+st.length,"Pour bien démarrer",x.go); }); }
+  /* --- la suite : 5 jours au plus où il y a quelque chose, ce qui n'a pas de date, puis plus loin (événements, anniversaires, tâches, listes) --- */
+  const n0=D.length, day=(d,far)=>{ try{ if(far&&!(S.rdvs||[]).some(r=>r.date===d&&!r.fait)&&!(S.evs||[]).some(e=>e.debut===d)&&!annivOn(d).length) return []; return dayEvs(d,me,true).filter(e=>(!e.evt||e.evt.debut===d)&&!(far&&(e.rp||e.b||e.lo))); }catch(er){ console.error(er); return []; } };
+  let nd=0; const days=(a,z)=>{ for(let k=a;k<=z&&nd<5&&D.length-n0<12;k++){ const d=plus(k), E=day(d,k>7), T=allTasks().filter(t=>doneT(t)&&t.echeance===d&&mineT(t)).sort(sortOpen), C=LS.filter(x=>x[0].date===d); if(!E.length&&!T.length&&!C.length) continue; nd++;
+    for(const e of E) put(()=>ev(e,k)); for(const x of C) put(()=>li(x,k)); for(const t of T.slice(0,4)) put(()=>tk(t,k)); if(T.length>4) put(()=>plusT(T.length-4,k)); } };
+  days(1,7);
+  { const U=allTasks().filter(t=>doneT(t)&&!t.echeance&&mineT(t)).sort((a,b)=>(b.creeLe||0)-(a.creeLe||0)), n=U.length<=5?U.length:4; for(const x of LS) if(!x[0].date) put(()=>li(x,null)); for(const t of U.slice(0,n)) put(()=>tk(t,null)); if(U.length>n) put(()=>plusT(U.length-n,null)); }
+  days(8,60);
+  /* vraiment rien nulle part : de quoi préparer la suite */
+  if(D.length===1&&D[0].vide){ const dm=nowM>=21*60, ds=dm?plus(1):td, bud=()=>{ setTab("budget"); window.scrollTo({top:0}); setTimeout(()=>$("bAddDep").click(),160); }, idea=(key,ill,t,b,fn,big,c)=>put(()=>({key,ill:[ill],day:td,t,s:"",bs:[moBt(b,fn)],dn:0,abs:null,big,sm:"Si tu veux",c:HUB_SC[c],open:fn}));
+    if(!repasOf(ds,"soir")) idea("id1","pot","Le repas de "+(dm?"demain soir":"ce soir"),"Choisir un plat",()=>openRepas(ds,"soir"),dm?"Demain":"Ce soir","repas"); idea("id2","cart","Une liste de courses","Créer la liste",()=>fabAct("courses"),"Courses","courses"); idea("id3","coin","Noter une dépense","Noter",bud,"Budget","budget"); }
+  for(const x of D) if(x.vide) x.big=tm(nowM);
+  MO.up(D,pk,nowM); BD.kick=m=>{ for(const x of D) if(x.vide) x.big=tm(m); MO.kick(m); };
+  const nx=TM.flatMap(e=>[e.m-180,e.m-90,e.m-60,e.m-20,e.m,e.m+30,e.m+46,e.m+91,endOf(e)]).filter(x=>x>nowM); BD.next=nx.length?Math.min(...nx):1441; BD.day=td; bandBar(); if(S.bandWait){ S.bandWait=false; bandIn(); } }
+/* ---------- La molette (29 déc., choix C d'Angel) ----------
+   La journée tourne comme une grande roue : une pastille illustrée au centre avec son titre et ses boutons, les autres sur les côtés, et dessous un cadran qui sort du tiroir
+   (un point par chose, l'heure qui défile, l'aiguille jaune). renderBand prépare les choses dans l'ordre (moItems) ; ici : le dessin, le doigt et les ressorts.
+   Une seule horloge (Sp + loop), seulement transform et opacity ; la roue reste en place d'un rendu à l'autre (MO.up raccorde par clé). */
+const MO=(()=>{ if(!MOL) return null;
+  const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, smo=t=>{ t=cl(t); return t*t*(3-2*t); }, NS="http://www.w3.org/2000/svg", ns=(t,a)=>{ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); return e; }, H=document.documentElement;
+  const tm=x=>Math.floor(x/60)%24+":"+String(x%60).padStart(2,"0"), mn=n=>n<60?n+" min":Math.floor(n/60)+" h"+(n%60?" "+String(n%60).padStart(2,"0"):"");
+  const dayL=n=>{ if(n===1) return "Demain"; const T=today(), d=new Date(T.getFullYear(),T.getMonth(),T.getDate()+n); return d.toLocaleDateString("fr-FR",n<7?{weekday:"long"}:{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase()); };
+  const clock=()=>{ const d=new Date(); return d.getHours()*60+d.getMinutes(); };
+  /* --- les ressorts --- */
+  const SP=new Set(); let raf=0, last=0, inl=false;
+  class Sp{ constructor(v,k,c){ this.v=this.to=v; this.x=0; this.k=k||230; this.c=c||27; }
+    go(to,k,c){ if(k){ this.k=k; this.c=c; } if(FX_RM()) return this.set(to); this.to=to; SP.add(this); wake(); return this; }
+    set(v){ this.v=this.to=v; this.x=0; SP.delete(this); return this; }
+    step(dt){ for(let n=Math.max(1,Math.ceil(dt/4)),h=dt/n/1000;n--;){ this.x+=(this.k*(this.to-this.v)-this.c*this.x)*h; this.v+=this.x*h; } if(Math.abs(this.v-this.to)<.0012&&Math.abs(this.x)<.012){ this.v=this.to; this.x=0; SP.delete(this); } } }
+  const wake=()=>{ if(!raf){ if(!inl) last=performance.now(); raf=requestAnimationFrame(loop); } };
+  const loop=n=>{ raf=0; const dt=cl(n-last,1,34); last=n; inl=true; try{ for(const s of [...SP]) s.step(dt); draw(); } finally{ inl=false; } if(SP.size&&!raf) raf=requestAnimationFrame(loop); };
+  /* --- l'état : th = position de la roue (en nombre de choses), pi = la chose du moment, gap = le vide qui se referme quand une chose s'en va --- */
+  const th=new Sp(0,150,19), up=new Sp(1,90,16), en=new Sp(1,90,16), gap=new Sp(0,120,19);
+  let R=null, U={}, L=[], cur=0, pi=0, gi=0, G=null, now=0, back=0, away=false, hold=false, queue=null, leave=null, grab=null, tick=-1, usr=false;
+  const n1=()=>L.length-1, blocked=()=>S.tab!=="accueil"||document.hidden||H.classList.contains("nav-off")||CB.on||DK.open||hold||!!document.querySelector(".ev-pop,.tour-hole");
+  function idle(ms){ clearTimeout(back); back=0; if(!ms) away=false; if(cur===pi) return; back=setTimeout(()=>{ back=0; if(blocked()){ away=true; idle(1500); return; } if(away){ away=false; idle(); return; } cur=pi; th.go(pi,70,15); },ms||8000); } /* on n'y touche plus : elle revient à la chose du moment (jamais pendant qu'une fenêtre est ouverte) */
+  function go(i,v,k,c){ i=cl(i,0,n1()); cur=i; th.go(i,k||150,c||19); if(v&&!FX_RM()) th.x=v; idle(); }
+  const say=()=>{ const o=L[cur]; if(o) U.live.textContent=[lab(cur).join(", "),o.d.t,o.d.s].filter(Boolean).join(". "); };
+  const step=d=>{ usr=true; go(cur+d); say(); };
+
+  /* --- le socle, fabriqué une seule fois --- */
+  function build(){ const b=(t,d)=>el("button",{type:"button",class:"sr-only",text:t,onclick:()=>step(d)});
+    U={dl:el("div",{class:"mlt-dl"}),rg:ns("svg",{class:"mlt-rg","aria-hidden":"true"}),gt:ns("g",{}),gd:ns("g",{}),mk:el("div",{class:"mlt-mk"}),big:el("b"),sm:el("small"),live:el("div",{class:"sr-only","aria-live":"polite"})};
+    U.dg=el("div",{class:"mlt-dg","aria-hidden":"true"},U.big,U.sm); U.rg.append(U.gt,U.gd);
+    R=el("div",{class:"mlt",role:"group","aria-label":"Ta journée"},b("Chose précédente",-1),b("Chose suivante",1),U.live,el("i",{class:"mlt-see","aria-hidden":"true"}),U.dl,U.rg,U.mk,U.dg);
+    R.addEventListener("keydown",e=>{ const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if(d){ e.preventDefault(); step(d); } });
+    R.addEventListener("wheel",e=>{ if(Math.abs(e.deltaX)+Math.abs(e.deltaY)<4) return; if(R._w&&performance.now()-R._w<220) return; R._w=performance.now(); usr=true; go(cur+Math.sign(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)); },{passive:true});
+    finger(); if(window.ResizeObserver) ro=new ResizeObserver(()=>fit()); addEventListener("resize",()=>fit()); }
+  let ro=null; const eye=x=>{ if(ro&&x&&!x._eye){ x._eye=1; ro.observe(x,{box:"border-box"}); } }; /* l'en-tête, le tiroir ou la page change de taille : on recale */
+
+  /* --- le doigt : la roue le suit, un petit coup la lance, elle s'arrête sur une chose --- */
+  function finger(){ let id=null, x0=0, y0=0, t0=0, m=0, hx=[], ate=false;
+    R.addEventListener("pointerdown",e=>{ if(id!==null||e.button>0||hold||!G) return; id=e.pointerId; x0=e.clientX; y0=e.clientY; m=0; ate=false; hx=[[e.timeStamp,x0]]; });
+    R.addEventListener("pointermove",e=>{ if(e.pointerId!==id) return; const dx=e.clientX-x0, dy=e.clientY-y0; hx.push([e.timeStamp,e.clientX]); if(hx.length>8) hx.shift();
+      if(!m){ if(Math.hypot(dx,dy)<6) return; if(Math.abs(dy)>Math.abs(dx)*1.2){ id=null; return; } m=1; ate=true; usr=true; clearTimeout(back); back=0; x0=e.clientX; t0=th.v; th.set(t0); grab=d=>{ t0+=d; }; R.classList.add("drag"); try{ R.setPointerCapture(id); }catch(_){} return; }
+      let t=t0-(e.clientX-x0)/G.PX; const n=n1(); if(t<0) t*=.3; if(t>n) t=n+(t-n)*.3; th.set(t); wake(); });
+    const end=(e,lost)=>{ if(id===null||(e&&e.pointerId!==id)) return; id=null; if(!m) return; m=0; grab=null; R.classList.remove("drag"); if(lost){ go(Math.round(th.v)); return; }
+      const T=e.timeStamp, a=hx.find(h=>T-h[0]<90)||hx[hx.length-1], v=(e.clientX-a[1])/Math.max(16,T-a[0]), c=Math.round(th.v); let i=Math.round(th.v-v*130/G.PX); if(i===cur&&Math.abs(v)>.3) i=cur-Math.sign(v); go(cl(i,c-4,c+4),-v*1000/G.PX,120,18.5); };
+    R.addEventListener("pointerup",e=>end(e)); R.addEventListener("pointercancel",e=>end(e,true)); R.addEventListener("lostpointercapture",e=>{ if(e.target===R) end(e,true); }); addEventListener("blur",()=>end(null,true));
+    R.addEventListener("click",e=>{ if(ate){ ate=false; e.stopPropagation(); e.preventDefault(); return; } if(e.target===R||e.target===U.dl||U.rg.contains(e.target)){ const r=R.getBoundingClientRect(); if(e.clientY-r.top>G.dy&&cur!==pi){ haptic(5); go(pi); } } },true); /* toucher le cadran : retour à la chose du moment */
+    R.addEventListener("dragstart",e=>e.preventDefault()); }
+
+  /* --- la place : tout se calcule entre le bas de l'en-tête et le haut du tiroir --- */
+  function fit(){ const w=$("todayCard"), K=$("dock"); [w,document.querySelector(".wrap>.topbar"),K].forEach(eye); if(!R||!w||!w.offsetWidth||!K||!K.offsetHeight||H.classList.contains("cb-on")||H.classList.contains("nav-off")) return;
+    const r=w.getBoundingClientRect(), W=H.clientWidth, top=Math.round(r.top+scrollY), kh=K.offsetHeight-(K._dh||0), Z0=svh()-kh-top, Z=Math.max(270,Z0), key=[W,top,Z,Z0<Z?kh:0,Math.round(r.left)].join(); if(G&&G.key===key) return;
+    const C=Math.min(W,460), big=Z>420, sm=Z<350, xs=Z<300, DS=Math.min(172,Math.max(xs?72:84,Z-(big?318:xs?222:sm?262:274))), y0=big?26:xs?4:12, cy=y0+DS/2, ty=cy+DS/2+(big?20:xs?6:10), dv=Math.max(xs?78:sm?90:80,Z-(ty+(big?150:xs?102:sm?124:148)));
+    const px=C*.475, dr=Math.min(43,.2*DS+(ty-cy-DS/2)-2), R1=Math.max(px*1.05,(px*px+dr*dr)/(2*dr)); /* les pastilles de côté descendent moins bas quand elles sont petites : jamais sur le titre */
+    G={key,W,Z,big,sm,xs,DS,cy,ty,cx:W/2,PX:Math.min(170,C*.4),R1,S1:Math.asin(px/R1),R2:Math.min(176,C*.45),dy:Z-dv,far:W>700?1.6:2.1}; G.TH=G.dy-14-ty;
+    R.className="mlt"+(big?"":" md")+(sm?" sm":"")+(xs?" xs":""); R.style.cssText="width:"+W+"px;height:"+(Z+64)+"px;margin:0 0 "+(Z0<Z?kh-60:-64)+"px "+(-Math.round(r.left))+"px;--ds:"+DS+"px";
+    const D=G.R2*2, k=G.R2; U.dl.style.cssText="width:"+D+"px;height:"+D+"px;left:"+(G.cx-k)+"px"; U.rg.setAttribute("width",D); U.rg.setAttribute("height",D); U.rg.setAttribute("viewBox",[-k,-k,D,D].join(" ")); U.rg.style.left=(G.cx-k)+"px";
+    U.gt.replaceChildren(); for(let i=0;i<60;i++) if(i%5){ const a=i*Math.PI/30, s=Math.sin(a), c=-Math.cos(a); U.gt.append(ns("line",{x1:s*(k-12),y1:c*(k-12),x2:s*(k-20),y2:c*(k-20)})); }
+    for(const o of L) o.fk=null; draw(); }
+  /* le titre : le plus grand possible sur une ligne, sinon deux ; le détail se replie s'il n'y a pas la place */
+  function fitX(o){ o.fk=G.key; const x=o.x, t=o.h, fits=()=>x.offsetHeight<=G.TH, set=n=>{ t.style.fontSize=n+"px"; return Math.round((t.scrollHeight-n*.14)/(n*1.1)); }; x.classList.remove("one","np","cut"); if(o.d.vide){ set(G.xs?24:30); o.H=x.offsetHeight; return; }
+    const A=G.xs?[27,25,23,21]:G.sm?[30,28,26,24]:[34,32,30,28,26], B=G.xs?[21,19]:[28,26,24,22,20]; for(const m of ["","one","np"]){ if(m) x.classList.add(m); for(const n of A) if(set(n)<=1&&fits()) return; for(const n of B) if(set(n)<=2&&fits()) return; } x.classList.add("cut"); }
+
+  /* --- une chose : sa pastille, son texte, son point sur le cadran --- */
+  function face(o,d){ const m=o.m, b=el("i",{class:"mlt-ck"}); m.style.setProperty("--hb",d.ill[1]||(HIL[d.ill[0]]||HIL.cal)[0]); m.style.removeProperty("--ic"); bandLid(m,d); m.innerHTML=bandSvg(d); b.innerHTML='<svg viewBox="0 0 16 16"><path d="M3.4 8.4l3.1 3.100 6.100-6.500"/></svg>'; m.append(b); if(d.av&&d.av.length) m.append(el("span",{class:"mlt-av"},...d.av.slice(0,2).map(id=>avatar(id,40)))); o.ck=b; o.cq=null; }
+  function text(o){ const d=o.d, h=el("button",{type:"button",class:"mlt-o",onclick:()=>{ haptic(5); if(o.d.open) o.d.open(); }},d.t), B=el("div",{class:"mlt-b"}); o.stale=false; o.fk=null; o.h=d.open?h:el("span",{class:"mlt-o",text:d.t});
+    d.bs.forEach((b,i)=>{ const p=b.opt||{}, x=p.href?el("a",{class:"mlt-bt",href:p.href,target:"_blank",rel:"noopener",text:b.t}):el("button",{type:"button",class:"mlt-bt"+(p.undo?" sec":""),text:b.t}); if(!p.href) x.addEventListener("click",()=>act(o,i,x)); B.append(x); });
+    o.x.replaceChildren(el("h2",{},o.h),...(d.s?[el("p",{text:d.s})]:[]),B); }
+  const sig=d=>JSON.stringify([d.t,d.s,d.bs.map(b=>[b.t,(b.opt||{}).href,(b.opt||{}).undo]),!!d.open]), sigF=d=>JSON.stringify([d.ill,d.day,d.av]);
+  function make(d,first){ const o={key:d.key,d,k:new Sp(d.ok?1:0,90,17),b:new Sp(1,300,18),f:new Sp(1,200,28),e:new Sp(first?1:0,170,21),m:d.vide?null:el("div",{class:"mlt-d","aria-hidden":"true"}),x:el("div",{class:"mlt-x"}),sg:sig(d),sf:sigF(d),ok:!!d.ok};
+    if(o.m){ face(o,d); o.m.addEventListener("click",()=>{ const i=L.indexOf(o); haptic(5); if(i!==cur){ usr=true; go(i); } else if(o.d.open) o.d.open(); }); o.c=ns("circle",{r:5}); o.c.style.fill=d.c; U.gd.append(o.c); R.append(o.m); }
+    text(o); R.append(o.x); if(!first) o.e.go(1); return o; }
+  function reuse(o,d){ o.d=d; const s=sig(d), f=sigF(d); if(o.m){ if(f!==o.sf){ o.sf=f; face(o,d); } o.c.style.fill=d.c; } if(s!==o.sg){ o.sg=s; o.stale=true; } if(!!d.ok!==o.ok){ o.ok=!!d.ok; o.k.go(o.ok?1:0,o.ok?90:260,o.ok?17:32); } return o; }
+  const kill=o=>{ for(const x of [o.m,o.x,o.c]) if(x) x.remove(); for(const s of [o.k,o.b,o.f,o.e]) SP.delete(s); };
+
+  /* --- les boutons : une action qui range la chose la passe au vert, puis la roue avance --- */
+  async function act(o,i,x){ const b=o.d.bs[i], p=b.opt; if(!p){ haptic(5); b.fn(); return; } if(p.menu){ haptic(5); b.fn(x); return; } if(!S.db||!needMe()||hold) return;
+    const was=o.key===(L[pi]||{}).key; hold=true; usr=true; clearTimeout(back); back=0; haptic(12); o.x.inert=true;
+    try{ if(p.ok){ o.ok=true; o.k.go(1,90,17); o.b.go(1.07,300,16); setTimeout(()=>o.b.go(1,240,17),140); await Promise.all([b.fn(),sleep(FX_RM()?250:900)]); }
+      else if(p.undo){ o.ok=false; o.k.go(0,260,32); await b.fn(); } else if(p.go){ o.b.go(0,260,30); o.f.go(0,420,40); await sleep(FX_RM()?0:210); leave=o.key; await b.fn(); await sleep(60); } else await b.fn(); hold=false; }
+    catch(er){ hold=false; leave=null; o.ok=!!o.d.ok; o.k.go(o.ok?1:0,260,32); o.b.go(1); o.f.go(1); o.x.inert=false; writeErr(er); return; }
+    const at=cur, moved=!!leave; if(queue) flush(); o.x.inert=false; if(leave){ leave=null; o.b.go(1); o.f.go(1); }
+    if(p.ok&&!moved&&L[cur]===o){ usr=true; go(was&&pi!==cur?pi:cur+1,0,60,13.5); } else if(cur===at) idle(); say();
+    setTimeout(()=>{ if(!hold&&L.includes(o)&&o.ok!==!!o.d.ok){ o.ok=!!o.d.ok; o.k.go(o.ok?1:0,260,32); } },1500); } /* l'écriture n'a rien donné : la pastille redit la vérité */
+  const flush=()=>{ const [D,k,m]=queue; queue=null; upd(D,k,m); };
+
+  /* --- raccorder : ce qui reste garde sa place sous les yeux, ce qui part laisse un vide qui se referme, ce qui arrive grandit --- */
+  function upd(D,key,m){ now=m; if(!R) build(); const w=$("todayCard"); if(R.parentNode!==w) w.replaceChildren(R); if(hold){ queue=[D,key,m]; return; }
+    const old=L, first=!old.length, K=new Map(old.map(o=>[o.key,o])), ck=old[cur]&&old[cur].key, rest=!back&&cur===pi, neu=[];
+    L=D.map(d=>{ const o=K.get(d.key); if(o){ K.delete(d.key); return reuse(o,d); } const q=make(d,first); if(!first) neu.push(q); return q; }); K.forEach(kill);
+    pi=Math.max(0,L.findIndex(o=>o.key===key)); const shift=d=>{ if(!d) return; th.v+=d; th.to+=d; cur+=d; if(grab) grab(d); };
+    if(first){ cur=pi; th.set(pi); }
+    else { const ni=leave&&ck===leave?-1:L.findIndex(o=>o.key===ck); if(ni>=0) shift(ni-cur);
+      else { let nx=-1; for(let j=cur+1;j<old.length&&nx<0;j++) nx=L.indexOf(old[j]); if(nx>=0){ shift(nx-cur); gi=nx; gap.set(FX_RM()?0:1); gap.go(0,120,19); } else { cur=n1(); th.go(cur,120,19); } } }
+    const mine=neu.length===1&&neu[0].d.neu&&S.tab==="accueil"; if(mine) go(L.indexOf(neu[0]),0,90,17); else if((rest||leave)&&cur!==pi&&!grab){ cur=pi; th.go(pi,90,17); } else if(!grab) idle(); if(cur===pi&&back){ clearTimeout(back); back=0; }
+    fit(); draw(); wake(); }
+
+  /* --- le dessin --- */
+  function lab(j){ const d=L[j].d, s=typeof d.sm==="function"?d.sm(now):d.sm; return !L[j].ok?[d.big,s]:d.abs!=null?[d.big,"C'est fait"]:["C'est fait",d.dn===99?"":s]; }
+  function dial(t){ const j=cl(Math.round(t),0,n1()); if(Math.abs(t-j)>.04){ const A=L[cl(Math.floor(t),0,n1())].d, B=L[cl(Math.ceil(t),0,n1())].d; if(A!==B&&A.abs!=null&&B.abs!=null&&B.dn-A.dn<=1&&B.abs>=A.abs){ const v=Math.round(lerp(A.abs,B.abs,t-Math.floor(t))/5)*5, n=Math.floor(v/1440); return [tm(v),n>0?dayL(n):v>now?"Dans "+mn(v-now):v===now?"Maintenant":"Plus tôt",0]; } } return [...lab(j),L[j].d.late&&!L[j].ok]; }
+  function draw(){ if(!R||!G||!L.length) return; const g=G, t=th.v, yd=g.dy+(1-up.v)*(g.Z-g.dy+90), T="translate3d(0,"+yd.toFixed(2)+"px,0)", vi=L.findIndex(o=>o.d.vide);
+    U.dl.style.transform=T; U.rg.style.transform=T; U.gt.setAttribute("transform","rotate("+(-(t*30)%360).toFixed(3)+")"); U.mk.style.transform="translate3d(0,"+(yd-8).toFixed(2)+"px,0)"; U.dg.style.transform="translate3d(0,"+(yd+(g.big?42:g.xs?27:36)).toFixed(2)+"px,0)";
+    const [a,b,late]=dial(t); if(U.big.textContent!==a){ U.big.textContent=a; U.big.className=a.length>9?"lg":""; } if(U.sm.textContent!==(b||"")) U.sm.textContent=b||""; if(U.late!==!!late){ U.late=!!late; U.sm.classList.toggle("late",!!late); }
+    const near=Math.round(t); if(near!==tick){ if(tick>=0&&usr&&S.tab==="accueil"&&near>=0&&near<=n1()) haptic(3); tick=near; } if(!SP.has(th)&&!grab) usr=false; /* un petit cran à chaque chose qui passe */
+    L.forEach((o,j)=>{ const f=j-t+(j>=gi?gap.v:0), q=Math.abs(f);
+      if(o.m){ const v=q<g.far; if(o.v!==v){ o.v=v; o.m.style.visibility=v?"visible":"hidden"; o.m.style.willChange=v?"transform":""; } if(v){ const r=f*g.S1, s=lerp(1,.6,smo(q))*lerp(.7,1,en.v)*Math.max(0,o.b.v)*lerp(.55,1,o.e.v), sh=vi>=0&&j!==vi?36*Math.sign(j-vi)*cl(1-Math.abs(t-vi)):0;
+          o.m.style.transform="translate3d("+(g.cx+g.R1*Math.sin(r)-g.DS/2+sh).toFixed(2)+"px,"+(g.cy+g.R1*(1-Math.cos(r))-g.DS/2).toFixed(2)+"px,0) rotate("+(r*45.837).toFixed(3)+"deg) scale("+s.toFixed(4)+")"; o.m.style.opacity=(cl(en.v*2)*cl(o.e.v*1.5)*cl((g.far-q)*3)).toFixed(3);
+          const k=o.k.v; if(o.cq!==k){ o.cq=k; o.ck.style.clipPath=k>=1?"none":"circle("+(cl(k*1.7)*52).toFixed(1)+"% at 50% 50%)"; o.ck.style.visibility=k>.001?"inherit":"hidden"; o.ck.querySelector("path").style.strokeDashoffset=(17*(1-smo((k-.35)/.65))).toFixed(2); } }
+        const w=q<2.9; if(o.w!==w){ o.w=w; o.c.style.display=w?"":"none"; } if(w){ const r=f*Math.PI/6; o.c.setAttribute("cx",(Math.sin(r)*(g.R2-16)).toFixed(2)); o.c.setAttribute("cy",(-Math.cos(r)*(g.R2-16)).toFixed(2)); o.c.setAttribute("r",((5+1.5*cl(1-q*2))*cl(o.e.v)).toFixed(2)); } }
+      const p=cl(1-q*2.3); if(o.stale){ if(p===0||!hold&&(o.f.v<.03||FX_RM())){ text(o); o.f.go(1,200,28); } else if(j===cur&&!hold&&o.f.to!==0&&q<.05) o.f.go(0,500,44); }
+      if(p>0||o.p!==p){ o.p=p; if(q<1&&o.fk!==g.key) fitX(o); if(o.on!==p>0){ o.on=p>0; o.x.style.visibility=o.on?"visible":"hidden"; o.x.style.willChange=o.on?"transform":""; } if(p>0){ o.x.style.opacity=(smo(p)*cl(o.f.v)*cl(en.v)*cl(o.e.v*1.5)).toFixed(3); o.x.style.transform="translate3d("+(f*150).toFixed(2)+"px,"+(o.d.vide?(g.dy-8)/2-o.H/2:g.ty).toFixed(1)+"px,0)"; o.x.style.pointerEvents=p>.7?"":"none"; } }
+      else if(q<1&&o.fk!==g.key) fitX(o); }); }
+
+  return {up:upd,fit,dayL,mn,home(){ if(!L.length||grab||hold) return; clearTimeout(back); back=0; cur=pi; th.set(pi); draw(); }, /* de retour dans l'app après un moment */
+    kick(m){ now=m; if(!SP.size) draw(); },
+    /* l'arrivée dans l'app : la roue tourne depuis le matin et s'arrête sur la chose du moment pendant que le cadran monte */
+    enter(){ if(!R||!L.length) return; fit(); cur=pi; if(FX_RM()){ th.set(pi); draw(); return; } usr=false; th.set(pi-3.5); up.set(0); en.set(0); draw(); en.go(1,90,16); th.go(pi,17,7.4); setTimeout(()=>up.go(1,90,16),430); } /* le cadran monte avec le tiroir */,
+    get el(){ return R; }, get i(){ return cur; }, get pi(){ return pi; }, get keys(){ return L.map(o=>o.key); }, get rest(){ return !SP.size&&!hold; }, go:i=>{ usr=true; go(i); } }; })();
 /* ---------- L'arrivée dans l'app (22 déc., Angel : « le bas s'affiche direct et le haut pop d'un coup, fais une animation jolie ») ----------
    Une fois par lancement, sur le même fond que l'écran de lancement : le bandeau descend du haut comme un rideau pendant que le logo file vers sa place, le dessin rebondit,
    les textes montent l'un après l'autre, puis le fil, et le tiroir monte du bas en même temps. Seulement transform et opacity. Renvoie la fin de tout. */
 function bandIn(){ const B=document.querySelector(BDQ), K=$("dock"), R=document.documentElement; S.bandT=performance.now(); if(!B||FX_RM()){ window.__tabsHold=false; dockSync(); return Promise.resolve(); }
   const A=[], add=a=>{ if(a) A.push(a); }, E=fxE(), out="cubic-bezier(.16,1,.3,1)", up=(e,y,dl,du)=>{ if(e) add(fxA(e,[{opacity:0,transform:"translate3d(0,"+y+"px,0)"},{opacity:getComputedStyle(e).opacity,transform:"none"}],{duration:du||640,delay:dl,easing:out})); };
-  const H=B.getBoundingClientRect().bottom+30; R.classList.add("band-in"); window.__tabsHold=false; dockSync();
+  const H=B.getBoundingClientRect().bottom+30; R.classList.add("band-in"); window.__tabsHold=false; dockSync(); if(MOL){ MO.enter(); A.push({finished:sleep(1500)}); }
   if(!POUCE) try{ add(B.animate([{transform:"translate3d(0,-"+H+"px,0)"},{transform:"translate3d(0,0,0)"}],{pseudoElement:"::before",duration:1100,easing:fxSpring(.78,8.6),fill:"backwards"})); }catch(_){ up(B,-40,0); }
   const T=document.querySelector(".wrap.on-home>.topbar"); if(T){ up(T.querySelector(".fam-tx"),-12,300,560); T.querySelectorAll(".head-right .bell").forEach((x,i)=>up(x,-12,360+60*i,560)); }
   if(!POUCE) add(fxA(B.querySelector(".bd-i"),[{opacity:0,transform:"translate3d(18px,56px,0) scale(.66) rotate(9deg)"},{opacity:1,offset:.22},{opacity:1,transform:"none"}],{duration:1050,delay:330,easing:E.pop}));
@@ -7430,7 +7621,7 @@ function bandBar(){ if(!BAND) return; const R=document.documentElement, b=$("boo
   { const m=document.getElementById("cxTc"), c=bar||(R.dataset.theme==="light"?"#F6F5FB":"#1D1C29"); if(m&&m.content!==c) m.content=c; }
   if(window.__bdBar!==bar){ window.__bdBar=bar; try{ window.__ntSync&&window.__ntSync(); }catch(_){} } }
 if(BAND){ let q=0; addEventListener("scroll",()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; bandBar(); }); },{passive:true}); document.addEventListener("visibilitychange",()=>bandBar());
-  new MutationObserver(()=>bandBar()).observe(document.documentElement,{attributes:true,attributeFilter:["class","data-theme"]}); }
+  new MutationObserver(()=>{ bandBar(); if(MOL&&S.tab==="accueil") MO.fit(); }).observe(document.documentElement,{attributes:true,attributeFilter:["class","data-theme"]}); }
 
 /* ---------- Le tiroir des applications (21 déc.) : en bas de l'accueil, à la place de la barre d'onglets ----------
    fermé : Tâches, Courses, Cocoony, Repas, Calendrier ; tiré vers le haut (ou poignée touchée) : les dix applications */
@@ -7438,7 +7629,7 @@ const DK={open:false};
 function renderDock(){ if(!FIL) return; let K=$("dock"); if(!meId()){ if(K) dockSync(); return; }
   if(!K){ const bg=el("div",{id:"dkBg","aria-hidden":"true",onclick:()=>dockSet(false)});
     const g=el("button",{type:"button",class:"dk-g","aria-label":"Toutes les applications","aria-expanded":"false",onclick:()=>{ haptic(5); if(CB.on){ cbClose(); return; } dockSet(!DK.open); }},el("i"));
-    K=el("nav",{id:"dock","aria-label":"Applications"},el("div",{class:"dk-fade","aria-hidden":"true"}),g,POUCE?el("div",{class:"dk-now"},el("div",{class:"dk-nw"})):null,BAND?el("div",{class:"dk-ask"}):null,el("div",{class:"dk-row"}),el("div",{class:"dk-more"})); document.body.append(bg,K); K.querySelector(".dk-more").inert=true; dockDrag(K); cbHost(); if(POUCE) mpDraw();
+    K=el("nav",{id:"dock","aria-label":"Applications"},el("div",{class:"dk-fade","aria-hidden":"true"}),g,POUCE&&!MOL?el("div",{class:"dk-now"},el("div",{class:"dk-nw"})):null,BAND?el("div",{class:"dk-ask"}):null,el("div",{class:"dk-row"}),el("div",{class:"dk-more"})); document.body.append(bg,K); K.querySelector(".dk-more").inert=true; dockDrag(K); cbHost(); if(POUCE) mpDraw();
     addEventListener("resize",()=>{ dockMeasure(); const B=BAND&&document.querySelector("#todayCard .bd"), v=SVH_[1]; if(B&&svh()!==v) bandRoom(B); if(POUCE) mpFit(); }); document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&DK.open) dockSet(false); }); }
   const D=hubData(), I=(()=>{ try{ return secIdent(); }catch(_){ return {}; } })(), src=I.src||((document.querySelector(".brand-logo")||{}).src)||"", sig=JSON.stringify(D.map(d=>[d.v,d.sub,d.o.badge?1:0]))+I.nom+src.length;
   if(K._sig!==sig){ K._sig=sig; const app=d=>{ const b=el("button",{type:"button",class:"hz-t","data-go":d.v,style:"--sc:"+(HUB_SC[d.v]||d.c),"aria-label":d.title+(d.sub?", "+d.sub:"")+(d.o.badge?", "+d.o.badge:""),onclick:()=>{ haptic(5); hubGo(d.v); }}), fi=el("span",{class:"hz-fi","aria-hidden":"true"});
@@ -7446,7 +7637,7 @@ function renderDock(){ if(!FIL) return; let K=$("dock"); if(!meId()){ if(K) dock
     const by=v=>app(D.find(d=>d.v===v)), cx=el("button",{type:"button",class:"dk-cx",id:"dkCx","aria-label":"Demander à "+(I.nom||"Cocoony"),onclick:()=>openCx()},el("img",{src,alt:"",draggable:"false"}),el("b",{text:I.nom||"Cocoony"})); cxHold(cx);
     const R1=["foyer","courses","repas","agenda"].concat(BAND?["budget"]:[]); K.querySelector(".dk-row").replaceChildren(...(BAND?R1.map(by):[by("foyer"),by("courses"),cx,by("repas"),by("agenda")])); K.querySelector(".dk-more").replaceChildren(...D.filter(d=>!R1.includes(d.v)).map(app)); }
   dockMeasure(); dockSync(); }
-function dockMeasure(){ const K=$("dock"); if(!K) return; const h=K.querySelector(".dk-more").offsetHeight; if(h&&h!==K._dh){ K._dh=h; K.style.setProperty("--dh",h+"px"); } }
+function dockMeasure(){ const K=$("dock"); if(!K) return; const h=K.querySelector(".dk-more").offsetHeight; if(h&&h!==K._dh){ K._dh=h; K.style.setProperty("--dh",h+"px"); } if(MOL) MO.fit(); }
 /* affiché seulement sur l'accueil (et pas avant la fin de l'animation de lancement) */
 function dockSync(){ const K=$("dock"); if(!FIL||!K) return; const b=$("boot"), home=S.tab==="accueil"&&!!meId(), on=home&&!window.__tabsHold&&!(b&&!b._done);
   document.documentElement.classList.toggle("dk-home",home); if(K.classList.contains("on")!==on) K.classList.toggle("on",on); if(!on&&DK.open) dockSet(false); bandBar(); }
@@ -7472,7 +7663,7 @@ function cxHold(b){ let tm=0, x0=0, y0=0, fired=false; const stop=()=>{ clearTim
   ["pointerup","pointercancel","pointerleave"].forEach(t=>b.addEventListener(t,stop));
   b.addEventListener("click",e=>{ if(fired){ fired=false; e.preventDefault(); e.stopImmediatePropagation(); } },true);
   b.addEventListener("contextmenu",e=>e.preventDefault()); }
-function renderToday(){ const w=$("todayCard"), C=$("dayCard"), H=$("dayHead"); if(!w||!C) return; w.innerHTML=""; H.innerHTML=""; const me=meId();
+function renderToday(){ const w=$("todayCard"), C=$("dayCard"), H=$("dayHead"); if(!w||!C) return; const me=meId(); if(!(MOL&&MO.el&&MO.el.parentNode===w&&S.loaded.t&&me)) w.innerHTML=""; H.innerHTML="";
   if(!S.loaded.t||!me){ if(BAND){ document.documentElement.classList.remove("bd-on"); if(POUCE&&!me){ BD.o=BD.mk=null; mpDraw(); } bandBar(); } C.hidden=true; $("daySec").hidden=true; return; } C.hidden=false; $("daySec").hidden=false; if(FIL){ renderFil(w,me); return; }
   const td=iso(today()), t0=S.accDay||td;
   dayWeek(t0); const isT=t0===td, N=new Date(), nowM=t0<td?24*60:t0>td?-1:N.getHours()*60+N.getMinutes();
@@ -8094,30 +8285,34 @@ async function applyPlan(Wx){
   }catch(e){ W.busy=false; if(Wx) throw e; if(btn){ btn.disabled=false; btn.textContent="Tout mettre en place"; } writeErr(e); }
 }
 function renderSetupCard(){
-  const c=$("setupCard"); c.innerHTML="";
-  const me=meId(); let show=null;
-  if(me&&!S.readOnly&&S.configLoaded){
-    if(isAdmin()&&!(S.config&&S.config.qFait)) show={t:"Personnalise ton foyer en 1 minute",s:"Logement, animaux, véhicules : on te prépare les bonnes catégories et les rappels d'entretien.",m:"foyer"};
-    else if(S.prefsLoaded&&!(S.prefs&&(S.prefs.qFait||S.prefs.qVu))) show={t:"Qu'est-ce qui t'aiderait le plus ?",s:"Deux questions pour mettre en avant ce qui compte pour toi.",m:"perso"};
-  }
+  const c=$("setupCard"); c.innerHTML=""; if(MOL){ c.hidden=true; c.className=""; return; } /* (29 déc.) ce sont des pastilles de la molette (moDay) */
+  const me=meId(), show=setupAsk(me);
   if(!show) return renderStart(c,me);
   c.hidden=false;
   c.className="setup-card";
   c.append(el("div",{},el("b",{text:show.t}),el("span",{text:show.s})),el("button",{type:"button",class:"btn",text:"C'est parti",onclick:()=>openWizard(show.m)}));
 }
+/* le questionnaire du foyer ou de la personne s'il n'a jamais été fait */
+function setupAsk(me){ let show=null;
+  if(me&&!S.readOnly&&S.configLoaded){
+    if(isAdmin()&&!(S.config&&S.config.qFait)) show={t:"Personnalise ton foyer en 1 minute",s:"Logement, animaux, véhicules : on te prépare les bonnes catégories et les rappels d'entretien.",m:"foyer"};
+    else if(S.prefsLoaded&&!(S.prefs&&(S.prefs.qFait||S.prefs.qVu))) show={t:"Qu'est-ce qui t'aiderait le plus ?",s:"Deux questions pour mettre en avant ce qui compte pour toi.",m:"perso"};
+  }
+  return show; }
 /* (17 déc., Angel : « premier lancement plus guidé ») « Pour bien démarrer » : 3 premiers pas sur l'accueil d'un foyer neuf,
    cochés tout seuls dès qu'ils sont faits ; la carte disparaît quand tout est fait ou avec × (S.prefs.startOff). */
-function renderStart(c,me){ c.hidden=true; c.className="";
-  if(!me||S.readOnly||!S.prefsLoaded||(S.prefs&&S.prefs.startOff)||!S.loaded.d||!S.loaded.t||!S.listes) return;
+const startOff=()=>{ S.prefs=Object.assign({},S.prefs||{},{startOff:true}); if(S.db&&S.uid) S.db.doc("data/users/"+S.uid+"/prefs").set(S.prefs).catch(()=>{}); };
+/* les 3 premiers pas (null : rien à proposer) */
+function startSteps(me){ if(!me||S.readOnly||!S.prefsLoaded||(S.prefs&&S.prefs.startOff)||!S.loaded.d||!S.loaded.t||!S.listes) return null;
   const adm=isAdmin(), mine=allTasks().some(t=>t.creePar===me&&!t.suggere&&!t.auto);
   const st=[{k:"courses",t:"Crée ta première liste de courses",s:"Tout le foyer la voit et coche en magasin.",ok:(S.listes||[]).length>0||(S.coursesAll||[]).length>0,go:()=>fabAct("courses")},
     adm?{k:"invite",t:"Invite quelqu'un du foyer",s:"Pour partager les tâches, les courses et le budget.",ok:humains().length>1,go:()=>openInvite()}
        :{k:"tache",t:"Ajoute ta première tâche",s:"Cocoony te la rappellera le moment venu.",ok:mine,go:()=>openTaskSheet()},
     {k:"papier",t:"Range un papier important",s:"Carte d'identité, bail, assurance : rappel avant l'échéance.",ok:(S.docs||[]).length>0,go:()=>fabAct("documents")}];
-  const n=st.filter(x=>x.ok).length; if(n===st.length) return;
+  return st.every(x=>x.ok)?null:st; }
+function renderStart(c,me){ c.hidden=true; c.className=""; const st=startSteps(me); if(!st) return; const n=st.filter(x=>x.ok).length;
   c.hidden=false; c.className="stb";
-  const x=el("button",{type:"button",class:"stb-x","aria-label":"Masquer « Pour bien démarrer »",onclick:()=>{ S.prefs=Object.assign({},S.prefs||{},{startOff:true}); c.hidden=true; haptic(8);
-    if(S.db&&S.uid) S.db.doc("data/users/"+S.uid+"/prefs").set(S.prefs).catch(()=>{}); }});
+  const x=el("button",{type:"button",class:"stb-x","aria-label":"Masquer « Pour bien démarrer »",onclick:()=>{ startOff(); c.hidden=true; haptic(8); }});
   x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   c.append(el("div",{class:"stb-h"},el("b",{text:"Pour bien démarrer"}),el("span",{class:"stb-n",text:n+" sur "+st.length}),x),
     (()=>{ const b=el("div",{class:"stb-bar"}); b.style.setProperty("--p",(n/st.length*100)+"%"); return b; })());
@@ -9081,7 +9276,7 @@ function loOccMenu(btn,o){ const old=document.querySelector(".ev-pop"); if(old){
   pop.append(el("button",{type:"button",role:"menuitem",class:"ev-pi"+(o.acc?"":" on"),onclick:()=>set(null)},el("span",{text:"Personne"})));
   pop.append(el("div",{class:"ev-sep"}),el("button",{type:"button",role:"menuitem",class:"ev-pi danger",onclick:()=>{ up({off:(o.x.off||[]).concat(o.date)}); toast(loNom(o.x)+" : pas cette fois."); }},el("span",{text:"Pas cette fois (annulé)"})));
   const r=btn.getBoundingClientRect(); pop.style.position="fixed"; pop.style.zIndex="90"; pop.style.top=Math.max(12,Math.min(r.bottom+8,innerHeight-60-48*(humains().length+3)))+"px"; pop.style.right=Math.max(12,innerWidth-r.right)+"px"; pop.style.left="auto"; pop.style.transformOrigin="top right";
-  document.body.append(pop); requestAnimationFrame(()=>pop.classList.add("in")); setTimeout(()=>document.addEventListener("pointerdown",away,true),0); }
+  document.body.append(pop); { const w=pop.offsetWidth, m=innerWidth-12-w; if(parseFloat(pop.style.right)>m) pop.style.right=Math.max(12,m)+"px"; } /* jamais coupé à gauche */ requestAnimationFrame(()=>pop.classList.add("in")); setTimeout(()=>document.addEventListener("pointerdown",away,true),0); }
 function renderLoisirs(){ const V=$("loView"); if(!V) return; const me=meId(), L=(S.loisirs||[]).slice().sort((a,b)=>loNom(a).localeCompare(loNom(b),"fr"));
   const sig=JSON.stringify([L,me,iso(today()),membres().map(m=>[m.id,m.nom,m.c,m.photo||""])]); if(V._sig===sig&&V.childNodes.length) return; V._sig=sig; V.innerHTML="";
   if(!L.length){ V.append(el("div",{class:"lo-empty"},el("span",{class:"lo-emo","aria-hidden":"true",text:"⚽ 🎵 💃"}),el("b",{text:"Aucune activité pour l'instant"}),el("p",{text:"Ajoute le foot, la danse, la musique… Elles apparaissent toutes seules dans le Calendrier, avec qui accompagne."}),el("button",{type:"button",class:"btn lo-cta",id:"loFirst",text:"Ajouter une activité",onclick:()=>openLoisirSheet()}))); return; }
@@ -10829,7 +11024,7 @@ function resetForms(){ try{
 /* en quittant un écran, ses calendriers reviennent à aujourd'hui (accueil, agenda, repas, budget, semaine des tâches) */
 function calReset(from){ const R={accueil:()=>{ S.accDay=null; S.accOpen=false; S.accMo=null; S.hzPg=1; },agenda:()=>{ S.agDay=null; S.agM=0; },repas:()=>{ S.rDay=null; S.rWeek=0; S.rOpen=false; S.rMo=null; },budget:()=>{ S.bMonth=0; },foyer:()=>{ S.tkDay=null; S.tk3Done=false; S.ltOpen=null; S.sdAll=false; },nutrition:()=>{ S.nuDay=null; S.nuWk=0; }};
   if(from&&R[from]) R[from](); else if(!from) Object.values(R).forEach(f=>f()); S.wkDay=null; }
-document.addEventListener("visibilitychange",()=>{ if(document.hidden){ S._hidAt=Date.now(); return; } if(S._hidAt&&Date.now()-S._hidAt>5*60e3){ calReset(null); try{ renderAll(); }catch(_){} } });
+document.addEventListener("visibilitychange",()=>{ if(document.hidden){ S._hidAt=Date.now(); return; } if(S._hidAt&&Date.now()-S._hidAt>5*60e3){ calReset(null); try{ renderAll(); if(MOL) MO.home(); }catch(_){} } });
 function setTab(name){ if(name==="cocoony"){ openCx(); return; } /* plus de page Cocoony (22 déc.) */ if(name!=="accueil"&&(S.tourPending||S.cguOpen)) return; const prevTab=S.tab; if(prevTab==="accueil"&&name!=="accueil") S.accMem={y:window.scrollY,pg:S.hzPg}; /* (16 déc., Angel) position de l'accueil gardée pour le retour */ if(prevTab&&prevTab!==name) calReset(prevTab); if(prevTab&&prevTab!==name&&!["profil","fiche"].includes(name)&&!["profil","fiche"].includes(prevTab)) resetForms(); S.tab=name; document.documentElement.classList.toggle("foyer-nuit",name==="hub"); if(name==="accueil") setTimeout(()=>{ try{ bilanAuto(); }catch(_){} try{ rythmeAuto(); }catch(_){} },0); if(prevTab!==name){ try{ window.scrollTo({top:0,left:0,behavior:"instant"}); }catch(_){ window.scrollTo(0,0); } } { const sb=document.getElementById("searchBtn"); if(sb) sb.setAttribute("aria-pressed",String(name==="recherche")); } document.querySelector(".wrap").classList.toggle("on-home",name==="accueil"); document.querySelector(".wrap").classList.toggle("keep-top",["hub","foyer","documents","maison","courses","repas","agenda","budget","moi","evenements"].includes(name)); document.querySelectorAll(".tab").forEach(b=>{ if(b.dataset.tab===({foyer:"hub",documents:"hub",maison:"hub",courses:"hub",repas:"hub",agenda:"hub",budget:"hub",evenements:"hub"}[name]||name)) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); }); document.querySelectorAll(".view").forEach(v=>v.hidden=v.dataset.view!==name); try{ dockSync(); }catch(_){} try{ cbClose(true); if(prevTab!==name){ $("secQ").value=""; $("secAsk").classList.remove("has"); } cbHost(); }catch(_){} if(name==="agenda"&&prevTab!=="agenda") maybeAgSheet();
   if(prevTab&&prevTab!==name&&!document.querySelector(".wrap.arrive")&&!document.documentElement.classList.contains("edge-nav")){ const v=document.querySelector('.view[data-view="'+name+'"]'); if(v){ v.classList.remove("vin"); void v.offsetWidth; v.classList.add("vin"); clearTimeout(S._vinT); S._vinT=setTimeout(()=>v.classList.remove("vin"),320); } }
   { const vs=document.querySelector('.view[data-view="'+name+'"] .viewseg'); if(vs) segAnim(vs,"viewseg"); } if(!["profil","fiche","inviter","recherche","courrier"].includes(name)){ try{localStorage.setItem("foyer.tab",name);}catch(_){} }  if(prevTab&&prevTab!==name) renderAllNow(); else renderAll(); try{ accPhoto(); }catch(_){} }
@@ -14497,8 +14692,8 @@ window.TOUR_ALL=[
 /* (21 déc.) la même visite pour l'accueil « Le fil » */
 if(FIL) window.TOUR_ALL=[
   {sel:"#famB",t:"Ton foyer",d:"Touche « Chez les … » pour voir les membres, inviter quelqu'un ou régler le foyer : son nom, sa photo."},
-  BAND?{sel:"#dayCard",t:"Ta journée",d:(POUCE?"Tout ce qui est prévu, dans l'ordre, puis les jours suivants, pour toi et pour les autres.":"En grand, la chose du moment. Dessous, la suite jusqu'à demain, pour toi et pour les autres.")+" Un rond vide est une chose à faire : touche-le, c'est coché."}:{sel:"#dayCard",t:"Ta journée sur un fil",d:"Événements, repas, poubelles, dans l'ordre, jusqu'à demain. Un rond vide est une chose à faire : touche-le, c'est coché."},
-  {sel:"#dock",t:POUCE?"Sous ton pouce":"Tes applications",d:""+(POUCE?"La chose du moment avec son bouton, puis %N et tes applications. Tire vers le haut pour toutes les voir : Papiers, Maison, Activités…":BAND?"Tâches, Courses, Repas, Calendrier et Budget sont sous ton pouce. Tire vers le haut pour toutes les voir : Papiers, Maison, Activités…":"Tâches, Courses, Repas, Calendrier sont sous ton pouce. Tire vers le haut pour toutes les voir : Budget, Papiers, Maison…")},
+  BAND?{sel:MOL?"#todayCard .mlt-see":"#dayCard",t:"Ta journée",d:MOL?"Fais tourner ta journée avec le doigt. Au centre, la chose du moment et ses boutons ; dessous, son heure. Elle y revient toute seule.":(POUCE?"Tout ce qui est prévu, dans l'ordre, puis les jours suivants, pour toi et pour les autres.":"En grand, la chose du moment. Dessous, la suite jusqu'à demain, pour toi et pour les autres.")+" Un rond vide est une chose à faire : touche-le, c'est coché."}:{sel:"#dayCard",t:"Ta journée sur un fil",d:"Événements, repas, poubelles, dans l'ordre, jusqu'à demain. Un rond vide est une chose à faire : touche-le, c'est coché."},
+  {sel:"#dock",t:POUCE&&!MOL?"Sous ton pouce":"Tes applications",d:""+(POUCE&&!MOL?"La chose du moment avec son bouton, puis %N et tes applications. Tire vers le haut pour toutes les voir : Papiers, Maison, Activités…":BAND?"Tâches, Courses, Repas, Calendrier et Budget sont sous ton pouce. Tire vers le haut pour toutes les voir : Papiers, Maison, Activités…":"Tâches, Courses, Repas, Calendrier sont sous ton pouce. Tire vers le haut pour toutes les voir : Budget, Papiers, Maison…")},
   {sel:BAND?".dk-ask":"#dkCx",opt:true,t:"Voici %N",d:"Une seule barre pour tout. Écris ou dicte comme tu parles : « pain, lait », « dentiste jeudi 15h ». %N range tout au bon endroit, répond à tes questions et retrouve tes papiers."},
   {sel:"#bellBtn",opt:true,t:"La boîte aux lettres",d:"Ce que les autres ont fait dans le foyer, le mur pour laisser un petit mot, et les nouveautés de Cocoon. Le drapeau se lève quand il y a du nouveau."},
   {sel:"#famMe",opt:true,t:"Ton espace",d:"Ton profil, tes papiers, tes tâches perso, Cocoon Plus et les Réglages : apparence, notifications, compte."},
